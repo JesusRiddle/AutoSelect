@@ -1,0 +1,154 @@
+[
+  [
+    "Precios",
+    [
+      [
+        "cashPrice",
+        "Precio de contado (MXN)",
+        "cash"
+      ]
+    ]
+  ],
+  [
+    "Motor y rendimiento",
+    [
+      [
+        "engine",
+        "Motor"
+      ],
+      [
+        "cylinders",
+        "Cilindros"
+      ],
+      [
+        "hp",
+        "Potencia (hp)"
+      ],
+      [
+        "torque",
+        "Torque (lb-pie)"
+      ],
+      [
+        "transmission",
+        "Transmisión"
+      ],
+      [
+        "city",
+        "Consumo en ciudad (km/L)"
+      ],
+      [
+        "combined",
+        "Consumo combinado (km/L)"
+      ]
+    ]
+  ],
+  [
+    "Equipamiento",
+    [
+      [
+        "startButton",
+        "Encendido por botón"
+      ],
+      [
+        "proximity",
+        "Apertura sin llave (proximidad o manija)"
+      ],
+      [
+        "reverseCamera",
+        "Cámara de reversa"
+      ],
+      [
+        "reverseSensors",
+        "Sensores de reversa"
+      ],
+      [
+        "screenIn",
+        "Pantalla multimedia (″)",
+        "screen"
+      ],
+      [
+        "phoneIntegration",
+        "Android Auto / Apple CarPlay"
+      ],
+      [
+        "airConditioning",
+        "Aire acondicionado"
+      ],
+      [
+        "steeringControls",
+        "Controles de audio al volante"
+      ],
+      [
+        "steeringHeight",
+        "Volante ajustable en altura"
+      ],
+      [
+        "steeringDepth",
+        "Volante ajustable en profundidad"
+      ],
+      [
+        "centerArmrest",
+        "Descansabrazos central"
+      ],
+      [
+        "rearUsb",
+        "Puerto USB trasero"
+      ],
+      [
+        "powerMirrors",
+        "Espejos eléctricos"
+      ],
+      [
+        "wheels",
+        "Rines"
+      ],
+      [
+        "ledDrl",
+        "Luces diurnas LED"
+      ],
+      [
+        "onstar",
+        "Asistencia OnStar"
+      ]
+    ]
+  ],
+  [
+    "Seguridad",
+    [
+      [
+        "tpms",
+        "Monitoreo de presión de llantas"
+      ],
+      [
+        "esc",
+        "Control de estabilidad"
+      ],
+      [
+        "airbags",
+        "Bolsas de aire"
+      ],
+      [
+        "rearBrakes",
+        "Frenos traseros"
+      ]
+    ]
+  ],
+  [
+    "Dimensiones",
+    [
+      [
+        "length",
+        "Largo (m)"
+      ],
+      [
+        "height",
+        "Altura (m)",
+        "height"
+      ],
+      [
+        "trunk",
+        "Cajuela (L)"
+      ]
+    ]
+  ]
+]

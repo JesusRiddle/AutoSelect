@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "MX",
   "updatedAt": "2026-12-27",
-  "verification": "Datos recuperados de las tablas previas del 27/12/2026, no cotejados con fichas oficiales. Ver docs/recuperacion-tablas.md para límites de recuperación.",
+  "verification": "Largo y altura cotejados en ficha oficial del año-modelo el 27/12/2026. El resto se conserva de las comparativas previas y queda pendiente de auditoría completa.",
   "vehicles": [
     {
       "year": 2027,
@@ -23,7 +23,7 @@
       "transmission": "Automática 6 vel.",
       "tank": 45,
       "combined": 19.16,
-      "length": 4.55,
+      "length": 4.545,
       "trunk": 544,
       "body": "Sedán",
       "id": "kia-k3-sedan-l",
@@ -63,7 +63,10 @@
       "laneKeepAssist": false,
       "laneFollowAssist": false,
       "highBeamAssist": false,
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)"
+      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "height": 1.475,
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/Brochure_K3_Sedan_2027.pdf"
     },
     {
       "year": 2027,
@@ -84,7 +87,7 @@
       "transmission": "Automática 6 vel.",
       "tank": 45,
       "combined": 19.16,
-      "length": 4.55,
+      "length": 4.545,
       "trunk": 544,
       "body": "Sedán",
       "id": "kia-k3-sedan-lx",
@@ -124,7 +127,10 @@
       "laneKeepAssist": true,
       "laneFollowAssist": true,
       "highBeamAssist": true,
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)"
+      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "height": 1.475,
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/Brochure_K3_Sedan_2027.pdf"
     },
     {
       "year": 2027,
@@ -145,7 +151,7 @@
       "transmission": "Automática 6 vel.",
       "tank": 45,
       "combined": 19.16,
-      "length": 4.55,
+      "length": 4.545,
       "trunk": 544,
       "body": "Sedán",
       "id": "kia-k3-sedan-ex",
@@ -188,7 +194,10 @@
       "steeringHeight": true,
       "steeringDepth": true,
       "headlightType": "LED",
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)"
+      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "height": 1.475,
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/Brochure_K3_Sedan_2027.pdf"
     },
     {
       "year": 2027,
@@ -209,7 +218,7 @@
       "transmission": "Automática 6 vel.",
       "tank": 45,
       "combined": 18.46,
-      "length": 4.3,
+      "length": 4.295,
       "trunk": 390,
       "body": "Hatchback",
       "id": "kia-k3-hatch-ex",
@@ -252,7 +261,10 @@
       "steeringHeight": true,
       "steeringDepth": true,
       "headlightType": "LED",
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)"
+      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "height": 1.475,
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-hb/pdf/Web_Brochure_K3_HB_2027.pdf"
     },
     {
       "year": 2027,
@@ -312,7 +324,12 @@
       "forwardCollisionAssist": false,
       "laneKeepAssist": false,
       "laneFollowAssist": false,
-      "highBeamAssist": false
+      "highBeamAssist": false,
+      "height": 1.61,
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/pdf/brochures/Brochure_Sonet_MY27.pdf",
+      "heightWithRoofRails": 1.642,
+      "heightNote": "1.610 m sin rieles; 1.642 m con rieles. Confirmar configuración exacta de la unidad LX."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "MX",
   "updatedAt": "2026-12-27",
-  "verification": "Datos recuperados de las tablas previas del 27/12/2026, no cotejados con fichas oficiales. Ver docs/recuperacion-tablas.md para límites de recuperación.",
+  "verification": "Largo y altura cotejados en ficha oficial del año-modelo el 27/12/2026. El resto se conserva de las comparativas previas y queda pendiente de auditoría completa.",
   "vehicles": [
     {
       "brand": "Nissan",
@@ -76,7 +76,9 @@
       "remoteStart": false,
       "movingObjectDetection": false,
       "forwardCollisionWarning": true,
-      "headlightType": "LED"
+      "headlightType": "LED",
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf"
     },
     {
       "brand": "Nissan",
@@ -151,7 +153,9 @@
       "movingObjectDetection": true,
       "forwardCollisionWarning": true,
       "reverseCamera": true,
-      "headlightType": "LED"
+      "headlightType": "LED",
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf"
     },
     {
       "brand": "Nissan",
@@ -225,7 +229,9 @@
       "powerFoldingMirrors": true,
       "remoteStart": true,
       "movingObjectDetection": false,
-      "forwardCollisionWarning": false
+      "forwardCollisionWarning": false,
+      "dimensionsCheckedAt": "2026-12-27",
+      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/magnite/my26/vlp/catalogos/nissan-2026-magnite-catalogo.pdf"
     }
   ]
 }
