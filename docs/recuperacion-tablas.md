@@ -1,7 +1,7 @@
 # Paso 04 — Recuperación de las tablas previas
 
 **Fecha de recuperación:** 27 de diciembre de 2026  
-**Alcance:** los 11 vehículos evaluados en las conversaciones Autos Chevrolet, Autos Nissan y Autos Kia (27/12/2026), sin añadir modelos que no pertenecen a la selección. Las 9 versiones finalistas conservan su estado.
+**Alcance:** los 11 vehículos evaluados en las conversaciones Autos Chevrolet, Autos Nissan y Autos Kia (27/12/2026), sin añadir modelos que no pertenecen a la selección.
 
 ## Resultado
 

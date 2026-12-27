@@ -9,10 +9,11 @@ const datasets = brands.map(json);
 const cars = datasets.flatMap(d=>d.vehicles);
 const fields = json("comparison-fields").flatMap(([,r])=>r);
 const source = fs.readFileSync(path.join(root,"js/app.js"),"utf8");
-const fn = new Function("document",source.slice(0,source.indexOf('$("finalists").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestIndex};")({});
+const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestIndex};")({});
 const by = id=>cars.find(c=>c.id===id);
-test("catálogo: 11 versiones, 9 finalistas, 31 filas, IDs únicos",()=>{
- assert.equal(cars.length,11);assert.equal(cars.filter(c=>c.finalist).length,9);
+test("catálogo: 11 versiones, 31 filas, IDs únicos",()=>{
+ assert.equal(cars.length,11);assert.ok(cars.every(c=>!("finalist" in c)));
+ assert.doesNotMatch(fs.readFileSync(path.join(root,"index.html"),"utf8"),/finalist/i);
  assert.equal(new Set(cars.map(c=>c.id)).size,11);assert.equal(fields.length,31);assert.equal(new Set(fields.map(r=>r[0])).size,31);
  assert.ok(!fields.some(r=>r[0].startsWith("promo")));
 });
@@ -62,17 +63,17 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
   return {tag,children:[],textContent:"",className:"",checked:false,disabled:false,value:"",setAttribute(){},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},click(){}};
  }
  const get=id=>{if(!elements.has(id))elements.set(id,node(id));return elements.get(id)};
- get("finalists").checked=true;get("sort").value="brand";
- let blob,stored="{}",saved;const errors=[];
- const ctx=vm.createContext({document:{getElementById:get,createElement:node},localStorage:{getItem:()=>stored,setItem:(_,s)=>{saved=s}},fetch:async url=>({ok:true,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)},Blob,URL:{createObjectURL:b=>{blob=b;return "blob:mock"},revokeObjectURL(){}},setTimeout:()=>{}});
+ get("sort").value="brand";
+ let blob,saved;const errors=[];const stored=new Map([["autoselect-selected-v1",JSON.stringify(cars.slice(0,9).map(c=>c.id))]]);
+ const ctx=vm.createContext({document:{getElementById:get,createElement:node},localStorage:{getItem:key=>stored.get(key)??null,setItem:(key,s)=>{stored.set(key,s);saved=s}},fetch:async url=>({ok:true,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)},Blob,URL:{createObjectURL:b=>{blob=b;return "blob:mock"},revokeObjectURL(){}},setTimeout:()=>{}});
  vm.runInContext(source,ctx);
  await new Promise(r=>setImmediate(r));
- assert.equal(errors.length,0);assert.equal(get("cars").children.length,9);
- assert.equal(vm.runInContext("compared().length",ctx),9);
+ assert.equal(errors.length,0);assert.equal(get("cars").children.length,11);
+ assert.equal(vm.runInContext("compared().length",ctx),11);
  const photos=()=>get("cars").children.map(card=>card.children.find(n=>n.className==="vehicle-photo"));
- assert.equal(photos().length,9);
+ assert.equal(photos().length,11);
  for(const [i,card] of get("cars").children.entries()){
-  const c=cars.filter(c=>c.finalist)[i],content=card.children.find(n=>n.className==="car-content");
+  const c=cars[i],content=card.children.find(n=>n.className==="car-content");
   assert.equal(content.children[0].children[1].textContent,c.model);assert.equal(content.children[0].children[2].textContent,c.version);
   assert.equal(content.children[1].children[0].textContent,new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(c.price));
   assert.equal(content.children[2].children[0].children[0].textContent,c.hp+" hp");
@@ -81,8 +82,8 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  }
  const card=get("cars").children[0];card.children[0].checked=false;card.children[0].onchange();assert.equal(card.children.at(-1).textContent,"Comparar");
  card.children[0].checked=true;card.children[0].onchange();assert.equal(card.children.at(-1).textContent,"Seleccionado");
- assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,9);
- assert.equal(photos().filter(p=>p.children[1].textContent==="Imagen provisional").length,9);
+ assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,11);
+ assert.equal(photos().filter(p=>p.children[1].textContent==="Imagen provisional").length,11);
  const firstPhoto=photos()[0],firstImg=firstPhoto.children[0].children[0];
  assert.match(firstImg.src,/^assets\/vehicles\/.*\.webp$/);assert.equal(firstImg.loading,"lazy");assert.equal(firstImg.decoding,"async");assert.ok(firstImg.alt);
  firstImg.onerror();assert.equal(firstPhoto.children[0].children[0].textContent,"Foto no disponible");assert.equal(firstPhoto.children[1].textContent,"Foto no disponible");
@@ -106,11 +107,11 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
   }
   assert.equal(body.children.filter(n=>n.className!=="group").length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
  };
- checkTable(cars.filter(c=>c.finalist));
+ checkTable(cars);
  const footerLinks=getTable().children[2].children[0].children.slice(1).flatMap(td=>td.children[0].children);
- assert.equal(footerLinks.length,20);assert.equal(footerLinks.filter(a=>a.textContent==="Galería oficial").length,2);
+ assert.equal(footerLinks.length,24);assert.equal(footerLinks.filter(a=>a.textContent==="Galería oficial").length,2);
 
- get("finalists").checked=false;get("finalists").onchange();get("all").onclick();
+ get("all").onclick();
  assert.equal(vm.runInContext("compared().length",ctx),11);assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,11);
  get("sort").value="price";get("sort").onchange();
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
@@ -130,6 +131,10 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.equal(JSON.parse(saved).length,7);
  vm.runInContext('state.brand="Todas";render()',ctx);
  assert.equal(vm.runInContext("compared().length",ctx),7);
+ assert.ok(stored.has("autoselect-selected-v2"));
+ await vm.runInContext("load()",ctx);
+ assert.equal(vm.runInContext("compared().length",ctx),7);
+ assert.equal(get("cars").children.length,11);
 });
 
 test("registro de fuentes: trazabilidad completa y sin referencias huérfanas",()=>{

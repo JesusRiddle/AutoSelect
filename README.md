@@ -10,8 +10,8 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 **Actualización:** 27/12/2026. **13 de 27 pasos completados (48%). Siguiente: paso 14 — mejorar navegación y filtros.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
-- 11 versiones, 9 finalistas; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
-- Comparador funcional, filtros por marca/finalistas, selección persistente, ordenamiento, solo diferencias, CSV.
+- 11 versiones en igualdad de condiciones; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
+- Comparador funcional, filtro por marca, selección persistente, ordenamiento, solo diferencias, CSV.
 - Enlaces a ficha técnica y fuente del precio en la última fila de documentación de cada columna. Cabeceras compactas por marca/año, modelo y versión.
 - Identidad visual azul noche/menta, fondos claros, monograma original y favicon.
 - Histórico de precios por marca/vehículo, con gráfica, variación en MXN y porcentaje, fechas, fuente y modalidad. Línea base: **11 observaciones reales del 27/12/2026**; aún no hay una segunda observación comparable. No se actualiza automáticamente.
@@ -27,6 +27,10 @@ El paso 12 reorganiza las tarjetas con imagen superior, marca/año, modelo y ver
 ### Paso 13 completado: tablas comparativas compactas
 
 Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versión en tres líneas); sus anchos intrínsecos determinan las columnas, con el texto largo del contenido adaptado sin ocultarlo. La última fila «Documentación» conserva los enlaces de cada vehículo, incluida la galería oficial cuando procede; no cuenta como característica ni se exporta al CSV. Se conservan las 31 filas, orden de vehículos, diferencias, modalidades de precio y primera columna fija durante el desplazamiento horizontal. Véase [Tablas comparativas](docs/tablas-comparativas.md). No avanzar al paso 14 sin autorización.
+
+### Ajuste de catálogo posterior al paso 13
+
+Por decisión del usuario, los 11 vehículos forman parte del catálogo sin jerarquías ni exclusiones. Se retiró el filtro y el atributo de clasificación de los tres JSON. La selección inicial abarca los 11; se usa una nueva clave de almacenamiento para reiniciar una vez la selección anterior y conservar las selecciones posteriores. El paso 21 conserva solo la gestión de favoritos, sin excluir modelos del catálogo. Los precios, fichas, histórico e IDs no cambian.
 
 ## Plan de trabajo (27 pasos)
 
@@ -52,7 +56,7 @@ Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versi�
 | 18 | Costos de combustible y mantenimiento | ⬜ Pendiente |
 | 19 | Sistema de puntuación con criterios acordados | ⬜ Pendiente |
 | 20 | Ranking comparativo | ⬜ Pendiente |
-| 21 | Gestión de favoritos, finalistas y descartados | ⬜ Pendiente |
+| 21 | Gestión de favoritos sin excluir vehículos del catálogo | ⬜ Pendiente |
 | 22 | Ficha individual de cada vehículo | ⬜ Pendiente |
 | 23 | Validación formal de los JSON | ⬜ Pendiente |
 | 24 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
@@ -66,19 +70,19 @@ Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versi�
 
 Referencias consultadas el 27/12/2026; importes en MXN. Para cifras vigentes, consultar los JSON y el histórico, que son los datos de trabajo (no esta tabla de contexto).
 
-| Marca | Versión / año | Precio inicial | Modalidad | Finalista |
-|---|---|---:|---|:---:|
-| Chevrolet | Aveo Hatchback LT Plus CVT 2026 | $384,600 | Contado publicado | Sí |
-| Chevrolet | Aveo Sedán LT Plus CVT 2026 | $395,900 | Contado publicado | Sí |
-| Chevrolet | Onix LS TA 2026 | $391,300 | Contado publicado | Sí |
-| Nissan | Versa Sense CVT 2027 | $373,990 | Lista oficial | Sí |
-| Nissan | Versa Advance CVT 2027 | $410,990 | Lista oficial | Sí |
-| Nissan | Magnite Advance CVT 2026 | $408,990 | Lista oficial | Sí |
-| Kia | K3 Sedán L TA 2027 | $335,700 | Lista oficial | Sí |
-| Kia | K3 Sedán LX TA 2027 | $372,800 | Lista oficial | Sí |
-| Kia | K3 Sedán EX TA 2027 | $400,500 | Lista oficial | Sí |
-| Kia | K3 Hatchback EX TA 2027 | $400,500 | Lista oficial | No |
-| Kia | Sonet LX IVT 2027 | $411,900 | Lista oficial | No |
+| Marca | Versión / año | Precio inicial | Modalidad |
+|---|---|---:|---|
+| Chevrolet | Aveo Hatchback LT Plus CVT 2026 | $384,600 | Contado publicado |
+| Chevrolet | Aveo Sedán LT Plus CVT 2026 | $395,900 | Contado publicado |
+| Chevrolet | Onix LS TA 2026 | $391,300 | Contado publicado |
+| Nissan | Versa Sense CVT 2027 | $373,990 | Lista oficial |
+| Nissan | Versa Advance CVT 2027 | $410,990 | Lista oficial |
+| Nissan | Magnite Advance CVT 2026 | $408,990 | Lista oficial |
+| Kia | K3 Sedán L TA 2027 | $335,700 | Lista oficial |
+| Kia | K3 Sedán LX TA 2027 | $372,800 | Lista oficial |
+| Kia | K3 Sedán EX TA 2027 | $400,500 | Lista oficial |
+| Kia | K3 Hatchback EX TA 2027 | $400,500 | Lista oficial |
+| Kia | Sonet LX IVT 2027 | $411,900 | Lista oficial |
 
 Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no cotizaciones finales de distribuidor. Los tres Chevrolet tienen una columna oficial de contado confirmada. Ninguno representa un importe financiado. Los 11 precios tienen evidencia oficial documentada; la interfaz muestra «Lista oficial» para Nissan/Kia sin «por confirmar», que sugería erróneamente incertidumbre sobre la cifra publicada. No se cambian importes, modalidades ni fechas.
 
@@ -90,7 +94,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - Diferenciar apertura por manija, proximidad automática y encendido por botón; conectividad cableada/inalámbrica; métodos VDA y SAE de medición de cajuela. No inferir equipamiento ni comparar volúmenes con métodos incompatibles como si fueran equivalentes.
 - La página «Fuentes y fechas» fue retirada a petición del usuario. Se conserva `data/sources.json` como respaldo documental y los dos enlaces útiles por columna. `fuentes.html` solo redirige al histórico.
 - El histórico contiene observaciones verificadas, nunca registros inventados. No mezclar modalidad de lista, referencia histórica o contado publicado al calcular variaciones. No iniciar automatizaciones o recotizaciones sin petición del usuario.
-- Mantener los 11 IDs originales y los 9 finalistas salvo decisión expresa. Se trabajan los pasos de uno en uno; informar hallazgos o inconsistencias, implementar correcciones y verificar antes de pedir avanzar al siguiente.
+- Mantener los 11 IDs originales; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; informar hallazgos o inconsistencias, implementar correcciones y verificar antes de pedir avanzar al siguiente.
 
 ## Archivos y arquitectura
 
@@ -111,7 +115,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 
 ## Uso y mantenimiento
 
-- Selecciona marca y finalistas, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones.
+- Selecciona marca, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones.
 - En la última fila «Documentación» de cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
 - Para ejecutar localmente: `python -m http.server 8000` y abrir `http://localhost:8000/`. No abrir directamente mediante `file://`.
 - Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, créditos y fallos de carga.

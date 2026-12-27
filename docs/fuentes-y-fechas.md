@@ -1,6 +1,6 @@
 # Paso 09 — Fuentes oficiales y fechas de actualización
 
-**Revisión:** 27/12/2026. Mercado mexicano; 11 versiones, 9 finalistas. Se preservan las 31 características y los importes. No se incorporan precios sujetos a financiamiento.
+**Revisión:** 27/12/2026. Mercado mexicano; 11 versiones. Se preservan las 31 características y los importes. No se incorporan precios sujetos a financiamiento.
 
 ## Registro y resultados
 

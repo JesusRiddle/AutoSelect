@@ -4,7 +4,7 @@
 
 ## Alcance
 
-Se homologaron 11 versiones (3 Chevrolet, 3 Nissan y 5 Kia; 9 finalistas). La vista conserva 31 características en cinco grupos. No se cambiaron precios, dimensiones, potencia, torque, rendimientos, IDs ni selección de finalistas. Este paso reorganiza lo auditado en los pasos 05–07; no añade mediciones ni verifica nuevas fuentes. Las auditorías y referencias originales siguen disponibles.
+Se homologaron 11 versiones (3 Chevrolet, 3 Nissan y 5 Kia). La vista conserva 31 características en cinco grupos. No se cambiaron precios, dimensiones, potencia, torque, rendimientos, IDs. Este paso reorganiza lo auditado en los pasos 05–07; no añade mediciones ni verifica nuevas fuentes. Las auditorías y referencias originales siguen disponibles.
 
 ## Contrato de datos
 
@@ -51,7 +51,7 @@ Se homologaron 11 versiones (3 Chevrolet, 3 Nissan y 5 Kia; 9 finalistas). La vi
 
 ## Comprobación
 
-Se comprobaron los 11 IDs, 9 finalistas, 31 filas, precios y cifras auditadas preservadas, tipos de datos, formato afectado, y coherencia de los filtros y resaltados. No sustituye la prueba visual completa del paso 25.
+Se comprobaron los 11 IDs, 31 filas, precios y cifras auditadas preservadas, tipos de datos, formato afectado, y coherencia de los filtros y resaltados. No sustituye la prueba visual completa del paso 25.
 
 **Ajustes posteriores:** véase [auditoría transversal](auditoria-pasos-01-08.md), que corrige modalidades de precio Chevrolet, comparabilidad, estados nulos y casos límite.
 

@@ -1,14 +1,14 @@
 # Paso 07 — Auditoría Kia México
-**Fecha:** 27/12/2026. Cinco versiones 2027, de ellas tres finalistas. Catálogos oficiales y tablas públicas de precios, sin incorporar bonos de financiamiento. Se verificó visualmente la matriz impresa de cada ficha para interpretar las columnas y los pares de marcas (por ejemplo, USB delanteros/traseros).
+**Fecha:** 27/12/2026. Cinco versiones 2027. Catálogos oficiales y tablas públicas de precios, sin incorporar bonos de financiamiento. Se verificó visualmente la matriz impresa de cada ficha para interpretar las columnas y los pares de marcas (por ejemplo, USB delanteros/traseros).
 
 ## Precios públicos
-| Vehículo | Precio de lista MXN | Finalista |
-|---|---:|---|
-| K3 Sedán L TA | 335,700 | Sí |
-| K3 Sedán LX TA | 372,800 | Sí |
-| K3 Sedán EX TA | 400,500 | Sí |
-| K3 Hatchback EX TA | 400,500 | No |
-| Sonet LX IVT | 411,900 | No |
+| Vehículo | Precio de lista MXN |
+|---|---:|
+| K3 Sedán L TA | 335,700 |
+| K3 Sedán LX TA | 372,800 |
+| K3 Sedán EX TA | 400,500 |
+| K3 Hatchback EX TA | 400,500 |
+| Sonet LX IVT | 411,900 |
 
 Coinciden con la lista de Kia México y con las cifras previas. Son referencias para compra de contado, no ofertas finales confirmadas por un distribuidor; no se usan descuentos condicionados a financiamiento.
 

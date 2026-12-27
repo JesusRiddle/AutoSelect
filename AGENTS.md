@@ -7,7 +7,7 @@ Lee primero `README.md` y el árbol actual del repositorio. El README es el plan
 ## Reglas del proyecto
 
 - Mantén una aplicación estática apta para GitHub Pages, sin backend, secretos ni dependencias externas innecesarias.
-- Preserva los datos reales, IDs de vehículos, finalistas y comparativa concisa de 31 características. No inventes datos o fechas ni completes pendientes por similitud.
+- Preserva los datos reales, IDs de vehículos y comparativa concisa de 31 características. No inventes datos o fechas ni completes pendientes por similitud. Todo vehículo del catálogo es elegible para comparar; no reincorporar clasificaciones o filtros de selección preferente.
 - Solo precios de compra de contado, o lista oficial claramente distinguida. Nada de promociones financieras en el comparador, histórico, CSV o cálculos nuevos. No hagas pasar lista sin cotización como contado confirmado. Muestra los precios de lista oficiales como «Lista oficial», sin «por confirmar»; reserva la indicación de incertidumbre para referencias históricas no verificadas. La auditoría responsive integral se pospone al paso 24, después de la validación formal de JSON (23).
 - Fuentes registradas en `data/sources.json`; no reincorpores la página pública «Fuentes y fechas» ni avisos generales retirados por el usuario. Los dos enlaces por columna deben mantenerse en la última fila «Documentación», nunca en la cabecera. Las cabeceras siguen las tres líneas marca/año, modelo, versión; preservar columnas compactas.
 - Mantén observaciones auténticas por fecha y modalidad en `data/price-history.json`. Las variaciones requieren dos observaciones comparables; no se recotiza ni automatiza por cuenta propia.
@@ -19,6 +19,6 @@ Lee primero `README.md` y el árbol actual del repositorio. El README es el plan
 
 1. Lee los archivos relevantes y el README antes de editar; verifica la última revisión para preservar cambios ajenos.
 2. Realiza el paso autorizado, registra las decisiones relevantes y los límites en documentación. Actualiza el estado del plan del README cuando se complete el paso.
-3. Ejecuta `node --test tests/regression.test.cjs` y verifica los casos funcionales/visuales afectados; añade regresiones apropiadas. Pruebas existentes intencionalmente verifican catálogo base de 11 versiones y 9 finalistas; si el usuario autoriza cambios de alcance, ajusta las pruebas.
+3. Ejecuta `node --test tests/regression.test.cjs` y verifica los casos funcionales/visuales afectados; añade regresiones apropiadas. Pruebas existentes intencionalmente verifican catálogo base de 11 versiones en igualdad de condiciones; si el usuario autoriza cambios de alcance, ajusta las pruebas.
 4. Usa commits atómicos en la rama `main` del repositorio autorizado, sin force push ni sobrescritura de cambios ajenos. Verifica la rama y el despliegue de GitHub Pages. Si no puedes verificar el despliegue, indica que sigue pendiente.
 5. Responde en español, de forma compacta, con estado, cambios, limitaciones relevantes, enlace al sitio y siguiente paso. Avisa si quedan bloqueos o si faltan datos; nunca declares completado lo que no se comprobó.

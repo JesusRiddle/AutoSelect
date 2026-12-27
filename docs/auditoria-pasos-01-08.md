@@ -9,7 +9,7 @@ Fecha: 27/12/2026. Base: `fb5efe57b299351033ca693e3927fdc1d4c61738`.
 | 01 — Repositorio | Rama main, árbol y organización por marca comprobados. |
 | 02 — Comparador | Casos límite de selección, persistencia, filtro de diferencias, CSV y errores de carga corregidos. |
 | 03 — Pages | Archivos estáticos y rutas relativas correctos, sin dependencias para el sitio. La comprobación de despliegue remoto es independiente del commit. |
-| 04 — Recuperación | Se preservan 11 versiones, 9 finalistas y todas las cifras auditadas. |
+| 04 — Recuperación | Se preservan 11 versiones y todas las cifras auditadas. |
 | 05 — Chevrolet | Dos Aveo reclasificados como referencia de contado histórica (**), pues no se recuperó matriz oficial por versión. Onix mantiene contado publicado. |
 | 06 — Nissan | Se conservan precios de lista (*), matices y datos pendientes; combustible normalizado, incluyendo sin plomo para Magnite según auditoría. |
 | 07 — Kia | Precios de lista (*), aspiración pendiente visible, altura Sonet sin rieles con nota, referencias de frenos y acceso conservadas. |
@@ -29,7 +29,7 @@ Fecha: 27/12/2026. Base: `fb5efe57b299351033ca693e3927fdc1d4c61738`.
 
 ## Resultados y límites
 
-- 11 versiones, 9 finalistas, 31 filas, 341 celdas posibles. 16 celdas completamente pendientes (—) y 8 no aplicables (OnStar); hay información parcial y secundaria adicional. No se transforman en datos confirmados.
+- 11 versiones, 31 filas, 341 celdas posibles. 16 celdas completamente pendientes (—) y 8 no aplicables (OnStar); hay información parcial y secundaria adicional. No se transforman en datos confirmados.
 - 1 precio de contado publicado, 8 precios de lista y 2 referencias históricas de contado. Todos necesitan cotización final.
 - Cinco pruebas de regresión con Node, incluidas comprobaciones de las 341 celdas e integración con DOM simulado: `node --test tests/regression.test.cjs`.
 - Se revisó la coherencia con los informes de los pasos 04–08; no se recotizaron vehículos ni se volvió a consultar exhaustivamente cada URL. Consolidar cobertura y vigencia de las fuentes es el paso 09. La prueba visual real y la validación formal integral se mantienen en el plan.
