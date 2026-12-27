@@ -134,7 +134,51 @@ function renderCars(){
 function bestIndex(cars,key){if(!["combined","hp","torque","trunk"].includes(key)||cars.length<2||cars.some(c=>missing(c[key])))return null;if(key==="trunk"&&(cars.some(c=>missing(c.trunkMethod))||new Set(cars.map(c=>c.trunkMethod)).size!==1))return null;const nums=cars.map(c=>c[key]);if(new Set(nums).size===1)return null;return Math.max(...nums);}
 function comparisonGroups(cars){return state.fields.map(([group,fields])=>[group,fields.filter(([key])=>cars.length<2||!$("different").checked||hasDifference(cars,key))]).filter(([,rows])=>rows.length);}
 function vehicleSourceLink(c,kind,text){const rec=state.sources?.vehicles?.[c.id],id=kind==="technical"?rec?.technicalSourceId:rec?.priceSourceId,s=state.sources?.sources?.[id];if(!s||typeof s.url!=="string"||!/^https:\/\//i.test(s.url))return null;const link=el("a","column-link",text);link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",text+" de "+c.brand+" "+c.model+" "+c.version+" "+c.year);return link;}
-function renderTable(){const cars=compared(),root=$("table"),groups=comparisonGroups(cars);root.replaceChildren();$("summary").textContent=cars.length+" vehículos seleccionados visibles";$("different").disabled=cars.length<2;$("csv").disabled=!cars.length||!groups.length;if(!cars.length){root.append(el("div","empty","Selecciona vehículos para comparar."));return;}if(!groups.length){root.append(el("div","empty","No hay diferencias confirmadas entre los vehículos seleccionados. Desactiva «Solo diferencias» para ver todas las características."));return;}const wrap=el("div","table-wrap");wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Tabla comparativa, desplazamiento horizontal");const table=el("table"),thead=el("thead"),head=el("tr"),first=el("th","first","Característica");first.scope="col";head.append(first);for(const c of cars){const th=el("th","",c.brand+" "+c.model);th.scope="col";th.append(el("small","",c.version+" · "+c.year));const links=el("div","column-links");for(const [kind,label] of [["technical","Ficha técnica"],["price","Fuente del precio"]]){const link=vehicleSourceLink(c,kind,label);if(link)links.append(link);}const photo=state.photos?.vehicles?.[c.id];if(["pending","placeholder"].includes(photo?.status)&&typeof photo.officialGalleryUrl==="string"&&/^https:\/\//i.test(photo.officialGalleryUrl)){const gallery=el("a","column-link","Galería oficial");gallery.href=photo.officialGalleryUrl;gallery.target="_blank";gallery.rel="noopener noreferrer";gallery.setAttribute("aria-label","Galería oficial de "+c.brand+" "+c.model+" "+c.year);links.append(gallery);}if(links.children.length)th.append(links);else th.append(el("small","column-source-unavailable","Fuentes no disponibles"));head.append(th);}thead.append(head);table.append(thead);const tbody=el("tbody");for(const [group,rows] of groups){const gr=el("tr","group"),gt=el("th","",group);gt.colSpan=cars.length+1;gr.append(gt);tbody.append(gr);for(const [key,label,fmt] of rows){const tr=el("tr"),th=el("th","",label);th.scope="row";tr.append(th);const best=bestIndex(cars,key);for(const c of cars){const value=valueFor(c,key);let cls=missing(value)||value===NOT_APPLICABLE?"missing":value===true?"yes":value===false||(key==="keylessAccessMode"&&value==="none")?"no":"";if(best!==null&&best===value)cls+=" best";const td=el("td",cls,cellText(c,key,fmt));const tip=cellTooltip(c,key);if(tip)td.title=tip;tr.append(td);}tbody.append(tr);}}table.append(tbody);wrap.append(table);root.append(wrap);}
+function comparisonHeader(c){
+ const th=el("th","compare-vehicle");th.scope="col";
+ th.append(el("span","compare-brand",c.brand+" · "+c.year),el("strong","compare-model",c.model),el("span","compare-version",c.version));
+ return th;
+}
+function comparisonSources(cars){
+ const foot=el("tfoot"),tr=el("tr","compare-sources"),heading=el("th","","Documentación");heading.scope="row";tr.append(heading);
+ for(const c of cars){
+  const td=el("td"),links=el("div","column-links");
+  for(const [kind,label] of [["technical","Ficha técnica"],["price","Fuente del precio"]]){
+   const link=vehicleSourceLink(c,kind,label);if(link)links.append(link);
+  }
+  const photo=state.photos?.vehicles?.[c.id];
+  if(["pending","placeholder"].includes(photo?.status)&&typeof photo.officialGalleryUrl==="string"&&/^https:\/\//i.test(photo.officialGalleryUrl)){
+   const gallery=el("a","column-link","Galería oficial");gallery.href=photo.officialGalleryUrl;gallery.target="_blank";gallery.rel="noopener noreferrer";gallery.setAttribute("aria-label","Galería oficial de "+c.brand+" "+c.model+" "+c.year);links.append(gallery);
+  }
+  if(links.children.length)td.append(links);else td.append(el("small","column-source-unavailable","Fuentes no disponibles"));
+  tr.append(td);
+ }
+ foot.append(tr);return foot;
+}
+function renderTable(){
+ const cars=compared(),root=$("table"),groups=comparisonGroups(cars);
+ root.replaceChildren();$("summary").textContent=cars.length+" vehículos seleccionados visibles";$("different").disabled=cars.length<2;$("csv").disabled=!cars.length||!groups.length;
+ if(!cars.length){root.append(el("div","empty","Selecciona vehículos para comparar."));return;}
+ if(!groups.length){root.append(el("div","empty","No hay diferencias confirmadas entre los vehículos seleccionados. Desactiva «Solo diferencias» para ver todas las características."));return;}
+ const wrap=el("div","table-wrap");wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Tabla comparativa, desplazamiento horizontal");
+ const table=el("table","comparison-table"),thead=el("thead"),head=el("tr"),first=el("th","first","Característica");first.scope="col";head.append(first);
+ for(const c of cars)head.append(comparisonHeader(c));
+ thead.append(head);table.append(thead);
+ const tbody=el("tbody");
+ for(const [group,rows] of groups){
+  const gr=el("tr","group"),gt=el("th","",group);gt.colSpan=cars.length+1;gr.append(gt);tbody.append(gr);
+  for(const [key,label,fmt] of rows){
+   const tr=el("tr"),th=el("th","",label);th.scope="row";tr.append(th);const best=bestIndex(cars,key);
+   for(const c of cars){
+    const value=valueFor(c,key);let cls=missing(value)||value===NOT_APPLICABLE?"missing":value===true?"yes":value===false||(key==="keylessAccessMode"&&value==="none")?"no":"";
+    if(best!==null&&best===value)cls+=" best";
+    const td=el("td",cls,cellText(c,key,fmt));const tip=cellTooltip(c,key);if(tip)td.title=tip;tr.append(td);
+   }
+   tbody.append(tr);
+  }
+ }
+ table.append(tbody,comparisonSources(cars));wrap.append(table);root.append(wrap);
+}
 function render(){renderTabs();renderCars();renderTable();}
 function exportCsv(){const cars=compared(),groups=comparisonGroups(cars);if(!cars.length||!groups.length)return;const rows=[["Categoría","Característica",...cars.map(c=>c.brand+" "+c.model+" "+c.version+" "+c.year)]];for(const [group,fields] of groups){for(const [key,label,fmt] of fields){rows.push([group,label,...cars.map(c=>cellText(c,key,fmt))]);}}const quote=v=>{let s=String(v);if(/^\s*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const csv="\uFEFF"+rows.map(r=>r.map(quote).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=el("a");a.href=url;a.download="autoselect-comparativa.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function load(){try{const read=name=>fetch("data/"+name+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(name);return r.json();});const [fields,registry,photos,...datasets]=await Promise.all([read("comparison-fields"),read("sources").catch(()=>null),read("vehicle-photos").catch(()=>null),...brands.map(b=>read(b.toLowerCase()))]);state.sources=registry?.schemaVersion===1?registry:null;state.photos=photos?.schemaVersion===1?photos:null;if(!Array.isArray(fields)||datasets.some((d,i)=>d.schemaVersion!==2||!Array.isArray(d.vehicles)||d.vehicles.some(c=>c.brand!==brands[i]||typeof c.id!=="string"||!c.id)))throw new Error("Datos incompatibles");state.fields=fields;state.cars=datasets.flatMap(d=>d.vehicles);const ids=new Set(state.cars.map(c=>c.id));if(ids.size!==state.cars.length)throw new Error("IDs duplicados");state.selected=new Set(state.cars.filter(c=>c.finalist).map(c=>c.id));try{const saved=JSON.parse(localStorage.getItem("autoselect-selected-v1"));if(Array.isArray(saved)&&saved.every(id=>typeof id==="string"))state.selected=new Set(saved.filter(id=>ids.has(id)));}catch{}const dates=datasets.map(d=>d.updatedAt).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort(),formatDate=d=>d.split("-").reverse().join("/");$("date").textContent=dates.length===datasets.length?"Datos: "+formatDate(dates[0])+(dates[0]!==dates.at(-1)?" – "+formatDate(dates.at(-1)):""):"Fecha de datos pendiente";state.loading=false;for(const id of ["all","none","sort","finalists"])$(id).disabled=false;render();}catch(e){$("csv").disabled=true;$("different").disabled=true;$("table").replaceChildren(el("div","empty","No se pudieron cargar o validar los datos. Recarga la página; si persiste, revisa los JSON del repositorio. No abras el HTML directamente."));console.error(e);}}

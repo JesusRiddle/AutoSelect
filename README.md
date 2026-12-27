@@ -8,21 +8,25 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **12 de 27 pasos completados (44%). Siguiente: paso 13 — refinamiento de tablas comparativas.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **13 de 27 pasos completados (48%). Siguiente: paso 14 — mejorar navegación y filtros.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 - 11 versiones, 9 finalistas; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtros por marca/finalistas, selección persistente, ordenamiento, solo diferencias, CSV.
-- Enlaces a ficha técnica y fuente del precio en la cabecera de cada columna.
+- Enlaces a ficha técnica y fuente del precio en la última fila de documentación de cada columna. Cabeceras compactas por marca/año, modelo y versión.
 - Identidad visual azul noche/menta, fondos claros, monograma original y favicon.
 - Histórico de precios por marca/vehículo, con gráfica, variación en MXN y porcentaje, fechas, fuente y modalidad. Línea base: **11 observaciones reales del 27/12/2026**; aún no hay una segunda observación comparable. No se actualiza automáticamente.
 - Registro de fuentes centralizado: 37 referencias, 34 recuperadas en la revisión, 3 no recuperadas; 341 asociaciones de evidencia (290 documentadas, 23 parciales, 4 secundarias, 16 pendientes y 8 no aplicables).
-- Hito anterior al paso 11: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas en ese hito. Tras incorporar las fotos, nueve pruebas locales aprobadas. [Commit funcional del paso 11](https://github.com/JesusRiddle/AutoSelect/commit/377d18051c83474bef28479e596605dc558b4034) y [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937): ocho WebP publicados y verificados byte a byte; carga real de las nueve fotos, filtros y selección comprobados en navegador. Nueve pruebas locales aprobadas tras los pasos 11–12. No es aún una versión 1.0.
+- Hito anterior al paso 11: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas en ese hito. Tras incorporar las fotos, nueve pruebas locales aprobadas. [Commit funcional del paso 11](https://github.com/JesusRiddle/AutoSelect/commit/377d18051c83474bef28479e596605dc558b4034) y [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937): ocho WebP publicados y verificados byte a byte; carga real de las nueve fotos, filtros y selección comprobados en navegador. Nueve pruebas locales aprobadas tras los pasos 11–13, incluida la alineación de enlaces del pie con las columnas y el CSV sin documentación. No es aún una versión 1.0.
 
 ### Pasos 11 y 12 completados
 
 El usuario autorizó cerrar el paso 11 con imágenes dummy y suministrará después las fotografías definitivas. Las 11 versiones tienen un archivo WebP provisional independiente en `assets/vehicles/current/<id>.webp`, con etiqueta visible «Imagen provisional». Las imágenes anteriormente documentadas se conservan como referencias, sin mostrarse en las tarjetas. El reemplazo posterior no bloqueará el plan; requiere confirmar correspondencia y permiso de uso. Véase [Fotografías](docs/fotografias.md).
 
-El paso 12 reorganiza las tarjetas con imagen superior, marca/año, modelo y versión, precio de contado o referencia de lista, potencia y rendimiento combinado, y control de selección con estado visible. Mantiene selección persistente, filtros, ordenamiento, CSV, enlaces por columna, histórico y las 31 filas de comparativa. No se modifican especificaciones ni precios. Véase [Tarjetas](docs/tarjetas-vehiculos.md). No avanzar al paso 13 sin autorización.
+El paso 12 reorganiza las tarjetas con imagen superior, marca/año, modelo y versión, precio de contado o referencia de lista, potencia y rendimiento combinado, y control de selección con estado visible. Mantiene selección persistente, filtros, ordenamiento, CSV, enlaces por columna, histórico y las 31 filas de comparativa. No se modifican especificaciones ni precios. Véase [Tarjetas](docs/tarjetas-vehiculos.md). El paso 13 se autorizó posteriormente.
+
+### Paso 13 completado: tablas comparativas compactas
+
+Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versión en tres líneas); sus anchos intrínsecos determinan las columnas, con el texto largo del contenido adaptado sin ocultarlo. La última fila «Documentación» conserva los enlaces de cada vehículo, incluida la galería oficial cuando procede; no cuenta como característica ni se exporta al CSV. Se conservan las 31 filas, orden de vehículos, diferencias, modalidades de precio y primera columna fija durante el desplazamiento horizontal. Véase [Tablas comparativas](docs/tablas-comparativas.md). No avanzar al paso 14 sin autorización.
 
 ## Plan de trabajo (27 pasos)
 
@@ -40,8 +44,8 @@ El paso 12 reorganiza las tarjetas con imagen superior, marca/año, modelo y ver
 | 10 | Diseñar la identidad visual | ✅ Completado |
 | 11 | Incorporar fotografías de los vehículos | ✅ Completado (dummy; fotos definitivas por el usuario) |
 | 12 | Rediseñar tarjetas de vehículos | ✅ Completado |
-| **13** | **Refinar tablas comparativas** | ⬜ Siguiente |
-| 14 | Mejorar navegación y filtros | ⬜ Pendiente |
+| 13 | Refinar tablas comparativas | ✅ Completado |
+| **14** | **Mejorar navegación y filtros** | ⬜ Siguiente |
 | 15 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
 | 16 | Ventajas y desventajas de cada prospecto | ⬜ Pendiente |
 | 17 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ⬜ Pendiente |
@@ -108,7 +112,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 ## Uso y mantenimiento
 
 - Selecciona marca y finalistas, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones.
-- En cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
+- En la última fila «Documentación» de cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
 - Para ejecutar localmente: `python -m http.server 8000` y abrir `http://localhost:8000/`. No abrir directamente mediante `file://`.
 - Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, créditos y fallos de carga.
 
@@ -133,6 +137,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Identidad visual (10)](docs/identidad-visual.md).
 - [Fotografías (11)](docs/fotografias.md) — rutas de sustitución, créditos y referencias.
 - [Tarjetas de vehículos (12)](docs/tarjetas-vehiculos.md).
+- [Tablas comparativas (13)](docs/tablas-comparativas.md).
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
 
 ### Incertidumbres pendientes

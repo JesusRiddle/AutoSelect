@@ -2,14 +2,14 @@
 
 ## Continuidad
 
-Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–12 y ajustes del histórico están completados. El usuario autorizó cerrar el paso 11 con 11 imágenes dummy y proporcionará las fotos definitivas (consultar docs/fotografias.md). El siguiente paso es 13, solo por autorización expresa. Consultar README y docs/tarjetas-vehiculos.md. No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
+Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–13 y ajustes del histórico están completados. El usuario autorizó cerrar el paso 11 con 11 imágenes dummy y proporcionará las fotos definitivas (consultar docs/fotografias.md). El siguiente paso es 14, solo por autorización expresa. Consultar README y docs/tarjetas-vehiculos.md. No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
 
 ## Reglas del proyecto
 
 - Mantén una aplicación estática apta para GitHub Pages, sin backend, secretos ni dependencias externas innecesarias.
 - Preserva los datos reales, IDs de vehículos, finalistas y comparativa concisa de 31 características. No inventes datos o fechas ni completes pendientes por similitud.
 - Solo precios de compra de contado, o lista oficial claramente distinguida. Nada de promociones financieras en el comparador, histórico, CSV o cálculos nuevos. No hagas pasar lista sin cotización como contado confirmado.
-- Fuentes registradas en `data/sources.json`; no reincorpores la página pública «Fuentes y fechas» ni avisos generales retirados por el usuario. Los dos enlaces por columna deben mantenerse.
+- Fuentes registradas en `data/sources.json`; no reincorpores la página pública «Fuentes y fechas» ni avisos generales retirados por el usuario. Los dos enlaces por columna deben mantenerse en la última fila «Documentación», nunca en la cabecera. Las cabeceras siguen las tres líneas marca/año, modelo, versión; preservar columnas compactas.
 - Mantén observaciones auténticas por fecha y modalidad en `data/price-history.json`. Las variaciones requieren dos observaciones comparables; no se recotiza ni automatiza por cuenta propia.
 - Mantén identidad visual existente (azul noche/menta), lenguaje español de México, importes MXN, fechas DD/MM/AAAA en pantalla y YYYY-MM-DD en JSON.
 - Para imágenes, verifica correspondencia con el modelo/año/carrocería y registra su procedencia y autorización; no atribuyas a una versión una imagen ilustrativa sin etiquetarla. No uses imágenes de vehículos que confundan identidades.

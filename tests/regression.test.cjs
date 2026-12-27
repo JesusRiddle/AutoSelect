@@ -87,14 +87,36 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  vm.runInContext('const oldPhotos=state.photos;state.photos=null;render()',ctx);
  assert.ok(photos().every(p=>p.children[0].children[0].textContent==="Foto pendiente"));
  vm.runInContext('state.photos=oldPhotos;render()',ctx);
- const headerLinks=get("table").children[0].children[0].children[0].children[0].children.slice(1).flatMap(th=>th.children.at(-1).children);assert.equal(headerLinks.length,20);assert.equal(headerLinks.filter(a=>a.textContent==="Galería oficial").length,2);assert.ok(headerLinks.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
+ const getTable=()=>get("table").children[0].children[0];
+ const checkTable=(comparedCars)=>{
+  const table=getTable(),[head,body,foot]=table.children,header=head.children[0].children,footer=foot.children[0].children;
+  assert.equal(table.className,"comparison-table");assert.equal(head.tag,"thead");assert.equal(body.tag,"tbody");assert.equal(foot.tag,"tfoot");
+  assert.equal(header.length,comparedCars.length+1);assert.equal(footer.length,comparedCars.length+1);
+  assert.equal(footer[0].textContent,"Documentación");assert.equal(footer[0].scope,"row");
+  for(const [i,c] of comparedCars.entries()){
+   const column=header[i+1];assert.equal(column.scope,"col");assert.equal(column.className,"compare-vehicle");
+   assert.deepEqual(column.children.map(n=>n.className),["compare-brand","compare-model","compare-version"]);
+   assert.deepEqual(column.children.map(n=>n.textContent),[c.brand+" · "+c.year,c.model,c.version]);
+   const links=footer[i+1].children[0].children;const registry=json("sources"),ref=registry.vehicles[c.id];
+   assert.equal(links[0].textContent,"Ficha técnica");assert.equal(links[0].href,registry.sources[ref.technicalSourceId].url);
+   assert.equal(links[1].textContent,"Fuente del precio");assert.equal(links[1].href,registry.sources[ref.priceSourceId].url);
+   assert.ok(links.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
+  }
+  assert.equal(body.children.filter(n=>n.className!=="group").length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
+ };
+ checkTable(cars.filter(c=>c.finalist));
+ const footerLinks=getTable().children[2].children[0].children.slice(1).flatMap(td=>td.children[0].children);
+ assert.equal(footerLinks.length,20);assert.equal(footerLinks.filter(a=>a.textContent==="Galería oficial").length,2);
+
  get("finalists").checked=false;get("finalists").onchange();get("all").onclick();
  assert.equal(vm.runInContext("compared().length",ctx),11);assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,11);
  get("sort").value="price";get("sort").onchange();
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
+ checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();let csv=await blob.text();
- assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.match(csv,/lista, por confirmar/);assert.doesNotMatch(csv,/\*/);
+ assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.match(csv,/lista, por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);
  get("different").checked=true;get("different").onchange();
+ checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();csv=await blob.text();
  assert.equal(csv.split("\r\n").length,1+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
  vm.runInContext('state.brand="Kia";render()',ctx);get("none").onclick();

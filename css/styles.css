@@ -146,12 +146,29 @@ footer a { color: var(--accent); }
   *, *::before, *::after { transition: none !important; }
 }
 
-/* Enlaces de documentación integrados en las columnas. */
-.column-links { display:flex; flex-direction:column; align-items:flex-start; gap:3px; margin-top:7px; }
-.column-links a { color:var(--mint); font-size:11px; font-weight:550; text-decoration:underline; text-underline-offset:2px; line-height:1.35; }
-.column-links a:hover { color:white; }
-.column-links a:focus-visible { outline-color:var(--mint); }
-.column-source-unavailable { color:#D5E2EE; }
+/* Paso 13: ancho intrínseco de la cabecera, celdas legibles y documentación al pie. */
+#table .table-wrap { width:fit-content; max-width:100%; }
+.comparison-table { width:min-content; min-width:0; table-layout:auto; font-size:12px; }
+.comparison-table th,.comparison-table td { min-width:0; max-width:none; padding:8px 9px; line-height:1.4; overflow-wrap:anywhere; }
+.comparison-table thead .first,.comparison-table tbody th:not([colspan]),.comparison-table tfoot th { width:164px; min-width:164px; max-width:164px; }
+.comparison-table thead th { vertical-align:top; padding-block:12px; }
+.comparison-table .compare-vehicle { min-width:87px; }
+.compare-vehicle > span,.compare-vehicle > strong { display:block; white-space:nowrap; }
+.compare-brand { color:var(--mint); font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.055em; }
+.compare-model { color:var(--nav-text); font-size:14px; font-weight:750; line-height:1.35; margin-block:2px; }
+.compare-version { color:#A9D9D3; font-size:11px; font-weight:450; }
+.comparison-table tr.group th { padding:8px 9px; }
+.comparison-table tbody tr:last-child > * { border-bottom:1px solid var(--line); }
+.comparison-table tfoot th { position:sticky; left:0; z-index:1; background:#F8FAFC; color:var(--ink); font-weight:650; }
+.comparison-table tfoot td { background:#F8FAFC; vertical-align:top; }
+.column-links { display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
+.column-links a { color:var(--accent); font-size:11px; font-weight:600; text-decoration:underline; text-underline-offset:2px; line-height:1.35; }
+.column-links a:hover { color:var(--accent-dark); }
+.column-source-unavailable { color:var(--muted); }
+@media (max-width:680px) {
+ .comparison-table thead .first,.comparison-table tbody th:not([colspan]),.comparison-table tfoot th { width:132px; min-width:132px; max-width:132px; }
+ .comparison-table th,.comparison-table td { padding:7px 8px; }
+}
 .history-filters { display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; }
 .history-filters label { display:grid; gap:5px; color:var(--muted); font-size:13px; font-weight:600; min-width:0; }
 .history-filters select { max-width:100%; }
