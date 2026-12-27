@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const brands=["Chevrolet","Nissan","Kia"];
 const money=new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
-const number=new Intl.NumberFormat("es-MX",{maximumFractionDigits:2});
+const number=new Intl.NumberFormat("es-MX",{maximumFractionDigits:3});
 const state={brand:"Todas",cars:[],fields:[],selected:new Set(),initialized:false};
 const missing=v=>v===undefined||v===null||v==="";
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}

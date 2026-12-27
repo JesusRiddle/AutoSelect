@@ -19,6 +19,24 @@
       [
         "promoType",
         "Condición de promoción"
+      ],
+      [
+        "promoTradeInBonus",
+        "Bono incluido por auto a cuenta (máx.)",
+        "money"
+      ],
+      [
+        "promoPriceNoTradeIn",
+        "Precio crédito sin toma a cuenta (estimado, antes de intereses)",
+        "money"
+      ],
+      [
+        "promoValidUntil",
+        "Vigencia de promoción"
+      ],
+      [
+        "priceCheckedAt",
+        "Fecha de cotejo comercial"
       ]
     ]
   ],
@@ -76,6 +94,22 @@
       [
         "steeringType",
         "Tipo de dirección"
+      ],
+      [
+        "powerRpm",
+        "Régimen de potencia (rpm)"
+      ],
+      [
+        "torqueRpm",
+        "Régimen de torque (rpm)"
+      ],
+      [
+        "frontSuspension",
+        "Suspensión delantera"
+      ],
+      [
+        "rearSuspension",
+        "Suspensión trasera"
       ]
     ]
   ],
@@ -188,7 +222,7 @@
       ],
       [
         "steeringAdjustable",
-        "Volante ajustable (sin detalle)"
+        "Volante ajustable"
       ],
       [
         "steeringHeight",
@@ -245,6 +279,38 @@
       [
         "sunroof",
         "Quemacocos"
+      ],
+      [
+        "tires",
+        "Medida de neumáticos"
+      ],
+      [
+        "entryKeyless",
+        "Entrada sin llave en manijas"
+      ],
+      [
+        "bluetooth",
+        "Bluetooth"
+      ],
+      [
+        "radioAmFm",
+        "Radio AM/FM"
+      ],
+      [
+        "frontUsb",
+        "Puertos USB delanteros"
+      ],
+      [
+        "audioUsb",
+        "USB en sistema de audio"
+      ],
+      [
+        "ledTailLights",
+        "Luces traseras LED"
+      ],
+      [
+        "onstarWifi",
+        "OnStar Wi-Fi integrado"
       ]
     ]
   ],
@@ -338,6 +404,26 @@
       [
         "latinNcap",
         "Latin NCAP (referencia histórica)"
+      ],
+      [
+        "ebd",
+        "Distribución electrónica de frenado"
+      ],
+      [
+        "seatbeltReminder",
+        "Alerta cinturones en todas las plazas"
+      ],
+      [
+        "antiTheftAlarm",
+        "Alarma antirrobo"
+      ],
+      [
+        "childDoorLock",
+        "Seguro infantil en puertas traseras"
+      ],
+      [
+        "spareWheel",
+        "Llanta de refacción"
       ]
     ]
   ],
@@ -354,7 +440,7 @@
       ],
       [
         "width",
-        "Ancho sin espejos (m)"
+        "Ancho (m)"
       ],
       [
         "height",
@@ -370,7 +456,23 @@
       ],
       [
         "weight",
-        "Peso (kg)"
+        "Peso declarado (kg; verificar definición)"
+      ],
+      [
+        "grossWeight",
+        "Peso bruto vehicular (kg)"
+      ],
+      [
+        "warranty",
+        "Garantía de fábrica"
+      ],
+      [
+        "groundClearanceLoaded",
+        "Altura libre al suelo con carga completa (mm)"
+      ],
+      [
+        "turningDiameter",
+        "Diámetro de giro (m)"
       ]
     ]
   ]

@@ -37,6 +37,10 @@ En GitHub: Settings → Pages → Deploy from a branch → main → /(root) → 
 
 Se ampliaron las tablas de 49 a 87 características comparables y se incorporaron 258 valores recuperados de la conversación previa. Consulte [el informe de recuperación](docs/recuperacion-tablas.md) para conocer las cifras, cambios y límites.
 
+## Auditoría de Chevrolet (paso 05)
+
+Se cotejaron los tres Chevrolet 2026 con las fichas de México y documentación comercial. Véase [el informe de auditoría](docs/auditoria-chevrolet.md) para las fuentes, las diferencias y los datos pendientes. Las promociones se conservan con su vigencia y condiciones.
+
 ## Pendientes
 
 - Verificar fichas técnicas oficiales, completar atributos faltantes y vincular fuentes por vehículo.

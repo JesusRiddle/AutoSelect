@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "MX",
   "updatedAt": "2026-12-27",
-  "verification": "Datos recuperados de las tablas previas del 27/12/2026, no cotejados con fichas oficiales. Ver docs/recuperacion-tablas.md para límites de recuperación.",
+  "verification": "Auditoría del 27/12/2026: fichas oficiales Chevrolet 2026, manuales y condiciones comerciales de diciembre. Los atributos aún no corroborados permanecen pendientes. Véase docs/auditoria-chevrolet.md.",
   "vehicles": [
     {
       "brand": "Chevrolet",
@@ -10,8 +10,8 @@
       "priceType": "Contado",
       "currency": "MXN",
       "finalist": true,
-      "promoType": "Financiado",
-      "source": "Comparativa Autos Chevrolet del 27/12/2026",
+      "promoType": "Crédito GM Financial + toma a cuenta",
+      "source": "Chevrolet México — ficha técnica 2026 y documentación oficial, consulta 27/12/2026",
       "id": "chevrolet-aveo-hb",
       "model": "Aveo Hatchback",
       "version": "LT Plus automático",
@@ -27,9 +27,7 @@
       "combined": 18.2,
       "length": 4.17,
       "trunk": 304,
-      "wheels": "Aluminio 15″",
-      "startButton": false,
-      "proximity": false,
+      "wheels": "Aluminio bitono 15″",
       "reverseCamera": true,
       "reverseSensors": true,
       "screenIn": 8,
@@ -43,12 +41,102 @@
       "esc": true,
       "tpms": true,
       "steeringHeight": true,
-      "steeringDepth": false,
       "centerArmrest": true,
       "powerMirrors": true,
       "rearBrakes": "Disco",
-      "onstar": false,
-      "touchscreen8": true
+      "touchscreen8": true,
+      "powerRpm": 5800,
+      "torqueRpm": "3400–4400",
+      "drive": "Delantera",
+      "fuel": "Gasolina ≥92 RON",
+      "tank": 45,
+      "width": 1.695,
+      "height": 1.49,
+      "wheelbase": 2.55,
+      "steeringType": "Eléctrica",
+      "frontSuspension": "McPherson",
+      "rearSuspension": "Eje torsional",
+      "headlightType": "Halógeno con proyector",
+      "ledHeadlights": false,
+      "wirelessCarplay": false,
+      "wirelessAndroidAuto": false,
+      "speakers": 4,
+      "frontUsb": 2,
+      "bluetooth": true,
+      "radioAmFm": true,
+      "steeringAdjustable": true,
+      "powerFoldingMirrors": false,
+      "powerWindows": true,
+      "powerLocks": true,
+      "rearSplit6040": true,
+      "upholstery": "Tela",
+      "instrumentCluster": "Monocromático 3.5″",
+      "abs": true,
+      "isofix": true,
+      "allWheelDisc": true,
+      "frontBrakes": "Disco",
+      "seatbeltReminder": true,
+      "antiTheftAlarm": true,
+      "childDoorLock": true,
+      "spareWheel": "Temporal 16″",
+      "warranty": "3 años o 60,000 km",
+      "highway": 24.5,
+      "range": 819,
+      "tires": "185/60 R15",
+      "historicalUnverified": {
+        "startButton": false,
+        "proximity": false,
+        "steeringDepth": false,
+        "onstar": false
+      },
+      "promoTradeInBonus": 10000,
+      "promoPriceNoTradeIn": 308800,
+      "promoValidUntil": "2027-01-04",
+      "priceCheckedAt": "2026-12-27",
+      "auditStatus": "Auditado parcialmente: fichas oficiales; campos no corroborados pendientes",
+      "auditedAt": "2026-12-27",
+      "rangeMethod": "Cálculo: tanque × consumo combinado oficial; sin reserva. No es autonomía real.",
+      "promoPriceNote": "Precio anunciado del vehículo, no costo total del crédito; sujeto a aprobación, disponibilidad y condiciones del plan. Excluyente con MSI; sin toma a cuenta el importe calculado aumenta $10,000.",
+      "auditNotes": [
+        "La ficha LT Plus confirma volante con ajuste de altura, no especifica el ajuste de profundidad. El manual genérico incluye mecanismos de llave física y de botón según equipamiento; no confirma cuál corresponde a LT Plus.",
+        "La web informa PBV 1,530 kg; el manual en su columna de hatchback CVT indica masa total 1,580 kg y «peso útil» 1,170 kg. No se mezclan ni se incorporan como peso en vacío hasta confirmar la definición y el código de versión.",
+        "Precio de referencia conservado de la comparativa; importes corroborados por la tienda oficial Chevrolet en Mercado Libre y condiciones GM."
+      ],
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/fleet/02-pdf/fichas-tecnicas/2026/eficientes/ficha-tecnica-aveo-hb-2026-v2.pdf",
+          "trim": "LT Plus"
+        },
+        {
+          "kind": "official-spec",
+          "url": "https://www.chevrolet.com.mx/autos/auto-aveo-hatchback/especificaciones-automotriz"
+        },
+        {
+          "kind": "official-manual",
+          "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-aveo-sedan/mov/02-pdf/2026-aveo-nb-manual-de-propietario.pdf",
+          "pages": "156–162 (familia Aveo, motor y CVT)"
+        },
+        {
+          "kind": "official-model",
+          "url": "https://www.chevrolet.com.mx/cars/2026-aveo-hb"
+        },
+        {
+          "kind": "official-promotion-terms",
+          "url": "https://ppigmm.com.mx/servicios/gmds/html/Chevrolet/2026/promociones.html/?category=Autos"
+        },
+        {
+          "kind": "official-store-listing",
+          "url": "https://www.mercadolibre.com.mx/vpp/MLM-5601445222-aveo-hatchback-2026-_JM"
+        },
+        {
+          "kind": "secondary-list-price",
+          "url": "https://www.todosobreautos.com/mexico/chevrolet/precios/"
+        }
+      ],
+      "groundClearanceLoaded": 125,
+      "turningDiameter": 10.6,
+      "audioUsb": true
     },
     {
       "brand": "Chevrolet",
@@ -56,8 +144,8 @@
       "priceType": "Contado",
       "currency": "MXN",
       "finalist": true,
-      "promoType": "Financiado",
-      "source": "Comparativa Autos Chevrolet del 27/12/2026",
+      "promoType": "Crédito GM Financial + toma a cuenta",
+      "source": "Chevrolet México — ficha técnica 2026 y documentación oficial, consulta 27/12/2026",
       "id": "chevrolet-aveo-sedan",
       "model": "Aveo Sedán",
       "version": "LT Plus automático",
@@ -67,7 +155,7 @@
       "length": 4.49,
       "trunk": 475,
       "wheels": "Aluminio bitono 15″",
-      "engine": "1.5 L",
+      "engine": "1.5 L atmosférico",
       "hp": 98,
       "transmission": "CVT",
       "airbags": 6,
@@ -77,7 +165,106 @@
       "screenIn": 8,
       "carplay": true,
       "androidAuto": true,
-      "touchscreen8": true
+      "touchscreen8": true,
+      "cylinders": 4,
+      "torque": 105,
+      "powerRpm": 5800,
+      "torqueRpm": "3400–4400",
+      "drive": "Delantera",
+      "fuel": "Gasolina ≥92 RON",
+      "tank": 45,
+      "width": 1.695,
+      "height": 1.49,
+      "wheelbase": 2.55,
+      "steeringType": "Eléctrica",
+      "frontSuspension": "McPherson",
+      "rearSuspension": "Eje torsional",
+      "headlightType": "Halógeno con proyector",
+      "ledHeadlights": false,
+      "ledDrl": true,
+      "wirelessCarplay": false,
+      "wirelessAndroidAuto": false,
+      "speakers": 4,
+      "frontUsb": 2,
+      "rearUsb": true,
+      "bluetooth": true,
+      "radioAmFm": true,
+      "steeringControls": true,
+      "steeringHeight": true,
+      "steeringAdjustable": true,
+      "powerMirrors": true,
+      "powerFoldingMirrors": false,
+      "powerWindows": true,
+      "powerLocks": true,
+      "centerArmrest": true,
+      "rearSplit6040": true,
+      "upholstery": "Tela",
+      "instrumentCluster": "Monocromático 3.5″",
+      "abs": true,
+      "esc": true,
+      "tpms": true,
+      "isofix": true,
+      "allWheelDisc": true,
+      "frontBrakes": "Disco",
+      "rearBrakes": "Disco",
+      "seatbeltReminder": true,
+      "antiTheftAlarm": true,
+      "childDoorLock": true,
+      "spareWheel": "Temporal 16″",
+      "warranty": "3 años o 60,000 km",
+      "city": 14.9,
+      "highway": 24.3,
+      "combined": 18,
+      "range": 810,
+      "tires": "185/60 R15",
+      "promoTradeInBonus": 10000,
+      "promoPriceNoTradeIn": 307900,
+      "promoValidUntil": "2027-01-04",
+      "priceCheckedAt": "2026-12-27",
+      "auditStatus": "Auditado parcialmente: fichas oficiales; campos no corroborados pendientes",
+      "auditedAt": "2026-12-27",
+      "rangeMethod": "Cálculo: tanque × consumo combinado oficial; sin reserva. No es autonomía real.",
+      "promoPriceNote": "Precio anunciado del vehículo, no costo total del crédito; sujeto a aprobación, disponibilidad y condiciones del plan. Excluyente con MSI; sin toma a cuenta el importe calculado aumenta $10,000.",
+      "auditNotes": [
+        "La ficha LT Plus confirma volante con altura, pero no documenta profundidad ni acceso sin llave. Manual genérico incluye equipamientos opcionales; se mantiene pendiente la confirmación por versión.",
+        "La página comercial publica PBV 1,550 kg; el manual, columna sedán CVT, indica masa total 1,600 kg y «peso útil» 1,190 kg. Se mantienen pendientes los pesos para evitar comparar definiciones distintas.",
+        "Precio de lista y promocional corroborados por publicaciones de diciembre y oferta GM; no se recuperó tabla de precios por versión directamente del sitio oficial. El precio de contado anterior se conserva como histórico."
+      ],
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/fleet/02-pdf/fichas-tecnicas/2026/eficientes/ficha-tecnica-aveo-sedan-2026.pdf",
+          "trim": "LT Plus"
+        },
+        {
+          "kind": "official-spec",
+          "url": "https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan/especificaciones-automotriz"
+        },
+        {
+          "kind": "official-manual",
+          "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-aveo-sedan/mov/02-pdf/2026-aveo-nb-manual-de-propietario.pdf",
+          "pages": "156–162 (familia Aveo, motor y CVT)"
+        },
+        {
+          "kind": "official-model",
+          "url": "https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan"
+        },
+        {
+          "kind": "official-promotion-terms",
+          "url": "https://ppigmm.com.mx/servicios/gmds/html/Chevrolet/2026/promociones.html/?category=Autos"
+        },
+        {
+          "kind": "secondary-commercial",
+          "url": "https://www.todosobreautos.com/chevrolet-gmc-buick-precios-diciembre-2026/"
+        },
+        {
+          "kind": "secondary-list-price",
+          "url": "https://www.todosobreautos.com/mexico/chevrolet/precios/"
+        }
+      ],
+      "groundClearanceLoaded": 125,
+      "turningDiameter": 10.6,
+      "audioUsb": true
     },
     {
       "brand": "Chevrolet",
@@ -85,8 +272,8 @@
       "priceType": "Contado",
       "currency": "MXN",
       "finalist": true,
-      "promoType": "Financiado",
-      "source": "Comparativa Autos Chevrolet del 27/12/2026",
+      "promoType": "Crédito GM Financial + toma a cuenta",
+      "source": "Chevrolet México — ficha técnica 2026 y documentación oficial, consulta 27/12/2026",
       "id": "chevrolet-onix-ls",
       "model": "Onix",
       "version": "LS automático",
@@ -120,7 +307,89 @@
       "centerArmrest": true,
       "powerMirrors": true,
       "rearBrakes": "Tambor",
-      "touchscreen8": false
+      "touchscreen8": false,
+      "powerRpm": 5800,
+      "torqueRpm": "1500",
+      "fuel": "Gasolina sin plomo ≥92 RON",
+      "highway": 31.6,
+      "tank": 44,
+      "range": 1025,
+      "length": 4.474,
+      "width": 1.73,
+      "height": 1.47,
+      "wheelbase": 2.6,
+      "trunk": 469,
+      "grossWeight": 1497,
+      "steeringType": "Eléctrica",
+      "frontSuspension": "McPherson",
+      "smartKey": true,
+      "entryKeyless": true,
+      "wirelessCarplay": false,
+      "wirelessAndroidAuto": false,
+      "speakers": 6,
+      "bluetooth": true,
+      "radioAmFm": true,
+      "powerWindows": true,
+      "steeringAdjustable": true,
+      "rearSplit6040": true,
+      "upholstery": "Tela",
+      "driverSeatHeight": false,
+      "remoteStart": false,
+      "ledHeadlights": false,
+      "headlightType": "Halógeno",
+      "ledTailLights": false,
+      "sunroof": false,
+      "onstarWifi": false,
+      "abs": true,
+      "isofix": true,
+      "brakeAssist": true,
+      "ebd": true,
+      "frontBrakes": "Disco",
+      "allWheelDisc": false,
+      "warranty": "3 años o 60,000 km",
+      "promoTradeInBonus": 10000,
+      "promoPriceNoTradeIn": 305300,
+      "promoValidUntil": "2027-01-04",
+      "priceCheckedAt": "2026-12-27",
+      "auditStatus": "Auditado parcialmente: fichas oficiales; campos no corroborados pendientes",
+      "auditedAt": "2026-12-27",
+      "rangeMethod": "Cálculo: tanque × consumo combinado oficial; sin reserva. No es autonomía real.",
+      "promoPriceNote": "Precio anunciado del vehículo, no costo total del crédito; sujeto a aprobación, disponibilidad y condiciones del plan. Excluyente con MSI; sin toma a cuenta el importe calculado aumenta $10,000.",
+      "auditNotes": [
+        "Entrada sin llave en la manija confirmada; la ficha no afirma desbloqueo automático al acercarse o bloqueo automático al alejarse. Botón de encendido confirmado.",
+        "OnStar de asistencia sí; hotspot Wi-Fi no. Radio AM/FM con Bluetooth y USB, sin pantalla táctil de 8″ ni integración CarPlay/Android Auto. No se asigna tamaño de pantallas distintas.",
+        "El precio de contado y financiado coinciden con la tabla de GM; la promoción incluye hasta $10,000 por toma a cuenta y es excluyente con meses sin intereses.",
+        "El fabricante informa PBV 1,497 kg; no se utiliza como peso en vacío. Asistente de arranque en pendiente anunciado para el modelo, sin identificación de columna LS TA; pendiente en la ficha de versión."
+      ],
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/fleet/02-pdf/fichas-tecnicas/2026/eficientes/ficha-tecnica-onix-2026-tld.pdf",
+          "trim": "LS TA"
+        },
+        {
+          "kind": "official-spec",
+          "url": "https://www.chevrolet.com.mx/autos/sedan-deportivo-onix/especificaciones-tecnicas"
+        },
+        {
+          "kind": "official-manual",
+          "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-onix/mov/02-pdf/Manual-de-Propietario-2026.pdf",
+          "pages": "139, combustible"
+        },
+        {
+          "kind": "official-model",
+          "url": "https://www.chevrolet.com.mx/autos/sedan-deportivo-onix"
+        },
+        {
+          "kind": "official-price",
+          "url": "https://ppigmm.com.mx/servicios/html_gmds/2026/onix/CHONI01/precios.html"
+        },
+        {
+          "kind": "official-promotion-terms",
+          "url": "https://ppigmm.com.mx/servicios/gmds/html/Chevrolet/2026/promociones.html/?category=Autos"
+        }
+      ],
+      "audioUsb": true
     }
   ]
 }
