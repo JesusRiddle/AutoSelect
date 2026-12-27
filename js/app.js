@@ -18,6 +18,7 @@ if(key==="phoneIntegration"){
  if(a===p&&typeof a==="boolean")return a;
  return "Android Auto: "+display(a)+" / CarPlay: "+display(p);
 }
+if(key==="proximity"&&c.keylessAccessNote)return c.keylessAccessNote;
 if(key==="proximity"&&c.entryKeyless===true)return "Sí (manija)";
 if(key==="screenIn"&&missing(c.screenIn)&&c.screenNote)return c.screenNote;
 if(key==="height"&&!missing(c.heightWithRoofRails))return number.format(c.height)+" / "+number.format(c.heightWithRoofRails)+" con rieles";

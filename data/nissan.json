@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "MX",
   "updatedAt": "2026-12-27",
-  "verification": "Largo y altura cotejados en ficha oficial del año-modelo el 27/12/2026. El resto se conserva de las comparativas previas y queda pendiente de auditoría completa.",
+  "verification": "Auditoría documental completada 27/12/2026: Versa 2027 Sense/Advance CVT y Magnite 2026 Advance CVT; fichas y precios de lista oficiales. Valores ambiguos quedan pendientes o en historicalUnverified. No se actualizaron promociones financieras.",
   "vehicles": [
     {
       "brand": "Nissan",
@@ -19,7 +19,7 @@
       "isofix": true,
       "startButton": true,
       "smartKey": true,
-      "source": "Comparativa Autos Nissan del 27/12/2026",
+      "source": "Nissan México — catálogo del año-modelo y tabla de precios, consulta 27/12/2026",
       "promoType": "CrediNissan",
       "year": 2027,
       "model": "Versa",
@@ -69,7 +69,6 @@
       "instrumentCluster": "Analógico",
       "ledHeadlights": true,
       "autoHeadlights": false,
-      "rearAirVents": false,
       "centerArmrest": false,
       "rearSplit6040": false,
       "powerFoldingMirrors": false,
@@ -78,7 +77,65 @@
       "forwardCollisionWarning": true,
       "headlightType": "LED",
       "dimensionsCheckedAt": "2026-12-27",
-      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf"
+      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf",
+      "steeringControls": true,
+      "steeringHeight": true,
+      "steeringDepth": true,
+      "powerLocks": true,
+      "bluetooth": true,
+      "radioAmFm": true,
+      "touchscreen8": false,
+      "onstar": false,
+      "upholstery": "Tela",
+      "antiTheftAlarm": true,
+      "allWheelDisc": false,
+      "warranty": "3 años / 60,000 km (lo que ocurra primero)",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio de lista oficial no sujeto a la oferta CrediNissan anunciada; referencia para compra de contado, no cotización final del distribuidor.",
+      "rangeMethod": "Consumo combinado oficial × capacidad de tanque. Estimación teórica, no autonomía garantizada.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf",
+          "trim": "Sense CVT"
+        },
+        {
+          "kind": "official-list-price",
+          "url": "https://www.nissan.com.mx/vehiculos/todos/versa.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://www.nissan.com.mx/duenos-nissan/respaldo-nissan/garantia-extendida.html"
+        }
+      ],
+      "auditNotes": [
+        "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
+        "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
+        "iKey con botón de arranque sí; aproximación/alejamiento automático no. La ficha no aclara apertura pasiva mediante manija ni cámara trasera independiente; el AVM 360° no aplica.",
+        "Las luces diurnas LED están reservadas a Exclusive CVT; los faros principales LED sí aplican a ambas versiones. Los USB traseros solo están en Advance y Exclusive."
+      ],
+      "powerRpm": 6300,
+      "torqueRpm": 4000,
+      "frontSuspension": "McPherson independiente con barra estabilizadora",
+      "rearSuspension": "Eje semirrígido",
+      "grossWeight": 1605,
+      "ebd": true,
+      "hillStart": true,
+      "cruiseControl": true,
+      "highBeamAssist": false,
+      "driverAttention": false,
+      "ledDrl": false,
+      "ledTailLights": true,
+      "rearUsb": false,
+      "frontUsb": 2,
+      "tires": "195/65 R15",
+      "spareWheel": "Temporal",
+      "historicalUnverified": {
+        "rearAirVents": false
+      },
+      "keylessAccessNote": "Sin apertura automática; manija por confirmar"
     },
     {
       "brand": "Nissan",
@@ -95,7 +152,7 @@
       "isofix": true,
       "startButton": true,
       "smartKey": true,
-      "source": "Comparativa Autos Nissan del 27/12/2026",
+      "source": "Nissan México — catálogo del año-modelo y tabla de precios, consulta 27/12/2026",
       "promoType": "CrediNissan",
       "year": 2027,
       "model": "Versa",
@@ -123,7 +180,7 @@
       "promoPrice": 363990,
       "weight": 1147,
       "trunk": 482,
-      "wheels": "Aluminio 16″",
+      "wheels": "Aluminio maquinado 16″",
       "proximity": true,
       "camera360": true,
       "carplay": true,
@@ -145,7 +202,6 @@
       "instrumentCluster": "TFT 7″",
       "ledHeadlights": true,
       "autoHeadlights": true,
-      "rearAirVents": false,
       "centerArmrest": true,
       "rearSplit6040": true,
       "powerFoldingMirrors": false,
@@ -155,7 +211,64 @@
       "reverseCamera": true,
       "headlightType": "LED",
       "dimensionsCheckedAt": "2026-12-27",
-      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf"
+      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf",
+      "steeringControls": true,
+      "steeringHeight": true,
+      "steeringDepth": true,
+      "powerLocks": true,
+      "bluetooth": true,
+      "radioAmFm": true,
+      "touchscreen8": false,
+      "onstar": false,
+      "upholstery": "Tela",
+      "antiTheftAlarm": true,
+      "allWheelDisc": false,
+      "warranty": "3 años / 60,000 km (lo que ocurra primero)",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio de lista oficial no sujeto a la oferta CrediNissan anunciada; referencia para compra de contado, no cotización final del distribuidor.",
+      "rangeMethod": "Consumo combinado oficial × capacidad de tanque. Estimación teórica, no autonomía garantizada.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf",
+          "trim": "Advance CVT"
+        },
+        {
+          "kind": "official-list-price",
+          "url": "https://www.nissan.com.mx/vehiculos/todos/versa.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://www.nissan.com.mx/duenos-nissan/respaldo-nissan/garantia-extendida.html"
+        }
+      ],
+      "auditNotes": [
+        "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
+        "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
+        "AVM 360° con detección de movimiento; incluye imagen de reversa. Apertura al acercarse y cierre al alejarse disponibles.",
+        "Las luces diurnas LED están reservadas a Exclusive CVT; los faros principales LED sí aplican a ambas versiones. Los USB traseros solo están en Advance y Exclusive."
+      ],
+      "powerRpm": 6300,
+      "torqueRpm": 4000,
+      "frontSuspension": "McPherson independiente con barra estabilizadora",
+      "rearSuspension": "Eje semirrígido",
+      "grossWeight": 1605,
+      "ebd": true,
+      "hillStart": true,
+      "cruiseControl": true,
+      "highBeamAssist": false,
+      "driverAttention": false,
+      "ledDrl": false,
+      "ledTailLights": true,
+      "rearUsb": true,
+      "frontUsb": 2,
+      "tires": "205/55 R16",
+      "spareWheel": "Temporal",
+      "historicalUnverified": {
+        "rearAirVents": false
+      }
     },
     {
       "brand": "Nissan",
@@ -163,7 +276,6 @@
       "currency": "MXN",
       "finalist": true,
       "transmission": "CVT",
-      "drive": "Delantera",
       "airbags": 6,
       "abs": true,
       "esc": true,
@@ -172,7 +284,7 @@
       "isofix": true,
       "startButton": true,
       "smartKey": true,
-      "source": "Comparativa Autos Nissan del 27/12/2026",
+      "source": "Nissan México — catálogo del año-modelo y tabla de precios, consulta 27/12/2026",
       "promoType": "CrediNissan",
       "id": "nissan-magnite-advance",
       "model": "Magnite",
@@ -201,8 +313,6 @@
       "proximity": true,
       "camera360": true,
       "screenIn": 8,
-      "aeb": false,
-      "pedestrianDetection": false,
       "carplay": true,
       "androidAuto": true,
       "wirelessCarplay": true,
@@ -212,10 +322,8 @@
       "steeringAdjustable": true,
       "driverSeatHeight": true,
       "tpms": true,
-      "blindSpot": false,
       "frontBrakes": "Disco",
       "rearBrakes": "Tambor",
-      "wirelessCharger": false,
       "steeringType": "Eléctrica",
       "airConditioning": "Automático",
       "speakers": 6,
@@ -227,11 +335,74 @@
       "centerArmrest": true,
       "rearSplit6040": true,
       "powerFoldingMirrors": true,
-      "remoteStart": true,
-      "movingObjectDetection": false,
-      "forwardCollisionWarning": false,
       "dimensionsCheckedAt": "2026-12-27",
-      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/magnite/my26/vlp/catalogos/nissan-2026-magnite-catalogo.pdf"
+      "dimensionsSource": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/magnite/my26/vlp/catalogos/nissan-2026-magnite-catalogo.pdf",
+      "steeringControls": true,
+      "steeringHeight": true,
+      "steeringDepth": true,
+      "powerLocks": true,
+      "bluetooth": true,
+      "radioAmFm": true,
+      "touchscreen8": true,
+      "onstar": false,
+      "upholstery": "Tela",
+      "antiTheftAlarm": true,
+      "allWheelDisc": false,
+      "warranty": "3 años / 60,000 km (lo que ocurra primero)",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio de lista oficial no sujeto a la oferta CrediNissan anunciada; referencia para compra de contado, no cotización final del distribuidor.",
+      "rangeMethod": "Consumo combinado oficial × capacidad de tanque. Estimación teórica, no autonomía garantizada.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/magnite/my26/vlp/catalogos/nissan-2026-magnite-catalogo.pdf",
+          "trim": "Advance CVT"
+        },
+        {
+          "kind": "official-list-price",
+          "url": "https://www.nissan.com.mx/vehiculos/todos/magnite.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://www.nissan.com.mx/duenos-nissan/respaldo-nissan/garantia-extendida.html"
+        },
+        {
+          "kind": "official-versions",
+          "url": "https://www.nissan.com.mx/vehiculos/todos/magnite/precios-y-versiones.html"
+        }
+      ],
+      "auditNotes": [
+        "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
+        "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
+        "La ficha confirma luces diurnas LED aunque los faros principales son halógenos; monitor AVM y cámara de reversa, apertura por proximidad, aire automático con salidas traseras y volante ajustable en altura/profundidad.",
+        "USB trasero: la web enumera el equipo sin mostrar una marca verificable en la columna Advance CVT; la ficha PDF no lo desglosa. Encendido remoto: dos ediciones del catálogo 2026 difieren. No se asigna Sí/No hasta confirmación de la unidad.",
+        "ADAS no enumerados, tracción y cargador inalámbrico no confirmados inequívocamente en la ficha de versión; se conservan datos históricos no verificados. Gasolina premium sin plomo, mínimo 91 AKI, exigida por la ficha."
+      ],
+      "powerRpm": 5000,
+      "torqueRpm": "2200–4400",
+      "frontSuspension": "McPherson con enlace transversal inferior",
+      "rearSuspension": "Amortiguador telescópico de doble tubo",
+      "grossWeight": 1506,
+      "tires": "195/60 R16",
+      "spareWheel": "Acero 16″",
+      "ledDrl": true,
+      "ledTailLights": false,
+      "reverseCamera": true,
+      "cruiseControl": false,
+      "seatbeltReminder": true,
+      "wirelessChargerNote": "Accesorio original incluido según una edición del catálogo, sujeto al paquete elegido; no se certifica como equipo de serie.",
+      "historicalUnverified": {
+        "remoteStart": true,
+        "wirelessCharger": false,
+        "aeb": false,
+        "pedestrianDetection": false,
+        "blindSpot": false,
+        "movingObjectDetection": false,
+        "forwardCollisionWarning": false,
+        "drive": "Delantera"
+      }
     }
   ]
 }

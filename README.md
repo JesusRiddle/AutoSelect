@@ -19,14 +19,14 @@ Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:
 - `data/fields.json`: diccionario ampliado de atributos históricos y técnicos; no se usa para mostrar la comparativa.
 - `css/styles.css` y `js/app.js`: presentación y comportamiento.
 
-Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Chevrolet ya fue auditado y se verificaron las dimensiones de Nissan y Kia; el resto de los datos de estas dos marcas es preliminar. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
+Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Chevrolet y Nissan ya fueron auditados; las dimensiones de Kia se verificaron y el resto de sus datos es preliminar. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
 
 ### Mantenimiento
 
 Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión nueva consiste en añadir un objeto al JSON de la marca. Agregar una característica requiere incorporar su clave al vehículo y una fila a comparison-fields.json si se desea mostrarla.
 
 - Los valores numéricos no incluyen unidades en el JSON: las unidades están en el nombre de la fila.
-- Un atributo no recuperado se omite o se representa con null; false significa que la tabla anterior indicó que no está disponible.
+- Un atributo no recuperado se omite o se representa con null; false significa que el atributo está marcado como no disponible; un atributo ambiguo queda pendiente, no se asume falso.
 - Los precios se guardan en MXN sin símbolos. `price` y `priceType` deben identificar contado explícito o precio de lista no condicionado; en la vista se marca la lista con un asterisco hasta confirmarla como contado. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
 - Al cotejar datos nuevos, registrar la fecha, URL de la ficha oficial y notas de la versión; conservar las versiones de historial en Git.
 
@@ -42,11 +42,15 @@ Se ampliaron las tablas de 49 a 87 características comparables y se incorporaro
 
 Se cotejaron los tres Chevrolet 2026 con las fichas de México y documentación comercial. Véase [el informe de auditoría](docs/auditoria-chevrolet.md) para las fuentes, las diferencias y los datos pendientes. Las promociones documentadas antes del cambio de alcance se conservan como historial, excluidas de la aplicación.
 
+## Auditoría de Nissan (paso 06)
+
+Se cotejaron las versiones Versa Sense CVT 2027, Versa Advance CVT 2027 y Magnite Advance CVT 2026 con fichas y listas de precios oficiales. Véase [el informe de auditoría](docs/auditoria-nissan.md) para los resultados, fuentes y consultas pendientes. Se mantiene la vista de 31 características, sin ofertas de crédito.
+
 ## Alcance de la comparativa
 
 Se muestran 31 características: precio, motor y rendimiento, equipamiento, seguridad y dimensiones. Se combinan Android Auto y Apple CarPlay en una fila; se usa el tamaño real de pantalla cuando consta. Los datos adicionales siguen en los JSON de cada marca. Largo y alto en metros fueron verificados para los 11 vehículos; la Sonet presenta la altura con y sin rieles (confirmar la unidad LX). Véase `dimensionsSource` en los JSON de Nissan y Kia. 
 
 ## Pendientes
 
-- Verificar fichas técnicas oficiales, completar atributos faltantes y vincular fuentes por vehículo.
+- Auditar Kia con fichas y precios de lista/contado oficiales; confirmar con distribuidores los datos pendientes de Chevrolet y Nissan.
 - Incorporar ranking ponderado cuando se confirme la cobertura de los datos y se definan pesos.
