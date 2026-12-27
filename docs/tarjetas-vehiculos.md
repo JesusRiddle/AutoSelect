@@ -14,6 +14,6 @@
 
 - `node --test tests/regression.test.cjs`: nueve pruebas aprobadas, incluyendo datos de tarjetas, cambios de selección, filtros, CSV, 31 características y carga de imágenes.
 - Se preservan los JSON de catálogo, fuentes, histórico y campos de comparación sin cambios.
-- La comprobación de escritorio verifica el componente; la auditoría responsive integral corresponde al paso 15.
+- La comprobación de escritorio verifica el componente; la auditoría responsive integral corresponde al paso 24.
 
 Siguiente: paso 13, refinamiento de las tablas, previa autorización.

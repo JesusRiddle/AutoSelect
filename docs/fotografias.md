@@ -56,4 +56,4 @@ Subir las capturas originales al repositorio (PNG/JPG o WebP), idealmente a `ass
 
 - Hito anterior: [GitHub Pages](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937), con ocho referencias WebP y dos pendientes.
 - Cierre autorizado: 11 archivos provisionales por ID, sin atribuir al dibujo la apariencia real del vehículo. Nueve pruebas locales aprobadas, incluyendo cobertura, rutas, formatos, fallos de carga y selección.
-- Las fotografías finales quedan como mejora de contenido posterior, no como bloqueo del paso 11. La adaptación responsive integral sigue en el paso 15.
+- Las fotografías finales quedan como mejora de contenido posterior, no como bloqueo del paso 11. La adaptación responsive integral sigue en el paso 24.

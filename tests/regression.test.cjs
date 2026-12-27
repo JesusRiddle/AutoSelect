@@ -9,7 +9,7 @@ const datasets = brands.map(json);
 const cars = datasets.flatMap(d=>d.vehicles);
 const fields = json("comparison-fields").flatMap(([,r])=>r);
 const source = fs.readFileSync(path.join(root,"js/app.js"),"utf8");
-const fn = new Function("document",source.slice(0,source.indexOf('$("finalists").onchange=render;'))+";return {cashPrice,cellText,valueFor,hasDifference,bestIndex};")({});
+const fn = new Function("document",source.slice(0,source.indexOf('$("finalists").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestIndex};")({});
 const by = id=>cars.find(c=>c.id===id);
 test("catálogo: 11 versiones, 9 finalistas, 31 filas, IDs únicos",()=>{
  assert.equal(cars.length,11);assert.equal(cars.filter(c=>c.finalist).length,9);
@@ -31,7 +31,9 @@ test("precio: no acreditar referencia histórica ni financiación como contado",
  const hb=by("chevrolet-aveo-hb"),onix=by("chevrolet-onix-ls"),sense=by("nissan-versa-sense");
  assert.equal(fn.cellText(hb,"cashPrice","cash"),"$384,600");
  assert.ok(fn.cellText({...hb,priceType:"Referencia de contado"},"cashPrice","cash").endsWith("(ref. histórica, por confirmar)"));
- assert.ok(fn.cellText(sense,"cashPrice","cash").endsWith("(lista, por confirmar)"));
+ assert.equal(fn.cellText(sense,"cashPrice","cash"),"$373,990 (lista oficial)");
+ assert.equal(fn.cellText(by("kia-k3-sedan-l"),"cashPrice","cash"),"$335,700 (lista oficial)");
+ assert.equal(fn.cashStatus(sense),"Lista oficial");
  assert.equal(fn.cellText(onix,"cashPrice","cash"),"$391,300");
  assert.equal(fn.cashPrice({...hb,priceType:"Crédito"}),null);
  assert.equal(fn.cashPrice({...hb,currency:"USD"}),null);
@@ -114,7 +116,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();let csv=await blob.text();
- assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.match(csv,/lista, por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);
+ assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.match(csv,/lista oficial/);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);
  get("different").checked=true;get("different").onchange();
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();csv=await blob.text();

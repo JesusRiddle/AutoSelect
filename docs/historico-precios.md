@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Se sustituyó la página de fuentes por el histórico, se conservó `data/sources.json` íntegro y se trasladaron los dos enlaces principales al encabezado de cada vehículo. La URL antigua `fuentes.html` redirige a `historico.html` para evitar enlaces rotos. No se agregan características a la comparativa.
+Se sustituyó la página de fuentes por el histórico, se conservó `data/sources.json` íntegro y se trasladaron los dos enlaces principales a cada columna de vehículo (desde el paso 13, en la última fila «Documentación»). La URL antigua `fuentes.html` redirige a `historico.html` para evitar enlaces rotos. No se agregan características a la comparativa.
 
 ## Datos
 
@@ -19,7 +19,7 @@ Se sustituyó la página de fuentes por el histórico, se conservó `data/source
 }
 ```
 
-La línea base tiene 11 observaciones, todas del 27/12/2026: tres precios de contado publicados y ocho precios de lista. No son cotizaciones finales y el registro no contiene precios financiados. No existe evidencia anterior comparable; se muestra «Sin comparación» (no 0%) con una sola observación. Si hay al menos dos observaciones del mismo tramo/modalidad se calcula última menos primera, en MXN y porcentaje sobre la primera. Una variación nula solo se muestra si hubo al menos dos observaciones comparables.
+La línea base tiene 11 observaciones, todas del 27/12/2026: tres precios de contado publicados y ocho precios de lista. No son cotizaciones finales y el registro no contiene precios financiados. La etiqueta de interfaz «Lista oficial» distingue los ocho precios publicados sin insinuar que estén pendientes de confirmar. No se modifica el histórico por el ajuste de etiqueta. No existe evidencia anterior comparable; se muestra «Sin comparación» (no 0%) con una sola observación. Si hay al menos dos observaciones del mismo tramo/modalidad se calcula última menos primera, en MXN y porcentaje sobre la primera. Una variación nula solo se muestra si hubo al menos dos observaciones comparables.
 
 Los cambios de modalidad abren un tramo de comparación nuevo. La gráfica usa fechas reales y muestra solo el tramo actual; la tabla de detalle conserva todos los registros, modalidades y enlaces. Casos de precio financiado, moneda distinta de MXN, no positivo, fecha inválida o duplicada se rechazan. El histórico alerta si no coincide con el último precio/fecha/modalidad del catálogo.
 

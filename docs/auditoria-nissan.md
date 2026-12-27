@@ -10,7 +10,7 @@
 | Versa Advance CVT 2027 | 410,990 |
 | Magnite Advance CVT 2026 | 408,990 |
 
-Las tres cifras coinciden con los datos previos y con las tablas publicadas por Nissan México. No son cotizaciones de contado de una agencia: conservar el asterisco de referencia y solicitar importe final sin condiciones de crédito, accesorios ni otros cargos no solicitados.
+Las tres cifras coinciden con los datos previos y con las tablas publicadas por Nissan México. No son cotizaciones de contado de una agencia: identificarlas como «Lista oficial» y, al comprar, solicitar importe final sin condiciones de crédito, accesorios ni otros cargos no solicitados.
 
 ## Datos principales cotejados
 

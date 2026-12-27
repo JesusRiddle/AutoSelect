@@ -20,7 +20,7 @@ function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=
 function display(value,format){if(missing(value))return "—";if(typeof value==="boolean")return value?"Sí":"No";if(format==="money")return money.format(value);if(typeof value==="number"){if(format==="meters")return meters.format(value);if(format==="decimal2")return twoDecimals.format(value);if(format==="decimal1")return oneDecimal.format(value);return number.format(value);}return String(value);}
 // Solo contado explícito o lista de referencia; nunca se usa el precio promocional.
 function cashPrice(c){return ["Contado","Precio de lista","Referencia de contado"].includes(c.priceType)&&c.currency==="MXN"&&typeof c.price==="number"&&Number.isFinite(c.price)&&c.price>0?c.price:null;}
-function cashStatus(c){return cashPrice(c)===null?"Contado pendiente":c.priceType==="Contado"?"Contado publicado":c.priceType==="Precio de lista"?"Lista · contado por confirmar":"Ref. histórica · por confirmar";}
+function cashStatus(c){return cashPrice(c)===null?"Contado pendiente":c.priceType==="Contado"?"Contado publicado":c.priceType==="Precio de lista"?"Lista oficial":"Ref. histórica · por confirmar";}
 function phoneIntegration(c){
  const a=c.androidAuto,p=c.carplay,wa=c.wirelessAndroidAuto,wp=c.wirelessCarplay;
  if(missing(a)&&missing(p))return null;
@@ -44,7 +44,7 @@ function valueFor(c,key){
 }
 function cellText(c,key,format){
  const v=valueFor(c,key);
- if(format==="cash")return v===null?"—":display(v,"money")+(c.priceType==="Contado"?"":c.priceType==="Precio de lista"?" (lista, por confirmar)":" (ref. histórica, por confirmar)");
+ if(format==="cash")return v===null?"—":display(v,"money")+(c.priceType==="Contado"?"":c.priceType==="Precio de lista"?" (lista oficial)":" (ref. histórica, por confirmar)");
  if(format==="keyless")return missing(v)?"—":keylessLabels[v]??"—";
  if(format==="brandFeature"&&v===NOT_APPLICABLE)return "No aplica";
  if(format==="trunk"&&!missing(v))return display(v)+(c.trunkMethod?" ("+c.trunkMethod+")":" (método n/d)");

@@ -1,6 +1,6 @@
 "use strict";
 const PRICE_TYPES=["Contado","Precio de lista","Referencia de contado"];
-const labels={Contado:"Contado publicado","Precio de lista":"Lista oficial · contado por confirmar","Referencia de contado":"Referencia histórica · por confirmar"};
+const labels={Contado:"Contado publicado","Precio de lista":"Lista oficial","Referencia de contado":"Referencia histórica · por confirmar"};
 const mxn=new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
 const compact=new Intl.NumberFormat("es-MX",{notation:"compact",maximumFractionDigits:1});
 const pct=new Intl.NumberFormat("es-MX",{maximumFractionDigits:2,minimumFractionDigits:0});

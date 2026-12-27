@@ -46,21 +46,21 @@ Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versi�
 | 12 | Rediseñar tarjetas de vehículos | ✅ Completado |
 | 13 | Refinar tablas comparativas | ✅ Completado |
 | **14** | **Mejorar navegación y filtros** | ⬜ Siguiente |
-| 15 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
-| 16 | Ventajas y desventajas de cada prospecto | ⬜ Pendiente |
-| 17 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ⬜ Pendiente |
-| 18 | Análisis costo-beneficio | ⬜ Pendiente |
-| 19 | Costos de combustible y mantenimiento | ⬜ Pendiente |
-| 20 | Sistema de puntuación con criterios acordados | ⬜ Pendiente |
-| 21 | Ranking comparativo | ⬜ Pendiente |
-| 22 | Gestión de favoritos, finalistas y descartados | ⬜ Pendiente |
-| 23 | Ficha individual de cada vehículo | ⬜ Pendiente |
-| 24 | Validación formal de los JSON | ⬜ Pendiente |
+| 15 | Ventajas y desventajas de cada prospecto | ⬜ Pendiente |
+| 16 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ⬜ Pendiente |
+| 17 | Análisis costo-beneficio | ⬜ Pendiente |
+| 18 | Costos de combustible y mantenimiento | ⬜ Pendiente |
+| 19 | Sistema de puntuación con criterios acordados | ⬜ Pendiente |
+| 20 | Ranking comparativo | ⬜ Pendiente |
+| 21 | Gestión de favoritos, finalistas y descartados | ⬜ Pendiente |
+| 22 | Ficha individual de cada vehículo | ⬜ Pendiente |
+| 23 | Validación formal de los JSON | ⬜ Pendiente |
+| 24 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
 | 25 | Pruebas integrales funcionales y visuales | ⬜ Pendiente |
 | 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. La implementación básica del histórico ya existe; el paso 17 servirá para su refinamiento y verificación comercial.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente sigue siendo el 14.
 
 ## Catálogo inicial
 
@@ -80,7 +80,7 @@ Referencias consultadas el 27/12/2026; importes en MXN. Para cifras vigentes, co
 | Kia | K3 Hatchback EX TA 2027 | $400,500 | Lista oficial | No |
 | Kia | Sonet LX IVT 2027 | $411,900 | Lista oficial | No |
 
-Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no cotizaciones finales de distribuidor. Los tres Chevrolet tienen una columna oficial de contado confirmada. Ninguno representa un importe financiado.
+Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no cotizaciones finales de distribuidor. Los tres Chevrolet tienen una columna oficial de contado confirmada. Ninguno representa un importe financiado. Los 11 precios tienen evidencia oficial documentada; la interfaz muestra «Lista oficial» para Nissan/Kia sin «por confirmar», que sugería erróneamente incertidumbre sobre la cifra publicada. No se cambian importes, modalidades ni fechas.
 
 ## Preferencias y decisiones que se deben preservar
 
