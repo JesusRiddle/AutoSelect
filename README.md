@@ -1,83 +1,135 @@
 # AutoSelect
 
-Comparador de automóviles nuevos para el mercado mexicano. Aplicación estática sin dependencias, diseñada para GitHub Pages.
+Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de precios de compra de contado. Sitio estático sin dependencias (HTML, CSS, JavaScript y JSON), publicado con GitHub Pages.
 
-## Uso
+- **Repositorio:** [JesusRiddle/AutoSelect](https://github.com/JesusRiddle/AutoSelect)
+- **Sitio:** [Comparador](https://jesusriddle.github.io/AutoSelect/)
+- **Histórico:** [Histórico de precios](https://jesusriddle.github.io/AutoSelect/historico.html)
 
-- Selecciona una marca o todas las marcas.
-- Activa o desactiva el filtro de finalistas.
-- Selecciona los vehículos que deseas comparar. «Seleccionar visibles» y «Limpiar visibles» afectan únicamente a la marca y finalistas filtrados; las demás selecciones se conservan.
-- Ordena por precio de referencia para contado, rendimiento o potencia.
-- Activa «Solo diferencias» o exporta la comparativa a CSV.
-- Consulta ficha técnica y fuente del precio desde el encabezado de cada vehículo. Abre «Histórico de precios» para comparar observaciones del mismo tipo y explorar la evolución de cada vehículo.
+## Estado y punto de continuación
 
-Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:8000`. No abras index.html directamente mediante file://, pues la aplicación usa fetch para cargar JSON.
+**Actualización:** 27/12/2026. **10 de 27 pasos completados (37%). Próximo: paso 11 — incorporación de fotografías de los vehículos.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
-## Datos
+- 11 versiones, 9 finalistas; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
+- Comparador funcional, filtros por marca/finalistas, selección persistente, ordenamiento, solo diferencias, CSV.
+- Enlaces a ficha técnica y fuente del precio en la cabecera de cada columna.
+- Identidad visual azul noche/menta, fondos claros, monograma original y favicon.
+- Histórico de precios por marca/vehículo, con gráfica, variación en MXN y porcentaje, fechas, fuente y modalidad. Línea base: **11 observaciones reales del 27/12/2026**; aún no hay una segunda observación comparable. No se actualiza automáticamente.
+- Registro de fuentes centralizado: 37 referencias, 34 recuperadas en la revisión, 3 no recuperadas; 341 asociaciones de evidencia (290 documentadas, 23 parciales, 4 secundarias, 16 pendientes y 8 no aplicables).
+- Último cambio funcional verificado: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas. No es aún una versión 1.0.
 
-- `data/chevrolet.json`, `data/nissan.json`, `data/kia.json`: catálogo separado por marca.
-- `data/comparison-fields.json`: filas de la vista concisa y del CSV (grupos, orden, etiquetas y formatos).
-- `data/fields.json`: diccionario amplio de atributos históricos y técnicos homologados; no se usa directamente para mostrar la comparativa.
-- `css/styles.css` y `js/app.js`: presentación y comportamiento.
-- `data/sources.json`: registro único de URLs, revisión de acceso y trazabilidad de las 31 características por vehículo; la comparativa muestra solo los enlaces útiles.
-- `data/price-history.json`: observaciones de precio fechadas por ID de vehículo, sin promociones de crédito. Se consulta en `historico.html`.
+### Siguiente tarea: paso 11
 
-Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Los tres catálogos (Chevrolet, Nissan y Kia) ya fueron auditados documentalmente; los datos no corroborados se mantienen pendientes. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
+Incorporar fotografías fieles a los vehículos evaluados, atendiendo año-modelo, carrocería y, cuando sea posible, la versión. Preferir imágenes oficiales o provistas/autorizadas por el usuario cuya utilización esté permitida. Registrar procedencia y alcance (si la imagen corresponde al modelo pero no a la versión, identificarla como ilustrativa). No presentar imágenes generadas o de otras versiones como fotografías exactas. Mantener rutas y assets editables; optimizar peso, tamaños y carga; no modificar datos ni adelantar el rediseño integral de tarjetas del paso 12. Verificar que las imágenes no fallen en GitHub Pages. No avanzar al paso 12 hasta que el usuario lo indique.
 
-### Mantenimiento
+## Plan de trabajo (27 pasos)
 
-Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión nueva consiste en añadir un objeto al JSON de la marca. Agregar una característica requiere incorporar su clave al vehículo y una fila a comparison-fields.json si se desea mostrarla.
+| Paso | Objetivo | Estado |
+|---:|---|---|
+| 01 | Crear el repositorio | ✅ Completado |
+| 02 | Construir el comparador inicial | ✅ Completado |
+| 03 | Habilitar GitHub Pages | ✅ Completado |
+| 04 | Recuperar tablas previas de Chevrolet, Nissan y Kia | ✅ Completado |
+| 05 | Auditar Chevrolet | ✅ Completado |
+| 06 | Auditar Nissan | ✅ Completado |
+| 07 | Auditar Kia | ✅ Completado |
+| 08 | Homologar características, unidades y terminología | ✅ Completado |
+| 09 | Consolidar fuentes oficiales y fechas de actualización | ✅ Completado |
+| 10 | Diseñar la identidad visual | ✅ Completado |
+| **11** | **Incorporar fotografías de los vehículos** | **➡️ Siguiente** |
+| 12 | Rediseñar tarjetas de vehículos | ⬜ Pendiente |
+| 13 | Refinar tablas comparativas | ⬜ Pendiente |
+| 14 | Mejorar navegación y filtros | ⬜ Pendiente |
+| 15 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
+| 16 | Ventajas y desventajas de cada prospecto | ⬜ Pendiente |
+| 17 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ⬜ Pendiente |
+| 18 | Análisis costo-beneficio | ⬜ Pendiente |
+| 19 | Costos de combustible y mantenimiento | ⬜ Pendiente |
+| 20 | Sistema de puntuación con criterios acordados | ⬜ Pendiente |
+| 21 | Ranking comparativo | ⬜ Pendiente |
+| 22 | Gestión de favoritos, finalistas y descartados | ⬜ Pendiente |
+| 23 | Ficha individual de cada vehículo | ⬜ Pendiente |
+| 24 | Validación formal de los JSON | ⬜ Pendiente |
+| 25 | Pruebas integrales funcionales y visuales | ⬜ Pendiente |
+| 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
+| 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-- Los valores numéricos no incluyen unidades en el JSON: las unidades están en el nombre de la fila.
-- Un atributo pendiente se omite o se representa con null; false indica ausencia confirmada. «No aplica» es distinto de ambos. Los datos técnicos utilizan schemaVersion 2 (véase el informe de homologación).
-- Los precios se guardan en MXN sin símbolos. `price` y `priceType` identifican contado publicado (`Contado`), lista oficial (`Precio de lista`) o referencia de contado recuperada sin matriz oficial por versión (`Referencia de contado`). Las etiquetas de precio indican directamente el tipo de referencia, sin asteriscos. Los dos últimos requieren cotización de contado; incluso un precio publicado puede cambiar al cotizar. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
-- Al cotejar datos nuevos, actualizar el valor y su fecha en el catálogo, y el registro asociado en `data/sources.json`. Reutilizar IDs de fuentes existentes y mantener fecha de acceso separada de fecha de evidencia. Al verificar un nuevo precio, añadir una observación de ese mismo día y modalidad en `data/price-history.json` (o actualizar la observación de ese día), sin borrar registros anteriores. Véase [el mantenimiento del histórico](docs/historico-precios.md).
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. La implementación básica del histórico ya existe; el paso 17 servirá para su refinamiento y verificación comercial.
 
-## Publicación
+## Catálogo inicial
 
-En GitHub: Settings → Pages → Deploy from a branch → main → /(root) → Save.
+Referencias consultadas el 27/12/2026; importes en MXN. Para cifras vigentes, consultar los JSON y el histórico, que son los datos de trabajo (no esta tabla de contexto).
 
-## Recuperación de datos (paso 04)
+| Marca | Versión / año | Precio inicial | Modalidad | Finalista |
+|---|---|---:|---|:---:|
+| Chevrolet | Aveo Hatchback LT Plus CVT 2026 | $384,600 | Contado publicado | Sí |
+| Chevrolet | Aveo Sedán LT Plus CVT 2026 | $395,900 | Contado publicado | Sí |
+| Chevrolet | Onix LS TA 2026 | $391,300 | Contado publicado | Sí |
+| Nissan | Versa Sense CVT 2027 | $373,990 | Lista oficial | Sí |
+| Nissan | Versa Advance CVT 2027 | $410,990 | Lista oficial | Sí |
+| Nissan | Magnite Advance CVT 2026 | $408,990 | Lista oficial | Sí |
+| Kia | K3 Sedán L TA 2027 | $335,700 | Lista oficial | Sí |
+| Kia | K3 Sedán LX TA 2027 | $372,800 | Lista oficial | Sí |
+| Kia | K3 Sedán EX TA 2027 | $400,500 | Lista oficial | Sí |
+| Kia | K3 Hatchback EX TA 2027 | $400,500 | Lista oficial | No |
+| Kia | Sonet LX IVT 2027 | $411,900 | Lista oficial | No |
 
-Se ampliaron las tablas de 49 a 87 características comparables y se incorporaron 258 valores recuperados de la conversación previa. Consulte [el informe de recuperación](docs/recuperacion-tablas.md) para conocer las cifras, cambios y límites.
+Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no cotizaciones finales de distribuidor. Los tres Chevrolet tienen una columna oficial de contado confirmada. Ninguno representa un importe financiado.
 
-## Auditoría de Chevrolet (paso 05)
+## Preferencias y decisiones que se deben preservar
 
-Se cotejaron los tres Chevrolet 2026 con las fichas de México y documentación comercial. Véase [el informe de auditoría](docs/auditoria-chevrolet.md) para las fuentes, las diferencias y los datos pendientes. Las promociones documentadas antes del cambio de alcance se conservan como historial, excluidas de la aplicación.
+- **Únicamente precios para compra de contado.** Excluir ofertas condicionadas a crédito, toma a cuenta, intereses, bonos financieros, etc. No confundir precio de lista con precio de contado cotizado. Indicarlos directamente con texto, sin asteriscos.
+- Tablas concisas: conservar las 31 características, incluyendo largo y altura en metros. No agregar filas, banners ni advertencias generales innecesarias sin solicitud del usuario. Los atributos detallados y fuentes se conservan en los JSON.
+- Los estados desconocidos no son ausencias confirmadas: `null` u omitido = pendiente; `false` = ausencia confirmada; «No aplica» es distinto.
+- Diferenciar apertura por manija, proximidad automática y encendido por botón; conectividad cableada/inalámbrica; métodos VDA y SAE de medición de cajuela. No inferir equipamiento ni comparar volúmenes con métodos incompatibles como si fueran equivalentes.
+- La página «Fuentes y fechas» fue retirada a petición del usuario. Se conserva `data/sources.json` como respaldo documental y los dos enlaces útiles por columna. `fuentes.html` solo redirige al histórico.
+- El histórico contiene observaciones verificadas, nunca registros inventados. No mezclar modalidad de lista, referencia histórica o contado publicado al calcular variaciones. No iniciar automatizaciones o recotizaciones sin petición del usuario.
+- Mantener los 11 IDs originales y los 9 finalistas salvo decisión expresa. Se trabajan los pasos de uno en uno; informar hallazgos o inconsistencias, implementar correcciones y verificar antes de pedir avanzar al siguiente.
 
-## Auditoría de Nissan (paso 06)
+## Archivos y arquitectura
 
-Se cotejaron las versiones Versa Sense CVT 2027, Versa Advance CVT 2027 y Magnite Advance CVT 2026 con fichas y listas de precios oficiales. Véase [el informe de auditoría](docs/auditoria-nissan.md) para los resultados, fuentes y consultas pendientes. Se mantiene la vista de 31 características, sin ofertas de crédito.
+| Ruta | Propósito |
+|---|---|
+| `index.html`, `js/app.js` | Comparador, filtros, selección y CSV |
+| `historico.html`, `js/history.js` | Consulta y gráfica del histórico de precios |
+| `fuentes.html` | Redirección de la página retirada al histórico |
+| `css/styles.css`, `assets/mark.png` | Estilos, tokens de identidad y monograma/favicon |
+| `data/chevrolet.json`, `data/nissan.json`, `data/kia.json` | Catálogos por marca (schemaVersion 2) |
+| `data/comparison-fields.json` | Configuración de las 31 filas visibles y del CSV |
+| `data/fields.json` | Diccionario amplio de atributos técnicos e históricos |
+| `data/sources.json` | Registro único de enlaces, fuentes y evidencia por ID y característica |
+| `data/price-history.json` | Observaciones fechadas de precios por ID, moneda, modalidad y fuente |
+| `tests/regression.test.cjs` | Ocho pruebas automatizadas de regresión |
+| `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
-## Auditoría de Kia (paso 07)
+## Uso y mantenimiento
 
-Se cotejaron K3 Sedán L TA, LX TA y EX TA, K3 Hatchback EX TA y Sonet LX IVT (2027). Véase [el informe de auditoría](docs/auditoria-kia.md) para las fuentes, discrepancias y precios de lista. Se conserva la selección de finalistas y las 31 características.
+- Selecciona marca y finalistas, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones.
+- En cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
+- Para ejecutar localmente: `python -m http.server 8000` y abrir `http://localhost:8000/`. No abrir directamente mediante `file://`.
+- Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico y cambios de modalidad.
 
-## Homologación (paso 08)
+### Actualización de precios y especificaciones
 
-Las once versiones comparten unidades, nombres y tipos de dato. Motor y rines se componen a partir de atributos numéricos y categóricos; el acceso sin llave distingue manija y proximidad automática. La comparación y el CSV emplean la misma presentación y no destacan una mayor cajuela entre métodos de medición distintos o desconocidos. Véase [el contrato de datos y los resultados](docs/homologacion.md).
+1. Identificar la misma versión, año-modelo y moneda; verificar el campo de precio de contado publicado o lista oficial. No mezclar datos de versiones distintas.
+2. Actualizar los valores y sus fechas en el JSON de marca, y sus registros de evidencia asociados en `data/sources.json`. Diferenciar fecha de evidencia y fecha de acceso; reutilizar identificadores de fuente siempre que corresponda.
+3. Para precio, usar `price` numérico en MXN, `priceType` (`Contado`, `Precio de lista` o `Referencia de contado`) y `priceCheckedAt`. No usar `promo*` para ninguna vista nueva: esos campos solo son antecedentes de auditoría histórica.
+4. Añadir una observación fechada real al ID del vehículo en `data/price-history.json`; no borrar ni reconstruir observaciones previas. Si se vuelve a comprobar el mismo día, actualizar la observación de ese día, preservando los cambios en Git.
+5. Los precios y dimensiones no incluyen unidades en el JSON; las unidades se definen en las etiquetas de la comparativa. Una característica nueva requiere su clave en el catálogo y, si debe mostrarse, acuerdo del usuario y actualización de `data/comparison-fields.json`.
+6. Ejecutar pruebas, revisar diff y publicar sin sobrescribir cambios ajenos. GitHub Pages usa `main` y raíz del repositorio. Verificar estado del despliegue y, cuando sea posible, funcionalidad real; no presentar un commit como despliegue confirmado si sigue en espera.
 
-## Alcance de la comparativa
+## Documentación
 
-Se muestran 31 características: precio, motor y rendimiento, equipamiento, seguridad y dimensiones. Se combinan Android Auto y Apple CarPlay en una fila; se usa el tamaño real de pantalla cuando consta. Los datos adicionales siguen en los JSON de cada marca. Largo y alto en metros fueron verificados para los 11 vehículos; la Sonet LX se compara sin rieles; la altura con rieles está documentada en las notas de la unidad. Véase `dimensionsSource` en los JSON de Nissan y Kia. 
+- [Recuperación de tablas (paso 04)](docs/recuperacion-tablas.md) — 258 valores recuperados.
+- [Auditoría Chevrolet (05)](docs/auditoria-chevrolet.md) — datos, precio y matices pendientes.
+- [Auditoría Nissan (06)](docs/auditoria-nissan.md).
+- [Auditoría Kia (07)](docs/auditoria-kia.md).
+- [Homologación (08)](docs/homologacion.md).
+- [Auditoría transversal de pasos 01–08](docs/auditoria-pasos-01-08.md).
+- [Fuentes y fechas (09)](docs/fuentes-y-fechas.md) — confirmación posterior del precio de contado de los dos Aveo.
+- [Identidad visual (10)](docs/identidad-visual.md).
+- [Histórico de precios y mantenimiento](docs/historico-precios.md).
 
-## Auditoría transversal de los pasos 01–08
+### Incertidumbres pendientes
 
-Consulte [el informe de auditoría](docs/auditoria-pasos-01-08.md). Para ejecutar la regresión básica sin dependencias: `node --test tests/regression.test.cjs` (Node 20+). No reemplaza las validaciones formales y pruebas integrales de los pasos 24–25.
-
-## Fuentes y fechas (paso 09)
-
-Registro centralizado de 37 referencias (34 recuperadas, 3 conservadas sin recuperación en la revisión), 11 vehículos y 341 asociaciones de característica. Las tablas oficiales de Chevrolet permitieron confirmar el contado de los dos Aveo; los 8 Nissan/Kia conservan precio de lista. Véase [el informe](docs/fuentes-y-fechas.md). Las fuentes originales por vehículo se migraron al registro; no se duplican listas de URLs en los catálogos.
-
-## Identidad visual (paso 10)
-
-Sistema visual compartido por las dos páginas: azul noche, menta, superficies claras y tipografía de sistema. El logotipo y favicon original están en `assets/mark.png`; los tokens editables, en `css/styles.css`. Véase [la guía visual](docs/identidad-visual.md).
-
-## Ajuste previo al paso 11 — Histórico de precios
-
-La página de fuentes se retiró de la navegación y redirige al histórico. El registro de fuentes permanece íntegro en GitHub; cada columna del comparador tiene ficha técnica y fuente del precio. El histórico arranca con los 11 importes cotejados el 27/12/2026; no inventa variaciones ni mezcla modalidades. La actualización de precios se realiza mediante los JSON, no automáticamente. Véase [documentación](docs/historico-precios.md).
-
-## Pendientes
-
-- Confirmar cotizaciones de contado y atributos pendientes de las tres marcas con los distribuidores. Revisar los datos parciales/pendientes y obtener cotizaciones finales; el registro de evidencia está completado.
-- Incorporar ranking ponderado cuando se confirme la cobertura de los datos y se definan pesos.
+Consultar cotizaciones finales con distribuidores; verificar atributos y métodos de medición pendientes sin convertir referencias parciales en hechos. La revisión técnica por campo se apoya en auditorías previas; no todos los valores constituyen una inspección física ni se volvieron a comprobar exhaustivamente en el paso 09. El diseño básico móvil existe, pero las pruebas responsive completas, validación formal y auditoría v1.0 siguen pendientes en el plan. No hay ranking ponderado hasta acordar criterios con el usuario.

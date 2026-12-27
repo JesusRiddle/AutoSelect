@@ -1,0 +1,24 @@
+# AGENTS.md — AutoSelect
+
+## Continuidad
+
+Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–10 y ajustes del histórico están completados; el siguiente paso es 11 (fotografías). No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
+
+## Reglas del proyecto
+
+- Mantén una aplicación estática apta para GitHub Pages, sin backend, secretos ni dependencias externas innecesarias.
+- Preserva los datos reales, IDs de vehículos, finalistas y comparativa concisa de 31 características. No inventes datos o fechas ni completes pendientes por similitud.
+- Solo precios de compra de contado, o lista oficial claramente distinguida. Nada de promociones financieras en el comparador, histórico, CSV o cálculos nuevos. No hagas pasar lista sin cotización como contado confirmado.
+- Fuentes registradas en `data/sources.json`; no reincorpores la página pública «Fuentes y fechas» ni avisos generales retirados por el usuario. Los dos enlaces por columna deben mantenerse.
+- Mantén observaciones auténticas por fecha y modalidad en `data/price-history.json`. Las variaciones requieren dos observaciones comparables; no se recotiza ni automatiza por cuenta propia.
+- Mantén identidad visual existente (azul noche/menta), lenguaje español de México, importes MXN, fechas DD/MM/AAAA en pantalla y YYYY-MM-DD en JSON.
+- Para imágenes, verifica correspondencia con el modelo/año/carrocería y registra su procedencia y autorización; no atribuyas a una versión una imagen ilustrativa sin etiquetarla. No uses imágenes de vehículos que confundan identidades.
+- Las mejoras al diseño no deben eliminar funcionalidad, información esencial o accesibilidad. Prioriza claridad y no agregues contenido ornamental redundante.
+
+## Verificación y entrega
+
+1. Lee los archivos relevantes y el README antes de editar; verifica la última revisión para preservar cambios ajenos.
+2. Realiza el paso autorizado, registra las decisiones relevantes y los límites en documentación. Actualiza el estado del plan del README cuando se complete el paso.
+3. Ejecuta `node --test tests/regression.test.cjs` y verifica los casos funcionales/visuales afectados; añade regresiones apropiadas. Pruebas existentes intencionalmente verifican catálogo base de 11 versiones y 9 finalistas; si el usuario autoriza cambios de alcance, ajusta las pruebas.
+4. Usa commits atómicos en la rama `main` del repositorio autorizado, sin force push ni sobrescritura de cambios ajenos. Verifica la rama y el despliegue de GitHub Pages. Si no puedes verificar el despliegue, indica que sigue pendiente.
+5. Responde en español, de forma compacta, con estado, cambios, limitaciones relevantes, enlace al sitio y siguiente paso. Avisa si quedan bloqueos o si faltan datos; nunca declares completado lo que no se comprobó.
