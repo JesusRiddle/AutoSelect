@@ -16,7 +16,7 @@ Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:
 
 - `data/chevrolet.json`, `data/nissan.json`, `data/kia.json`: catálogo separado por marca.
 - `data/comparison-fields.json`: filas de la vista concisa y del CSV (grupos, orden, etiquetas y formatos).
-- `data/fields.json`: diccionario ampliado de atributos históricos y técnicos; no se usa para mostrar la comparativa.
+- `data/fields.json`: diccionario amplio de atributos históricos y técnicos homologados; no se usa directamente para mostrar la comparativa.
 - `css/styles.css` y `js/app.js`: presentación y comportamiento.
 
 Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Los tres catálogos (Chevrolet, Nissan y Kia) ya fueron auditados documentalmente; los datos no corroborados se mantienen pendientes. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
@@ -26,7 +26,7 @@ Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 20
 Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión nueva consiste en añadir un objeto al JSON de la marca. Agregar una característica requiere incorporar su clave al vehículo y una fila a comparison-fields.json si se desea mostrarla.
 
 - Los valores numéricos no incluyen unidades en el JSON: las unidades están en el nombre de la fila.
-- Un atributo no recuperado se omite o se representa con null; false significa que el atributo está marcado como no disponible; un atributo ambiguo queda pendiente, no se asume falso.
+- Un atributo pendiente se omite o se representa con null; false indica ausencia confirmada. «No aplica» es distinto de ambos. Los datos técnicos utilizan schemaVersion 2 (véase el informe de homologación).
 - Los precios se guardan en MXN sin símbolos. `price` y `priceType` deben identificar contado explícito o precio de lista no condicionado; en la vista se marca la lista con un asterisco hasta confirmarla como contado. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
 - Al cotejar datos nuevos, registrar la fecha, URL de la ficha oficial y notas de la versión; conservar las versiones de historial en Git.
 
@@ -50,11 +50,15 @@ Se cotejaron las versiones Versa Sense CVT 2027, Versa Advance CVT 2027 y Magnit
 
 Se cotejaron K3 Sedán L TA, LX TA y EX TA, K3 Hatchback EX TA y Sonet LX IVT (2027). Véase [el informe de auditoría](docs/auditoria-kia.md) para las fuentes, discrepancias y precios de lista. Se conserva la selección de finalistas y las 31 características.
 
+## Homologación (paso 08)
+
+Las once versiones comparten unidades, nombres y tipos de dato. Motor y rines se componen a partir de atributos numéricos y categóricos; el acceso sin llave distingue manija y proximidad automática. La comparación y el CSV emplean la misma presentación y no destacan una mayor cajuela entre métodos de medición distintos o desconocidos. Véase [el contrato de datos y los resultados](docs/homologacion.md).
+
 ## Alcance de la comparativa
 
 Se muestran 31 características: precio, motor y rendimiento, equipamiento, seguridad y dimensiones. Se combinan Android Auto y Apple CarPlay en una fila; se usa el tamaño real de pantalla cuando consta. Los datos adicionales siguen en los JSON de cada marca. Largo y alto en metros fueron verificados para los 11 vehículos; la Sonet LX se compara sin rieles; la altura con rieles está documentada en las notas de la unidad. Véase `dimensionsSource` en los JSON de Nissan y Kia. 
 
 ## Pendientes
 
-- Confirmar cotizaciones de contado y atributos pendientes de las tres marcas con los distribuidores. Revisar cobertura y consistencia transversal de la comparativa.
+- Confirmar cotizaciones de contado y atributos pendientes de las tres marcas con los distribuidores. Verificar cobertura de fuentes y fechas de cotejo (paso 09).
 - Incorporar ranking ponderado cuando se confirme la cobertura de los datos y se definan pesos.

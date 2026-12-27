@@ -44,8 +44,13 @@
     "Motor y rendimiento",
     [
       [
-        "engine",
-        "Motor"
+        "engineDisplacementL",
+        "Cilindrada del motor (L)",
+        "decimal1"
+      ],
+      [
+        "engineAspiration",
+        "Aspiración del motor"
       ],
       [
         "cylinders",
@@ -73,15 +78,18 @@
       ],
       [
         "city",
-        "Consumo ciudad (km/L)"
+        "Rendimiento ciudad (km/L)",
+        "decimal2"
       ],
       [
         "highway",
-        "Consumo carretera (km/L)"
+        "Rendimiento carretera (km/L)",
+        "decimal2"
       ],
       [
         "combined",
-        "Consumo combinado (km/L)"
+        "Rendimiento combinado (km/L)",
+        "decimal2"
       ],
       [
         "tank",
@@ -100,8 +108,14 @@
         "Régimen de potencia (rpm)"
       ],
       [
-        "torqueRpm",
-        "Régimen de torque (rpm)"
+        "torqueRpmMin",
+        "Régimen máximo de torque, inicio (rpm)",
+        "integer"
+      ],
+      [
+        "torqueRpmMax",
+        "Régimen máximo de torque, fin (rpm)",
+        "integer"
       ],
       [
         "frontSuspension",
@@ -117,8 +131,17 @@
     "Equipamiento",
     [
       [
-        "wheels",
-        "Rines"
+        "wheelMaterial",
+        "Material de rin"
+      ],
+      [
+        "wheelDiameterIn",
+        "Diámetro de rin (″)",
+        "integer"
+      ],
+      [
+        "wheelFinish",
+        "Acabado / tapón de rin"
       ],
       [
         "startButton",
@@ -129,12 +152,21 @@
         "Llave inteligente"
       ],
       [
+        "keylessAccessMode",
+        "Modalidad de acceso pasivo sin llave"
+      ],
+      [
         "proximity",
-        "Acceso por proximidad"
+        "Apertura automática por proximidad"
+      ],
+      [
+        "hasTouchscreen",
+        "Pantalla táctil multimedia disponible"
       ],
       [
         "screenIn",
-        "Pantalla multimedia (″)"
+        "Tamaño de pantalla multimedia (″)",
+        "decimal1"
       ],
       [
         "reverseCamera",
@@ -174,7 +206,7 @@
       ],
       [
         "onstar",
-        "OnStar"
+        "Asistencia OnStar (marca GM)"
       ],
       [
         "steeringDepth",
@@ -436,23 +468,32 @@
       ],
       [
         "length",
-        "Largo (m)"
+        "Largo (m)",
+        "meters"
       ],
       [
         "width",
-        "Ancho (m)"
+        "Ancho (m)",
+        "meters"
       ],
       [
         "height",
-        "Altura (m)"
+        "Altura (m)",
+        "meters"
       ],
       [
         "wheelbase",
-        "Distancia entre ejes (m)"
+        "Distancia entre ejes (m)",
+        "meters"
       ],
       [
         "trunk",
-        "Cajuela (L)"
+        "Capacidad de cajuela publicada (L)",
+        "integer"
+      ],
+      [
+        "trunkMethod",
+        "Método de medición de la cajuela"
       ],
       [
         "weight",

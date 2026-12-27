@@ -14,19 +14,23 @@
     [
       [
         "engine",
-        "Motor"
+        "Motor (cilindrada y aspiración)",
+        "engine"
       ],
       [
         "cylinders",
-        "Cilindros"
+        "Cilindros",
+        "integer"
       ],
       [
         "hp",
-        "Potencia (hp)"
+        "Potencia (hp)",
+        "integer"
       ],
       [
         "torque",
-        "Torque (lb-pie)"
+        "Torque (lb-pie)",
+        "integer"
       ],
       [
         "transmission",
@@ -34,11 +38,13 @@
       ],
       [
         "city",
-        "Consumo en ciudad (km/L)"
+        "Rendimiento en ciudad (km/L)",
+        "decimal2"
       ],
       [
         "combined",
-        "Consumo combinado (km/L)"
+        "Rendimiento combinado (km/L)",
+        "decimal2"
       ]
     ]
   ],
@@ -50,8 +56,9 @@
         "Encendido por botón"
       ],
       [
-        "proximity",
-        "Apertura sin llave (proximidad o manija)"
+        "keylessAccessMode",
+        "Acceso sin llave",
+        "keyless"
       ],
       [
         "reverseCamera",
@@ -63,12 +70,13 @@
       ],
       [
         "screenIn",
-        "Pantalla multimedia (″)",
+        "Pantalla táctil (″)",
         "screen"
       ],
       [
         "phoneIntegration",
-        "Android Auto / Apple CarPlay"
+        "Android Auto / Apple CarPlay",
+        "connectivity"
       ],
       [
         "airConditioning",
@@ -100,7 +108,8 @@
       ],
       [
         "wheels",
-        "Rines"
+        "Rines (material y diámetro)",
+        "wheels"
       ],
       [
         "ledDrl",
@@ -108,7 +117,8 @@
       ],
       [
         "onstar",
-        "Asistencia OnStar"
+        "Asistencia OnStar (Chevrolet)",
+        "brandFeature"
       ]
     ]
   ],
@@ -125,7 +135,8 @@
       ],
       [
         "airbags",
-        "Bolsas de aire"
+        "Bolsas de aire",
+        "integer"
       ],
       [
         "rearBrakes",
@@ -138,16 +149,18 @@
     [
       [
         "length",
-        "Largo (m)"
+        "Largo (m)",
+        "meters"
       ],
       [
         "height",
         "Altura (m)",
-        "height"
+        "meters"
       ],
       [
         "trunk",
-        "Cajuela (L)"
+        "Cajuela publicada (L)",
+        "trunk"
       ]
     ]
   ]
