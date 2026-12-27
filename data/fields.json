@@ -1,0 +1,225 @@
+[
+  [
+    "Precios",
+    [
+      [
+        "price",
+        "Precio de referencia",
+        "money"
+      ],
+      [
+        "priceType",
+        "Modalidad"
+      ],
+      [
+        "promoPrice",
+        "Precio promocional",
+        "money"
+      ],
+      [
+        "promoType",
+        "Condición de promoción"
+      ]
+    ]
+  ],
+  [
+    "Motor y rendimiento",
+    [
+      [
+        "engine",
+        "Motor"
+      ],
+      [
+        "cylinders",
+        "Cilindros"
+      ],
+      [
+        "hp",
+        "Potencia (hp)"
+      ],
+      [
+        "torque",
+        "Torque (lb-pie)"
+      ],
+      [
+        "transmission",
+        "Transmisión"
+      ],
+      [
+        "drive",
+        "Tracción"
+      ],
+      [
+        "fuel",
+        "Combustible"
+      ],
+      [
+        "city",
+        "Consumo ciudad (km/L)"
+      ],
+      [
+        "highway",
+        "Consumo carretera (km/L)"
+      ],
+      [
+        "combined",
+        "Consumo combinado (km/L)"
+      ],
+      [
+        "tank",
+        "Tanque (L)"
+      ],
+      [
+        "range",
+        "Autonomía estimada (km)"
+      ]
+    ]
+  ],
+  [
+    "Equipamiento",
+    [
+      [
+        "wheels",
+        "Rines"
+      ],
+      [
+        "startButton",
+        "Encendido por botón"
+      ],
+      [
+        "smartKey",
+        "Llave inteligente"
+      ],
+      [
+        "proximity",
+        "Acceso por proximidad"
+      ],
+      [
+        "screenIn",
+        "Pantalla multimedia (″)"
+      ],
+      [
+        "reverseCamera",
+        "Cámara de reversa"
+      ],
+      [
+        "camera360",
+        "Cámara 360°"
+      ],
+      [
+        "reverseSensors",
+        "Sensores de reversa"
+      ],
+      [
+        "carplay",
+        "Apple CarPlay"
+      ],
+      [
+        "androidAuto",
+        "Android Auto"
+      ],
+      [
+        "steeringControls",
+        "Controles al volante"
+      ],
+      [
+        "rearUsb",
+        "USB trasero"
+      ],
+      [
+        "ledDrl",
+        "Luces diurnas LED"
+      ],
+      [
+        "airConditioning",
+        "Aire acondicionado"
+      ],
+      [
+        "onstar",
+        "OnStar"
+      ],
+      [
+        "steeringDepth",
+        "Volante con ajuste de profundidad"
+      ]
+    ]
+  ],
+  [
+    "Seguridad",
+    [
+      [
+        "airbags",
+        "Bolsas de aire"
+      ],
+      [
+        "abs",
+        "ABS"
+      ],
+      [
+        "esc",
+        "Control de estabilidad"
+      ],
+      [
+        "hillStart",
+        "Asistencia en pendientes"
+      ],
+      [
+        "tpms",
+        "Monitoreo de presión"
+      ],
+      [
+        "isofix",
+        "ISOFIX"
+      ],
+      [
+        "brakeAssist",
+        "Asistencia de frenado"
+      ],
+      [
+        "adas",
+        "Paquete ADAS (según tabla original)"
+      ],
+      [
+        "aeb",
+        "Frenado automático de emergencia"
+      ],
+      [
+        "pedestrianDetection",
+        "Detección de peatones"
+      ]
+    ]
+  ],
+  [
+    "Dimensiones y practicidad",
+    [
+      [
+        "body",
+        "Carrocería"
+      ],
+      [
+        "length",
+        "Largo (m)"
+      ],
+      [
+        "width",
+        "Ancho sin espejos (m)"
+      ],
+      [
+        "height",
+        "Altura (m)"
+      ],
+      [
+        "wheelbase",
+        "Distancia entre ejes (m)"
+      ],
+      [
+        "trunk",
+        "Cajuela (L)"
+      ],
+      [
+        "weight",
+        "Peso (kg)"
+      ]
+    ]
+  ]
+]

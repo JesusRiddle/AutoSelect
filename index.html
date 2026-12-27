@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es-MX">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoSelect | Comparador de autos</title><meta name="description" content="Comparativas de precios, motor, equipamiento y seguridad de automóviles en México."><link rel="stylesheet" href="css/styles.css"><script defer src="js/app.js"></script></head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="./" aria-label="AutoSelect inicio"><span class="mark" aria-hidden="true">A</span>Auto<span>Select</span></a><a class="repo" href="https://github.com/JesusRiddle/AutoSelect">Repositorio ↗</a></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>Compara tus próximos autos</h1><p>Prospectos de Chevrolet, Nissan y Kia en México.</p></div><div class="date" id="date"></div></section>
+<section class="panel filters" aria-label="Filtros">
+<div class="tabs" id="brands" role="group" aria-label="Marca"></div>
+<div class="tools"><label><input type="checkbox" id="finalists" checked> Solo finalistas</label><label class="sort">Ordenar <select id="sort"><option value="brand">Por marca</option><option value="price">Menor precio</option><option value="combined">Mayor rendimiento</option><option value="hp">Mayor potencia</option></select></label></div>
+<div class="selection-head"><h2>Vehículos <span id="count" class="count"></span></h2><div><button id="all" type="button">Seleccionar todos</button><button id="none" type="button" class="quiet">Limpiar</button></div></div>
+<div id="cars" class="cars" aria-label="Seleccionar vehículos"></div>
+</section>
+<section class="comparison" aria-labelledby="compare-title">
+<div class="section-head"><div><h2 id="compare-title">Comparativa</h2><p id="summary" role="status"></p></div><div class="tools"><label><input type="checkbox" id="different"> Solo diferencias</label><button id="csv" type="button">Exportar CSV</button></div></div>
+<div class="notice"><strong>Datos preliminares.</strong> Los valores se recuperaron de las tablas del 27/12/2026; falta cotejar las fichas oficiales. «—» indica dato pendiente, no ausencia de equipamiento. Los precios de crédito no representan el costo final financiado.</div>
+<div id="table" aria-live="polite"></div>
+</section>
+</main><footer class="wrap">AutoSelect · México · <a href="https://github.com/JesusRiddle/AutoSelect/tree/main/data">Datos editables</a></footer>
+</body></html>
