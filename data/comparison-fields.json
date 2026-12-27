@@ -4,7 +4,7 @@
     [
       [
         "cashPrice",
-        "Precio de contado (MXN)",
+        "Precio para contado (MXN)",
         "cash"
       ]
     ]

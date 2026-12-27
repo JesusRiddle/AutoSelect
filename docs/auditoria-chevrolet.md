@@ -75,3 +75,5 @@ Los tres tienen seis bolsas de aire, ABS, estabilidad electrónica, TPMS e ISOFI
 **Corroboración secundaria de precios de los Aveo:** [tienda oficial Chevrolet en Mercado Libre (HB)](https://www.mercadolibre.com.mx/vpp/MLM-5601445222-aveo-hatchback-2026-_JM), [Todo Sobre Autos, diciembre 2026 (Sedán)](https://www.todosobreautos.com/chevrolet-gmc-buick-precios-diciembre-2026/), [listado de precios de referencia](https://www.todosobreautos.com/mexico/chevrolet/precios/).
 
 Consulta de todas las fuentes: 27/12/2026. El fabricante puede cambiar configuraciones y promociones. El JSON contiene las URLs por vehículo y notas de verificación. La auditoría se limita a fuentes documentales, no a inspección física de unidades.
+
+**Ajuste de la auditoría transversal (pasos 01–08):** los dos Aveo se clasifican como `Referencia de contado` (**), no `Contado` confirmado, porque no se recuperó la tabla oficial por versión. Onix conserva `Contado` publicado. Las tres cifras se mantienen sin cambios; ninguna sustituye la cotización final de agencia.

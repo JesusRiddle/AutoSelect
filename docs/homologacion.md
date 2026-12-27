@@ -10,7 +10,7 @@ Se homologaron 11 versiones (3 Chevrolet, 3 Nissan y 5 Kia; 9 finalistas). La vi
 
 | Atributo | Tipo y unidad | Regla |
 |---|---|---|
-| `price` | número, MXN | Contado confirmado o lista no condicionada; modalidad en `priceType`. Lista marcada con asterisco, pendiente de confirmar de contado. |
+| `price` | número, MXN | Contado confirmado o lista no condicionada; modalidad en `priceType`. Lista marcada con *, referencia histórica de contado con **; ambas pendientes de confirmar. |
 | `engineDisplacementL` | número, L | Cilindrada; motor mostrado con un decimal. |
 | `engineAspiration` | texto o null | atmosférico, turbo o pendiente. |
 | `cylinders`, `hp`, `torque` | número | Cilindros, hp, lb-pie. |
@@ -44,7 +44,7 @@ Se homologaron 11 versiones (3 Chevrolet, 3 Nissan y 5 Kia; 9 finalistas). La vi
 - `true` = sí confirmado; `false` = ausencia confirmada; `null` o clave omitida = pendiente (—).
 - «No aplica» es distinto de «No»: por ejemplo, OnStar es específico de Chevrolet; no evalúa servicios equivalentes de otras marcas.
 - Solo diferencias ignora los pendientes y no aplicables; sí reconoce diferencias confirmadas en componentes de un mecanismo parcialmente documentado.
-- El mayor volumen de cajuela no se destaca cuando falta el método de algún vehículo comparado o los métodos difieren.
+- El mayor volumen de cajuela no se destaca cuando falta el método de algún vehículo comparado o los métodos difieren. Solo diferencias exige al menos dos capacidades distintas medidas con el mismo método conocido.
 - El acabado de rines se conserva como detalle y no genera diferencias en una fila cuyo alcance es material y diámetro.
 - La potencia, torque, dimensiones y rendimientos se muestran en sus unidades publicadas; no se equiparan RON y AKI.
 - Las aspiraciones sin confirmar (Kia) se mantienen pendientes, igual que las capacidades de acceso no documentadas y los métodos de cajuela no identificados.
@@ -52,6 +52,8 @@ Se homologaron 11 versiones (3 Chevrolet, 3 Nissan y 5 Kia; 9 finalistas). La vi
 ## Comprobación
 
 Se comprobaron los 11 IDs, 9 finalistas, 31 filas, precios y cifras auditadas preservadas, tipos de datos, formato afectado, y coherencia de los filtros y resaltados. No sustituye la prueba visual completa del paso 25.
+
+**Ajustes posteriores:** véase [auditoría transversal](auditoria-pasos-01-08.md), que corrige modalidades de precio Chevrolet, comparabilidad, estados nulos y casos límite.
 
 ## Siguiente paso
 

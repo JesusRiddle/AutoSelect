@@ -6,8 +6,8 @@ Comparador de automóviles nuevos para el mercado mexicano. Aplicación estátic
 
 - Selecciona una marca o todas las marcas.
 - Activa o desactiva el filtro de finalistas.
-- Selecciona los vehículos que deseas comparar.
-- Ordena por precio de contado (o lista de referencia), rendimiento o potencia.
+- Selecciona los vehículos que deseas comparar. «Seleccionar visibles» y «Limpiar visibles» afectan únicamente a la marca y finalistas filtrados; las demás selecciones se conservan.
+- Ordena por precio de referencia para contado, rendimiento o potencia.
 - Activa «Solo diferencias» o exporta la comparativa a CSV.
 
 Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:8000`. No abras index.html directamente mediante file://, pues la aplicación usa fetch para cargar JSON.
@@ -27,7 +27,7 @@ Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión
 
 - Los valores numéricos no incluyen unidades en el JSON: las unidades están en el nombre de la fila.
 - Un atributo pendiente se omite o se representa con null; false indica ausencia confirmada. «No aplica» es distinto de ambos. Los datos técnicos utilizan schemaVersion 2 (véase el informe de homologación).
-- Los precios se guardan en MXN sin símbolos. `price` y `priceType` deben identificar contado explícito o precio de lista no condicionado; en la vista se marca la lista con un asterisco hasta confirmarla como contado. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
+- Los precios se guardan en MXN sin símbolos. `price` y `priceType` identifican contado publicado (`Contado`), lista oficial (`Precio de lista`, *) o referencia de contado recuperada sin matriz oficial por versión (`Referencia de contado`, **). Los dos últimos requieren cotización de contado; incluso un precio publicado puede cambiar al cotizar. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
 - Al cotejar datos nuevos, registrar la fecha, URL de la ficha oficial y notas de la versión; conservar las versiones de historial en Git.
 
 ## Publicación
@@ -57,6 +57,10 @@ Las once versiones comparten unidades, nombres y tipos de dato. Motor y rines se
 ## Alcance de la comparativa
 
 Se muestran 31 características: precio, motor y rendimiento, equipamiento, seguridad y dimensiones. Se combinan Android Auto y Apple CarPlay en una fila; se usa el tamaño real de pantalla cuando consta. Los datos adicionales siguen en los JSON de cada marca. Largo y alto en metros fueron verificados para los 11 vehículos; la Sonet LX se compara sin rieles; la altura con rieles está documentada en las notas de la unidad. Véase `dimensionsSource` en los JSON de Nissan y Kia. 
+
+## Auditoría transversal de los pasos 01–08
+
+Consulte [el informe de auditoría](docs/auditoria-pasos-01-08.md). Para ejecutar la regresión básica sin dependencias: `node --test tests/regression.test.cjs` (Node 20+). No reemplaza las validaciones formales y pruebas integrales de los pasos 24–25.
 
 ## Pendientes
 

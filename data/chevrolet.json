@@ -7,7 +7,7 @@
     {
       "brand": "Chevrolet",
       "year": 2026,
-      "priceType": "Contado",
+      "priceType": "Referencia de contado",
       "currency": "MXN",
       "finalist": true,
       "promoType": "Crédito GM Financial + toma a cuenta",
@@ -148,12 +148,13 @@
       "trunkMethod": null,
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría."
-      ]
+      ],
+      "priceNote": "Referencia de contado recuperada y corroborada indirectamente en la auditoría Chevrolet; no se recuperó la matriz oficial de precios de esta versión. Confirmar cotización de contado sin condiciones."
     },
     {
       "brand": "Chevrolet",
       "year": 2026,
-      "priceType": "Contado",
+      "priceType": "Referencia de contado",
       "currency": "MXN",
       "finalist": true,
       "promoType": "Crédito GM Financial + toma a cuenta",
@@ -288,7 +289,8 @@
       "trunkMethod": null,
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría."
-      ]
+      ],
+      "priceNote": "Referencia de contado recuperada y corroborada indirectamente en la auditoría Chevrolet; no se recuperó la matriz oficial de precios de esta versión. Confirmar cotización de contado sin condiciones."
     },
     {
       "brand": "Chevrolet",
@@ -424,7 +426,8 @@
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría.",
         "Acceso pasivo en manija confirmado; apertura automática por cercanía no confirmada. El atributo anterior proximity=true mezclaba ambos conceptos."
-      ]
+      ],
+      "priceNote": "Precio de contado publicado en la matriz GM; no constituye cotización final del distribuidor."
     }
   ],
   "normalizedAt": "2026-12-27"

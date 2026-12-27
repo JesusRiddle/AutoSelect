@@ -9,7 +9,7 @@
       ],
       [
         "priceType",
-        "Modalidad"
+        "Modalidad del precio (Contado, Precio de lista o Referencia de contado)"
       ],
       [
         "promoPrice",
@@ -206,7 +206,7 @@
       ],
       [
         "onstar",
-        "Asistencia OnStar (marca GM)"
+        "Asistencia OnStar (solo GM; no aplica a otras marcas)"
       ],
       [
         "steeringDepth",
