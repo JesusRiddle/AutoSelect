@@ -67,6 +67,10 @@ Consulte [el informe de auditoría](docs/auditoria-pasos-01-08.md). Para ejecuta
 
 Registro centralizado de 37 referencias (34 recuperadas, 3 conservadas sin recuperación en la revisión), 11 vehículos y 341 asociaciones de característica. Las tablas oficiales de Chevrolet permitieron confirmar el contado de los dos Aveo; los 8 Nissan/Kia conservan precio de lista. Véase [el informe](docs/fuentes-y-fechas.md). Las fuentes originales por vehículo se migraron al registro; no se duplican listas de URLs en los catálogos.
 
+## Identidad visual (paso 10)
+
+Sistema visual compartido por las dos páginas: azul noche, menta, superficies claras y tipografía de sistema. El logotipo y favicon original están en `assets/mark.png`; los tokens editables, en `css/styles.css`. Véase [la guía visual](docs/identidad-visual.md).
+
 ## Pendientes
 
 - Confirmar cotizaciones de contado y atributos pendientes de las tres marcas con los distribuidores. Revisar los datos parciales/pendientes y obtener cotizaciones finales; el registro de evidencia está completado.
