@@ -35,3 +35,5 @@ Fecha: 27/12/2026. Base: `fb5efe57b299351033ca693e3927fdc1d4c61738`.
 - Se revisó la coherencia con los informes de los pasos 04–08; no se recotizaron vehículos ni se volvió a consultar exhaustivamente cada URL. Consolidar cobertura y vigencia de las fuentes es el paso 09. La prueba visual real y la validación formal integral se mantienen en el plan.
 
 **Dictamen:** apto para avanzar al paso 09. Las incertidumbres documentales no se ocultan ni se inventan datos.
+
+**Ajuste posterior de presentación:** a petición del usuario, se retiró el aviso general amarillo y se sustituyeron los asteriscos de precios por etiquetas explícitas junto a los importes. Se preservan las modalidades y las cifras.

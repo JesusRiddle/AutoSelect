@@ -27,7 +27,7 @@ Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión
 
 - Los valores numéricos no incluyen unidades en el JSON: las unidades están en el nombre de la fila.
 - Un atributo pendiente se omite o se representa con null; false indica ausencia confirmada. «No aplica» es distinto de ambos. Los datos técnicos utilizan schemaVersion 2 (véase el informe de homologación).
-- Los precios se guardan en MXN sin símbolos. `price` y `priceType` identifican contado publicado (`Contado`), lista oficial (`Precio de lista`, *) o referencia de contado recuperada sin matriz oficial por versión (`Referencia de contado`, **). Los dos últimos requieren cotización de contado; incluso un precio publicado puede cambiar al cotizar. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
+- Los precios se guardan en MXN sin símbolos. `price` y `priceType` identifican contado publicado (`Contado`), lista oficial (`Precio de lista`) o referencia de contado recuperada sin matriz oficial por versión (`Referencia de contado`). Las etiquetas de precio indican directamente el tipo de referencia, sin asteriscos. Los dos últimos requieren cotización de contado; incluso un precio publicado puede cambiar al cotizar. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
 - Al cotejar datos nuevos, registrar la fecha, URL de la ficha oficial y notas de la versión; conservar las versiones de historial en Git.
 
 ## Publicación

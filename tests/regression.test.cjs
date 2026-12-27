@@ -29,9 +29,9 @@ test("esquema, rangos y 341 celdas",()=>{
 });
 test("precio: no acreditar referencia histórica ni financiación como contado",()=>{
  const hb=by("chevrolet-aveo-hb"),onix=by("chevrolet-onix-ls"),sense=by("nissan-versa-sense");
- assert.ok(fn.cellText(hb,"cashPrice","cash").endsWith("**"));
- assert.ok(fn.cellText(sense,"cashPrice","cash").endsWith("*"));
- assert.ok(!fn.cellText(onix,"cashPrice","cash").endsWith("*"));
+ assert.ok(fn.cellText(hb,"cashPrice","cash").endsWith("(ref. histórica, por confirmar)"));
+ assert.ok(fn.cellText(sense,"cashPrice","cash").endsWith("(lista, por confirmar)"));
+ assert.equal(fn.cellText(onix,"cashPrice","cash"),"$391,300");
  assert.equal(fn.cashPrice({...hb,priceType:"Crédito"}),null);
  assert.equal(fn.cashPrice({...hb,currency:"USD"}),null);
 });
@@ -71,7 +71,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  get("sort").value="price";get("sort").onchange();
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
  get("csv").onclick();let csv=await blob.text();
- assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\*\*/);
+ assert.equal(csv.split("\r\n").length,32);assert.match(csv,/ref\. histórica, por confirmar/);assert.match(csv,/lista, por confirmar/);assert.doesNotMatch(csv,/\*/);
  get("different").checked=true;get("different").onchange();
  get("csv").onclick();csv=await blob.text();
  assert.equal(csv.split("\r\n").length,1+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
