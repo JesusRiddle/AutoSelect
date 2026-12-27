@@ -29,7 +29,8 @@ test("esquema, rangos y 341 celdas",()=>{
 });
 test("precio: no acreditar referencia histórica ni financiación como contado",()=>{
  const hb=by("chevrolet-aveo-hb"),onix=by("chevrolet-onix-ls"),sense=by("nissan-versa-sense");
- assert.ok(fn.cellText(hb,"cashPrice","cash").endsWith("(ref. histórica, por confirmar)"));
+ assert.equal(fn.cellText(hb,"cashPrice","cash"),"$384,600");
+ assert.ok(fn.cellText({...hb,priceType:"Referencia de contado"},"cashPrice","cash").endsWith("(ref. histórica, por confirmar)"));
  assert.ok(fn.cellText(sense,"cashPrice","cash").endsWith("(lista, por confirmar)"));
  assert.equal(fn.cellText(onix,"cashPrice","cash"),"$391,300");
  assert.equal(fn.cashPrice({...hb,priceType:"Crédito"}),null);
@@ -71,7 +72,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  get("sort").value="price";get("sort").onchange();
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
  get("csv").onclick();let csv=await blob.text();
- assert.equal(csv.split("\r\n").length,32);assert.match(csv,/ref\. histórica, por confirmar/);assert.match(csv,/lista, por confirmar/);assert.doesNotMatch(csv,/\*/);
+ assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.match(csv,/lista, por confirmar/);assert.doesNotMatch(csv,/\*/);
  get("different").checked=true;get("different").onchange();
  get("csv").onclick();csv=await blob.text();
  assert.equal(csv.split("\r\n").length,1+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
@@ -83,4 +84,17 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.equal(JSON.parse(saved).length,7);
  vm.runInContext('state.brand="Todas";render()',ctx);
  assert.equal(vm.runInContext("compared().length",ctx),7);
+});
+
+test("registro de fuentes: trazabilidad completa y sin referencias huérfanas",()=>{
+ const r=json("sources");assert.equal(r.schemaVersion,1);assert.equal(Object.keys(r.vehicles).length,cars.length);
+ assert.equal(new Set(Object.values(r.sources).map(s=>s.url)).size,Object.keys(r.sources).length);
+ for(const s of Object.values(r.sources)){assert.equal(new URL(s.url).protocol,"https:");assert.match(s.checkedAt,/^\d{4}-\d{2}-\d{2}$/);assert.ok(["retrieved","not_retrieved"].includes(s.access));}
+ for(const c of cars){const v=r.vehicles[c.id];assert.ok(v);assert.equal(Object.keys(v.fields).length,31);assert.ok(v.priceSourceId&&v.technicalSourceId);assert.equal(r.sources[v.priceSourceId].type,"manufacturer");
+ assert.equal(r.sources[v.priceSourceId].access,"retrieved");const linked=new Set(v.sourceRefs.map(s=>s.id));
+ for(const id of linked)assert.ok(r.sources[id],id);
+ for(const [k] of fields){const e=v.fields[k];assert.ok(e,c.id+" "+k);assert.ok(r.statusDefinitions[e.status]);for(const id of e.sourceIds){assert.ok(r.sources[id],id);assert.ok(linked.has(id),id);}if(e.status==="pendiente"||e.status==="no_aplica")assert.equal(e.evidenceDate,null);else assert.match(e.evidenceDate,/^\d{4}-\d{2}-\d{2}$/);}
+ }
+ assert.equal(cars.filter(c=>c.priceType==="Contado").length,3);
+ assert.equal(cars.filter(c=>c.priceType==="Precio de lista").length,8);
 });

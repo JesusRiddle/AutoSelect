@@ -18,6 +18,7 @@ Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:
 - `data/comparison-fields.json`: filas de la vista concisa y del CSV (grupos, orden, etiquetas y formatos).
 - `data/fields.json`: diccionario amplio de atributos históricos y técnicos homologados; no se usa directamente para mostrar la comparativa.
 - `css/styles.css` y `js/app.js`: presentación y comportamiento.
+- `data/sources.json`: registro único de URLs, revisión de acceso y trazabilidad de las 31 características por vehículo; se consulta en `fuentes.html`.
 
 Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Los tres catálogos (Chevrolet, Nissan y Kia) ya fueron auditados documentalmente; los datos no corroborados se mantienen pendientes. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
 
@@ -28,7 +29,7 @@ Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión
 - Los valores numéricos no incluyen unidades en el JSON: las unidades están en el nombre de la fila.
 - Un atributo pendiente se omite o se representa con null; false indica ausencia confirmada. «No aplica» es distinto de ambos. Los datos técnicos utilizan schemaVersion 2 (véase el informe de homologación).
 - Los precios se guardan en MXN sin símbolos. `price` y `priceType` identifican contado publicado (`Contado`), lista oficial (`Precio de lista`) o referencia de contado recuperada sin matriz oficial por versión (`Referencia de contado`). Las etiquetas de precio indican directamente el tipo de referencia, sin asteriscos. Los dos últimos requieren cotización de contado; incluso un precio publicado puede cambiar al cotizar. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
-- Al cotejar datos nuevos, registrar la fecha, URL de la ficha oficial y notas de la versión; conservar las versiones de historial en Git.
+- Al cotejar datos nuevos, actualizar el valor y su fecha en el catálogo, y el registro asociado en `data/sources.json`. Reutilizar IDs de fuentes existentes, mantener fecha de acceso separada de fecha de evidencia, y conservar las versiones de historial en Git.
 
 ## Publicación
 
@@ -62,7 +63,11 @@ Se muestran 31 características: precio, motor y rendimiento, equipamiento, segu
 
 Consulte [el informe de auditoría](docs/auditoria-pasos-01-08.md). Para ejecutar la regresión básica sin dependencias: `node --test tests/regression.test.cjs` (Node 20+). No reemplaza las validaciones formales y pruebas integrales de los pasos 24–25.
 
+## Fuentes y fechas (paso 09)
+
+Registro centralizado de 37 referencias (34 recuperadas, 3 conservadas sin recuperación en la revisión), 11 vehículos y 341 asociaciones de característica. Las tablas oficiales de Chevrolet permitieron confirmar el contado de los dos Aveo; los 8 Nissan/Kia conservan precio de lista. Véase [el informe](docs/fuentes-y-fechas.md). Las fuentes originales por vehículo se migraron al registro; no se duplican listas de URLs en los catálogos.
+
 ## Pendientes
 
-- Confirmar cotizaciones de contado y atributos pendientes de las tres marcas con los distribuidores. Verificar cobertura de fuentes y fechas de cotejo (paso 09).
+- Confirmar cotizaciones de contado y atributos pendientes de las tres marcas con los distribuidores. Revisar los datos parciales/pendientes y obtener cotizaciones finales; el registro de evidencia está completado.
 - Incorporar ranking ponderado cuando se confirme la cobertura de los datos y se definan pesos.

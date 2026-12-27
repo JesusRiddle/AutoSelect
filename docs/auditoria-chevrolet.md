@@ -77,3 +77,5 @@ Los tres tienen seis bolsas de aire, ABS, estabilidad electrónica, TPMS e ISOFI
 Consulta de todas las fuentes: 27/12/2026. El fabricante puede cambiar configuraciones y promociones. El JSON contiene las URLs por vehículo y notas de verificación. La auditoría se limita a fuentes documentales, no a inspección física de unidades.
 
 **Ajuste de la auditoría transversal (pasos 01–08):** los dos Aveo se clasifican como `Referencia de contado` (**), no `Contado` confirmado, porque no se recuperó la tabla oficial por versión. Onix conserva `Contado` publicado. Las tres cifras se mantienen sin cambios; ninguna sustituye la cotización final de agencia.
+
+**Cotejo posterior, paso 09 (27/12/2026):** se recuperaron en navegador las tablas oficiales incrustadas de [Aveo HB](https://www.chevrolet.com.mx/autos/auto-aveo-hatchback/precios-y-promociones) y [Aveo Sedán](https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan/precios-y-promociones), fila LT Plus y columna Precio de Contado. Se confirman $384,600 y $395,900 respectivamente; las cifras no cambian, la modalidad pasa a `Contado`. La consulta no es una cotización final.

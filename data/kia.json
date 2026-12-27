@@ -87,31 +87,6 @@
       "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
       "range": 862,
       "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
-          "trim": "L TA",
-          "page": 6
-        },
-        {
-          "kind": "official-spec-price",
-          "url": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
-        },
-        {
-          "kind": "official-crash-test",
-          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
-        },
-        {
-          "kind": "secondary-spec",
-          "url": "https://www.autocava.com.mx/auto/parameter-model/4767",
-          "scope": "Frenos traseros de tambor; confirma la configuración sin cuatro discos de la ficha oficial"
-        }
-      ],
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
@@ -232,31 +207,6 @@
       "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
       "range": 862,
       "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
-          "trim": "LX TA",
-          "page": 6
-        },
-        {
-          "kind": "official-spec-price",
-          "url": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
-        },
-        {
-          "kind": "official-crash-test",
-          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
-        },
-        {
-          "kind": "secondary-spec",
-          "url": "https://www.autocava.com.mx/auto/parameter-model/4769",
-          "scope": "Frenos traseros de tambor; confirma la configuración sin cuatro discos de la ficha oficial"
-        }
-      ],
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
@@ -378,31 +328,6 @@
       "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
       "range": 862,
       "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
-          "trim": "EX TA",
-          "page": 6
-        },
-        {
-          "kind": "official-spec-price",
-          "url": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
-        },
-        {
-          "kind": "official-crash-test",
-          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
-        },
-        {
-          "kind": "secondary-spec",
-          "url": "https://www.autocava.com.mx/auto/parameter-model/4770",
-          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
-        }
-      ],
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
@@ -522,31 +447,6 @@
       "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
       "range": 831,
       "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-hb/pdf/Web_Brochure_K3_HB_2027.pdf",
-          "trim": "EX TA",
-          "page": 6
-        },
-        {
-          "kind": "official-spec-price",
-          "url": "https://www.kia.com/mx/showroom/k3-hatchback/specification.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
-        },
-        {
-          "kind": "official-crash-test",
-          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
-        },
-        {
-          "kind": "secondary-spec",
-          "url": "https://www.autocava.com.mx/auto/parameter-model/4817",
-          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
-        }
-      ],
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
@@ -661,26 +561,6 @@
       "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
       "range": 811,
       "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.kia.com/content/dam/kwcms/mx/es/pdf/brochures/Brochure_Sonet_MY27.pdf",
-          "trim": "LX IVT",
-          "page": 6
-        },
-        {
-          "kind": "official-spec-price",
-          "url": "https://www.kia.com/mx/showroom/sonet/specification.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
-        },
-        {
-          "kind": "official-model",
-          "url": "https://www.kia.com/mx/showroom/sonet.html"
-        }
-      ],
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
@@ -719,5 +599,6 @@
       ]
     }
   ],
-  "normalizedAt": "2026-12-27"
+  "normalizedAt": "2026-12-27",
+  "sourcesReviewedAt": "2026-12-27"
 }

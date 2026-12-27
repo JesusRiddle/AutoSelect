@@ -1,0 +1,3064 @@
+{
+  "schemaVersion": 1,
+  "market": "MX",
+  "reviewedAt": "2026-12-27",
+  "accessNote": "Fecha de comprobación de acceso o tabla comercial, no garantía de vigencia. La evidencia técnica por campo proviene de auditorías previas y no implica una nueva lectura línea por línea. Los enlaces no recuperados se conservan.",
+  "statusDefinitions": {
+    "documentado": "Dato registrado a partir de fuente oficial en auditoría previa o precio reconfirmado ahora.",
+    "parcial": "Dato disponible con alcance pendiente o método no identificado.",
+    "secundario": "Referencia externa, no certificada íntegramente por el fabricante.",
+    "pendiente": "No consta evidencia suficiente para adjudicar un valor.",
+    "no_aplica": "Característica exclusiva de otra marca; no representa una ausencia de servicio equivalente."
+  },
+  "sources": {
+    "gm-aveo-hb-ficha": {
+      "title": "Aveo Hatchback 2026 — ficha técnica",
+      "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/fleet/02-pdf/fichas-tecnicas/2026/eficientes/ficha-tecnica-aveo-hb-2026-v2.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-aveo-hb-equipo": {
+      "title": "Aveo HB — equipamiento",
+      "url": "https://www.chevrolet.com.mx/autos/auto-aveo-hatchback/especificaciones-automotriz",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-aveo-manual": {
+      "title": "Aveo 2026 — manual del propietario",
+      "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-aveo-sedan/mov/02-pdf/2026-aveo-nb-manual-de-propietario.pdf",
+      "type": "manufacturer",
+      "role": "official-manual",
+      "checkedAt": "2026-12-27",
+      "access": "not_retrieved",
+      "note": "No se recuperó durante esta revisión; se conserva la referencia previa y no se declara rota."
+    },
+    "gm-aveo-hb-modelo": {
+      "title": "Aveo HB 2026 — página del modelo",
+      "url": "https://www.chevrolet.com.mx/cars/2026-aveo-hb",
+      "type": "manufacturer",
+      "role": "official-model",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-promos-historico": {
+      "title": "GM — promociones históricas (no usadas para precios)",
+      "url": "https://ppigmm.com.mx/servicios/gmds/html/Chevrolet/2026/promociones.html/?category=Autos",
+      "type": "manufacturer",
+      "role": "official-promotion-terms",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Historial comercial; no respalda importes de contado ni se usa en la interfaz de precios."
+    },
+    "gm-aveo-hb-tienda": {
+      "title": "Aveo HB — tienda de Chevrolet en plataforma externa",
+      "url": "https://www.mercadolibre.com.mx/vpp/MLM-5601445222-aveo-hatchback-2026-_JM",
+      "type": "manufacturer-store-third-party",
+      "role": "official-store-listing",
+      "checkedAt": "2026-12-27",
+      "access": "not_retrieved",
+      "note": "No se recuperó durante esta revisión; se conserva la referencia previa y no se declara rota."
+    },
+    "tsa-chevrolet-lista": {
+      "title": "Todo Sobre Autos — lista Chevrolet",
+      "url": "https://www.todosobreautos.com/mexico/chevrolet/precios/",
+      "type": "secondary",
+      "role": "secondary-list-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-aveo-sedan-ficha": {
+      "title": "Aveo Sedán 2026 — ficha técnica",
+      "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/fleet/02-pdf/fichas-tecnicas/2026/eficientes/ficha-tecnica-aveo-sedan-2026.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-aveo-sedan-equipo": {
+      "title": "Aveo Sedán — equipamiento",
+      "url": "https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan/especificaciones-automotriz",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-aveo-sedan-modelo": {
+      "title": "Aveo Sedán 2026 — página del modelo",
+      "url": "https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan",
+      "type": "manufacturer",
+      "role": "official-model",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "tsa-chevrolet-diciembre": {
+      "title": "Todo Sobre Autos — diciembre 2026",
+      "url": "https://www.todosobreautos.com/chevrolet-gmc-buick-precios-diciembre-2026/",
+      "type": "secondary",
+      "role": "secondary-commercial",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-onix-ficha": {
+      "title": "Onix 2026 — ficha técnica",
+      "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/fleet/02-pdf/fichas-tecnicas/2026/eficientes/ficha-tecnica-onix-2026-tld.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-onix-equipo": {
+      "title": "Onix — equipamiento",
+      "url": "https://www.chevrolet.com.mx/autos/sedan-deportivo-onix/especificaciones-tecnicas",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-onix-manual": {
+      "title": "Onix 2026 — manual del propietario",
+      "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-onix/mov/02-pdf/Manual-de-Propietario-2026.pdf",
+      "type": "manufacturer",
+      "role": "official-manual",
+      "checkedAt": "2026-12-27",
+      "access": "not_retrieved",
+      "note": "No se recuperó durante esta revisión; se conserva la referencia previa y no se declara rota."
+    },
+    "gm-onix-modelo": {
+      "title": "Onix — página del modelo",
+      "url": "https://www.chevrolet.com.mx/autos/sedan-deportivo-onix",
+      "type": "manufacturer",
+      "role": "official-model",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-onix-contado": {
+      "title": "Onix 2026 — tabla oficial de contado",
+      "url": "https://ppigmm.com.mx/servicios/html_gmds/2026/onix/CHONI01/precios.html",
+      "type": "manufacturer",
+      "role": "official-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "nissan-versa-ficha": {
+      "title": "Versa 2027 — catálogo (p. 11)",
+      "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "nissan-versa-lista": {
+      "title": "Versa 2027 — lista oficial",
+      "url": "https://www.nissan.com.mx/vehiculos/todos/versa.html",
+      "type": "manufacturer",
+      "role": "official-list-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "nissan-garantia": {
+      "title": "Nissan — garantía",
+      "url": "https://www.nissan.com.mx/duenos-nissan/respaldo-nissan/garantia-extendida.html",
+      "type": "manufacturer",
+      "role": "official-warranty",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "nissan-magnite-ficha": {
+      "title": "Magnite 2026 — catálogo (p. 14 en consulta actual)",
+      "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/magnite/my26/vlp/catalogos/nissan-2026-magnite-catalogo.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "nissan-magnite-lista": {
+      "title": "Magnite 2026 — lista oficial",
+      "url": "https://www.nissan.com.mx/vehiculos/todos/magnite.html",
+      "type": "manufacturer",
+      "role": "official-list-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "nissan-magnite-versiones": {
+      "title": "Magnite — versiones",
+      "url": "https://www.nissan.com.mx/vehiculos/todos/magnite/precios-y-versiones.html",
+      "type": "manufacturer",
+      "role": "official-versions",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-k3-sedan-ficha": {
+      "title": "K3 Sedán 2027 — catálogo (p. 6)",
+      "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-k3-sedan-lista": {
+      "title": "K3 Sedán 2027 — precios oficiales",
+      "url": "https://www.kia.com/mx/showroom/k3-sedan/specification.html",
+      "type": "manufacturer",
+      "role": "official-spec-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-garantia": {
+      "title": "Kia — garantía",
+      "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html",
+      "type": "manufacturer",
+      "role": "official-warranty",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "latinncap-k3-2024": {
+      "title": "Latin NCAP — prueba K3 2024 (histórica)",
+      "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross",
+      "type": "independent-test",
+      "role": "official-crash-test",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Ensayo de 2024, no certificación de versión 2027."
+    },
+    "autocava-k3-l": {
+      "title": "AutoCava — K3 Sedán L TA",
+      "url": "https://www.autocava.com.mx/auto/parameter-model/4767",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "autocava-k3-lx": {
+      "title": "AutoCava — K3 Sedán LX TA",
+      "url": "https://www.autocava.com.mx/auto/parameter-model/4769",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "autocava-k3-ex": {
+      "title": "AutoCava — K3 Sedán EX TA",
+      "url": "https://www.autocava.com.mx/auto/parameter-model/4770",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-k3-hb-ficha": {
+      "title": "K3 Hatchback 2027 — catálogo (p. 6)",
+      "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-hb/pdf/Web_Brochure_K3_HB_2027.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-k3-hb-lista": {
+      "title": "K3 Hatchback 2027 — precios oficiales",
+      "url": "https://www.kia.com/mx/showroom/k3-hatchback/specification.html",
+      "type": "manufacturer",
+      "role": "official-spec-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "autocava-k3-hb-ex": {
+      "title": "AutoCava — K3 Hatchback EX TA",
+      "url": "https://www.autocava.com.mx/auto/parameter-model/4817",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-sonet-ficha": {
+      "title": "Sonet 2027 — catálogo (p. 6)",
+      "url": "https://www.kia.com/content/dam/kwcms/mx/es/pdf/brochures/Brochure_Sonet_MY27.pdf",
+      "type": "manufacturer",
+      "role": "official-spec",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-sonet-lista": {
+      "title": "Sonet 2027 — precios oficiales",
+      "url": "https://www.kia.com/mx/showroom/sonet/specification.html",
+      "type": "manufacturer",
+      "role": "official-spec-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "kia-sonet-modelo": {
+      "title": "Sonet — modelo y versiones",
+      "url": "https://www.kia.com/mx/showroom/sonet.html",
+      "type": "manufacturer",
+      "role": "official-model",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved"
+    },
+    "gm-aveo-hb-contado": {
+      "title": "Aveo Hatchback 2026 — tabla oficial de contado",
+      "url": "https://www.chevrolet.com.mx/autos/auto-aveo-hatchback/precios-y-promociones",
+      "embeddedUrl": "https://ppigmm.com.mx/servicios/html_gmds/2026/aveo-hatchback/CHAVE01/precios.html",
+      "type": "manufacturer",
+      "role": "official-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "method": "browser-embedded",
+      "note": "Columna Precio de Contado, LT Plus: 384600 MXN. La tabla incrustada no se recuperó con el buscador, pero fue visible en el navegador."
+    },
+    "gm-aveo-sedan-contado": {
+      "title": "Aveo Sedán 2026 — tabla oficial de contado",
+      "url": "https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan/precios-y-promociones",
+      "embeddedUrl": "https://ppigmm.com.mx/servicios/html_gmds/2026/aveo-sedan/CHAVE02/precios.html",
+      "type": "manufacturer",
+      "role": "official-price",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "method": "browser-embedded",
+      "note": "Columna Precio de Contado, LT Plus: 395900 MXN. La tabla incrustada fue visible en el navegador."
+    }
+  },
+  "vehicles": {
+    "chevrolet-aveo-hb": {
+      "trim": "LT Plus automático",
+      "year": 2026,
+      "technicalSourceId": "gm-aveo-hb-ficha",
+      "priceSourceId": "gm-aveo-hb-contado",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "gm-aveo-hb-ficha",
+          "trim": "LT Plus"
+        },
+        {
+          "id": "gm-aveo-hb-equipo"
+        },
+        {
+          "id": "gm-aveo-manual",
+          "pages": "156–162 (familia Aveo, motor y CVT)"
+        },
+        {
+          "id": "gm-aveo-hb-modelo"
+        },
+        {
+          "id": "gm-promos-historico"
+        },
+        {
+          "id": "gm-aveo-hb-tienda"
+        },
+        {
+          "id": "tsa-chevrolet-lista"
+        },
+        {
+          "id": "gm-aveo-hb-contado",
+          "trim": "LT Plus",
+          "scope": "Columna Precio de Contado"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-contado"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio publicado en columna de contado; no cotización de agencia."
+        },
+        "engine": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "keylessAccessMode": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha",
+            "gm-aveo-hb-equipo"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-hb-ficha",
+            "gm-aveo-hb-equipo"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "parcial",
+          "sourceIds": [
+            "gm-aveo-hb-ficha",
+            "gm-aveo-hb-equipo"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Volumen publicado; metodología de medición no identificada."
+        }
+      }
+    },
+    "chevrolet-aveo-sedan": {
+      "trim": "LT Plus automático",
+      "year": 2026,
+      "technicalSourceId": "gm-aveo-sedan-ficha",
+      "priceSourceId": "gm-aveo-sedan-contado",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "gm-aveo-sedan-ficha",
+          "trim": "LT Plus"
+        },
+        {
+          "id": "gm-aveo-sedan-equipo"
+        },
+        {
+          "id": "gm-aveo-manual",
+          "pages": "156–162 (familia Aveo, motor y CVT)"
+        },
+        {
+          "id": "gm-aveo-sedan-modelo"
+        },
+        {
+          "id": "gm-promos-historico"
+        },
+        {
+          "id": "tsa-chevrolet-diciembre"
+        },
+        {
+          "id": "tsa-chevrolet-lista"
+        },
+        {
+          "id": "gm-aveo-sedan-contado",
+          "trim": "LT Plus",
+          "scope": "Columna Precio de Contado"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-contado"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio publicado en columna de contado; no cotización de agencia."
+        },
+        "engine": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "keylessAccessMode": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha",
+            "gm-aveo-sedan-equipo"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha",
+            "gm-aveo-sedan-equipo"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "parcial",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha",
+            "gm-aveo-sedan-equipo"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Volumen publicado; metodología de medición no identificada."
+        }
+      }
+    },
+    "chevrolet-onix-ls": {
+      "trim": "LS automático",
+      "year": 2026,
+      "technicalSourceId": "gm-onix-ficha",
+      "priceSourceId": "gm-onix-contado",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "gm-onix-ficha",
+          "trim": "LS TA"
+        },
+        {
+          "id": "gm-onix-equipo"
+        },
+        {
+          "id": "gm-onix-manual",
+          "pages": "139, combustible"
+        },
+        {
+          "id": "gm-onix-modelo"
+        },
+        {
+          "id": "gm-onix-contado"
+        },
+        {
+          "id": "gm-promos-historico"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-contado"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio publicado en columna de contado; no cotización de agencia."
+        },
+        "engine": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "parcial",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Manija confirmada; aproximación automática no documentada."
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha",
+            "gm-onix-equipo"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "gm-onix-ficha",
+            "gm-onix-equipo"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "parcial",
+          "sourceIds": [
+            "gm-onix-ficha",
+            "gm-onix-equipo"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Volumen publicado; metodología de medición no identificada."
+        }
+      }
+    },
+    "nissan-versa-sense": {
+      "trim": "Sense CVT",
+      "year": 2027,
+      "technicalSourceId": "nissan-versa-ficha",
+      "priceSourceId": "nissan-versa-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "nissan-versa-ficha",
+          "trim": "Sense CVT"
+        },
+        {
+          "id": "nissan-versa-lista"
+        },
+        {
+          "id": "nissan-garantia"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "parcial",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Sin apertura automática; manija pendiente."
+        },
+        "reverseCamera": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "parcial",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Volumen publicado; metodología de medición no identificada."
+        }
+      }
+    },
+    "nissan-versa-advance": {
+      "trim": "Advance CVT",
+      "year": 2027,
+      "technicalSourceId": "nissan-versa-ficha",
+      "priceSourceId": "nissan-versa-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "nissan-versa-ficha",
+          "trim": "Advance CVT"
+        },
+        {
+          "id": "nissan-versa-lista"
+        },
+        {
+          "id": "nissan-garantia"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "parcial",
+          "sourceIds": [
+            "nissan-versa-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Volumen publicado; metodología de medición no identificada."
+        }
+      }
+    },
+    "nissan-magnite-advance": {
+      "trim": "Advance CVT",
+      "year": 2026,
+      "technicalSourceId": "nissan-magnite-ficha",
+      "priceSourceId": "nissan-magnite-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "nissan-magnite-ficha",
+          "trim": "Advance CVT"
+        },
+        {
+          "id": "nissan-magnite-lista"
+        },
+        {
+          "id": "nissan-garantia"
+        },
+        {
+          "id": "nissan-magnite-versiones"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        }
+      }
+    },
+    "kia-k3-sedan-l": {
+      "trim": "L TA",
+      "year": 2027,
+      "technicalSourceId": "kia-k3-sedan-ficha",
+      "priceSourceId": "kia-k3-sedan-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "kia-k3-sedan-ficha",
+          "trim": "L TA",
+          "page": 6
+        },
+        {
+          "id": "kia-k3-sedan-lista"
+        },
+        {
+          "id": "kia-garantia"
+        },
+        {
+          "id": "latinncap-k3-2024"
+        },
+        {
+          "id": "autocava-k3-l",
+          "scope": "Frenos traseros de tambor; confirma la configuración sin cuatro discos de la ficha oficial"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Cilindrada documentada; aspiración pendiente."
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null,
+          "note": "El catálogo consultado publica rendimiento combinado, no urbano separado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "secundario",
+          "sourceIds": [
+            "kia-k3-sedan-ficha",
+            "autocava-k3-l"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Tambor (ref.)"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        }
+      }
+    },
+    "kia-k3-sedan-lx": {
+      "trim": "LX TA",
+      "year": 2027,
+      "technicalSourceId": "kia-k3-sedan-ficha",
+      "priceSourceId": "kia-k3-sedan-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "kia-k3-sedan-ficha",
+          "trim": "LX TA",
+          "page": 6
+        },
+        {
+          "id": "kia-k3-sedan-lista"
+        },
+        {
+          "id": "kia-garantia"
+        },
+        {
+          "id": "latinncap-k3-2024"
+        },
+        {
+          "id": "autocava-k3-lx",
+          "scope": "Frenos traseros de tambor; confirma la configuración sin cuatro discos de la ficha oficial"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Cilindrada documentada; aspiración pendiente."
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null,
+          "note": "El catálogo consultado publica rendimiento combinado, no urbano separado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "secundario",
+          "sourceIds": [
+            "kia-k3-sedan-ficha",
+            "autocava-k3-lx"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Tambor (ref.)"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        }
+      }
+    },
+    "kia-k3-sedan-ex": {
+      "trim": "EX TA",
+      "year": 2027,
+      "technicalSourceId": "kia-k3-sedan-ficha",
+      "priceSourceId": "kia-k3-sedan-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "kia-k3-sedan-ficha",
+          "trim": "EX TA",
+          "page": 6
+        },
+        {
+          "id": "kia-k3-sedan-lista"
+        },
+        {
+          "id": "kia-garantia"
+        },
+        {
+          "id": "latinncap-k3-2024"
+        },
+        {
+          "id": "autocava-k3-ex",
+          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Cilindrada documentada; aspiración pendiente."
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null,
+          "note": "El catálogo consultado publica rendimiento combinado, no urbano separado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "secundario",
+          "sourceIds": [
+            "kia-k3-sedan-ficha",
+            "autocava-k3-ex"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "La ficha confirma llave inteligente y botón; fuente secundaria reporta acceso, mecanismo pendiente."
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        }
+      }
+    },
+    "kia-k3-hatch-ex": {
+      "trim": "EX TA",
+      "year": 2027,
+      "technicalSourceId": "kia-k3-hb-ficha",
+      "priceSourceId": "kia-k3-hb-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "kia-k3-hb-ficha",
+          "trim": "EX TA",
+          "page": 6
+        },
+        {
+          "id": "kia-k3-hb-lista"
+        },
+        {
+          "id": "kia-garantia"
+        },
+        {
+          "id": "latinncap-k3-2024"
+        },
+        {
+          "id": "autocava-k3-hb-ex",
+          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Cilindrada documentada; aspiración pendiente."
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null,
+          "note": "El catálogo consultado publica rendimiento combinado, no urbano separado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "secundario",
+          "sourceIds": [
+            "kia-k3-hb-ficha",
+            "autocava-k3-hb-ex"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "La ficha confirma llave inteligente y botón; fuente secundaria reporta acceso, mecanismo pendiente."
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "trunk": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-k3-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        }
+      }
+    },
+    "kia-sonet-lx": {
+      "trim": "LX IVT",
+      "year": 2027,
+      "technicalSourceId": "kia-sonet-ficha",
+      "priceSourceId": "kia-sonet-lista",
+      "priceCheckedAt": "2026-12-27",
+      "technicalAuditedAt": "2026-12-27",
+      "sourceRefs": [
+        {
+          "id": "kia-sonet-ficha",
+          "trim": "LX IVT",
+          "page": 6
+        },
+        {
+          "id": "kia-sonet-lista"
+        },
+        {
+          "id": "kia-garantia"
+        },
+        {
+          "id": "kia-sonet-modelo"
+        }
+      ],
+      "fields": {
+        "cashPrice": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-lista"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Precio público de lista, no oferta financiera ni cotización de contado."
+        },
+        "engine": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Cilindrada documentada; aspiración pendiente."
+        },
+        "cylinders": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "hp": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "torque": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "transmission": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "city": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null,
+          "note": "El catálogo consultado publica rendimiento combinado, no urbano separado."
+        },
+        "combined": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Rendimiento de laboratorio, no consumo real garantizado."
+        },
+        "startButton": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "keylessAccessMode": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseCamera": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "reverseSensors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "screenIn": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "phoneIntegration": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airConditioning": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringControls": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringHeight": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "steeringDepth": {
+          "status": "pendiente",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "centerArmrest": {
+          "status": "parcial",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
+        },
+        "rearUsb": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "powerMirrors": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "wheels": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "ledDrl": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "onstar": {
+          "status": "no_aplica",
+          "sourceIds": [],
+          "evidenceDate": null
+        },
+        "tpms": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "esc": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "airbags": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "rearBrakes": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "length": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        },
+        "height": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27",
+          "note": "1.610 m sin rieles; 1.642 m con rieles, presentados en las versiones superiores. Verificar si la unidad LX lleva accesorios añadidos."
+        },
+        "trunk": {
+          "status": "documentado",
+          "sourceIds": [
+            "kia-sonet-ficha"
+          ],
+          "evidenceDate": "2026-12-27"
+        }
+      }
+    }
+  }
+}

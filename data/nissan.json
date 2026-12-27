@@ -93,21 +93,6 @@
       "priceCheckedAt": "2026-12-27",
       "priceNote": "Precio de lista oficial no sujeto a la oferta CrediNissan anunciada; referencia para compra de contado, no cotización final del distribuidor.",
       "rangeMethod": "Consumo combinado oficial × capacidad de tanque. Estimación teórica, no autonomía garantizada.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf",
-          "trim": "Sense CVT"
-        },
-        {
-          "kind": "official-list-price",
-          "url": "https://www.nissan.com.mx/vehiculos/todos/versa.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://www.nissan.com.mx/duenos-nissan/respaldo-nissan/garantia-extendida.html"
-        }
-      ],
       "auditNotes": [
         "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
         "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
@@ -238,21 +223,6 @@
       "priceCheckedAt": "2026-12-27",
       "priceNote": "Precio de lista oficial no sujeto a la oferta CrediNissan anunciada; referencia para compra de contado, no cotización final del distribuidor.",
       "rangeMethod": "Consumo combinado oficial × capacidad de tanque. Estimación teórica, no autonomía garantizada.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf",
-          "trim": "Advance CVT"
-        },
-        {
-          "kind": "official-list-price",
-          "url": "https://www.nissan.com.mx/vehiculos/todos/versa.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://www.nissan.com.mx/duenos-nissan/respaldo-nissan/garantia-extendida.html"
-        }
-      ],
       "auditNotes": [
         "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
         "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
@@ -373,25 +343,6 @@
       "priceCheckedAt": "2026-12-27",
       "priceNote": "Precio de lista oficial no sujeto a la oferta CrediNissan anunciada; referencia para compra de contado, no cotización final del distribuidor.",
       "rangeMethod": "Consumo combinado oficial × capacidad de tanque. Estimación teórica, no autonomía garantizada.",
-      "sources": [
-        {
-          "kind": "official-spec",
-          "url": "https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/magnite/my26/vlp/catalogos/nissan-2026-magnite-catalogo.pdf",
-          "trim": "Advance CVT"
-        },
-        {
-          "kind": "official-list-price",
-          "url": "https://www.nissan.com.mx/vehiculos/todos/magnite.html"
-        },
-        {
-          "kind": "official-warranty",
-          "url": "https://www.nissan.com.mx/duenos-nissan/respaldo-nissan/garantia-extendida.html"
-        },
-        {
-          "kind": "official-versions",
-          "url": "https://www.nissan.com.mx/vehiculos/todos/magnite/precios-y-versiones.html"
-        }
-      ],
       "auditNotes": [
         "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
         "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
@@ -435,5 +386,6 @@
       ]
     }
   ],
-  "normalizedAt": "2026-12-27"
+  "normalizedAt": "2026-12-27",
+  "sourcesReviewedAt": "2026-12-27"
 }
