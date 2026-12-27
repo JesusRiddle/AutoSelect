@@ -67,17 +67,26 @@ input { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; 
 .selection-head h2 { font-size: 18px; }
 .selection-head > div { display: flex; gap: 5px; flex-wrap: wrap; }
 .count { font-size: 13px; color: var(--muted); font-weight: 500; }
-.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px; }
-.car { position: relative; display: flex; flex-direction: column; gap: 5px; min-height: 132px; min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); cursor: pointer; overflow-wrap: anywhere; transition: border-color .15s, background-color .15s; }
-.car:hover { border-color: var(--accent); }
-.car:has(input:checked) { background: var(--pale); border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
-.car:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
-.car input { position: absolute; right: 9px; top: 10px; margin: 0; }
-.car .make { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding-right: 24px; }
-.car strong { font-size: 16px; line-height: 1.22; letter-spacing: -.02em; padding-right: 10px; }
-.car .version { color: var(--muted); font-size: 12px; }
-.car .price { font-size: 20px; font-weight: 760; letter-spacing: -.035em; line-height: 1.25; color: var(--ink); margin-top: auto; font-variant-numeric: tabular-nums; }
-.car small { color: var(--muted); font-size: 11px; }
+.cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.car { position:relative; display:flex; flex-direction:column; min-width:0; padding:0; border:1px solid var(--line); border-radius:14px; background:var(--surface); cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:border-color .18s,box-shadow .18s; }
+.car:hover { border-color:var(--accent); box-shadow:0 5px 18px rgba(16,34,56,.09); }
+.car:has(input:checked) { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+.car:focus-within { outline:3px solid var(--focus); outline-offset:3px; }
+.car input { position:absolute; right:13px; top:13px; width:22px; height:22px; margin:0; z-index:1; cursor:pointer; }
+.car-content { display:flex; flex-direction:column; flex:1; gap:12px; padding:14px 16px 12px; }
+.car-identity { display:flex; flex-direction:column; gap:3px; }
+.car .make { color:var(--muted); font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
+.car-model { font-size:20px; line-height:1.2; letter-spacing:-.025em; }
+.car .version { color:var(--muted); font-size:13px; }
+.car-pricing { display:flex; flex-direction:column; gap:2px; margin-top:auto; }
+.car .price { font-size:25px; font-weight:800; letter-spacing:-.045em; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums; }
+.car small { color:var(--muted); font-size:11px; }
+.car-metrics { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:10px; border-top:1px solid var(--line); }
+.car-metric { display:flex; flex-direction:column; min-width:0; gap:2px; }
+.car-metric + .car-metric { border-left:1px solid var(--line); padding-left:10px; }
+.car-metric-value { font-weight:700; font-size:14px; font-variant-numeric:tabular-nums; }
+.car-selection-text { display:block; text-align:center; font-size:13px; font-weight:700; padding:10px 12px; border-top:1px solid var(--line); background:var(--bg); color:var(--muted); }
+.car:has(input:checked) .car-selection-text { color:var(--accent-dark); background:var(--pale); border-top-color:var(--accent); }
 .comparison { padding: 32px 0; }
 .section-head { margin-bottom: 15px; }
 .section-head p { margin-top: 3px; font-size: 13px; }
@@ -114,8 +123,12 @@ footer a { color: var(--accent); }
   .tabs { gap: 5px; }
   .tabs button { padding: 7px 11px; }
   .cars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .car { padding: 10px 11px; min-height: 126px; }
-  .car .price { font-size: 18px; }
+  .car-content { padding:10px; gap:10px; }
+  .car-model { font-size:17px; }
+  .car .price { font-size:21px; }
+  .car-metrics { gap:5px; }
+  .car-metric + .car-metric { padding-left:5px; }
+  .car-metric-value { font-size:12px; }
   .selection-head button { font-size: 12px; padding: 6px 8px; }
   thead .first, tbody th { min-width: 148px; max-width: 148px; }
   th, td { min-width: 135px; padding: 9px 10px; }
@@ -170,9 +183,9 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 }
 
 
-/* Paso 11: fotografía documental, conservando la estructura de las tarjetas. */
-.vehicle-photo { display:flex; flex-direction:column; gap:4px; margin:3px 0 5px; min-width:0; }
-.vehicle-photo-frame { display:grid; place-items:center; aspect-ratio:16/10; width:100%; overflow:hidden; border-radius:7px; background:var(--bg); border:1px solid var(--line); }
+/* Paso 12: espacio visual estable, incluso al cargar o sustituir fotografías. */
+.vehicle-photo { position:relative; display:block; min-width:0; background:#edf3f6; }
+.vehicle-photo-frame { display:grid; place-items:center; aspect-ratio:16/10; width:100%; overflow:hidden; }
 .vehicle-photo-frame img { display:block; width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; }
 .vehicle-photo-empty { color:var(--muted); font-size:12px; text-align:center; padding:8px; }
-.vehicle-photo-caption { line-height:1.3; min-height:2.6em; }
+.car .vehicle-photo-caption { position:absolute; bottom:7px; left:8px; max-width:calc(100% - 16px); padding:3px 7px; border-radius:5px; color:var(--ink); background:rgba(255,255,255,.94); font-size:10px; line-height:1.35; }

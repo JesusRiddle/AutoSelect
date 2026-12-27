@@ -1,10 +1,10 @@
 # Fotografías — paso 11
 
-**Revisión: 27/12/2026. Implementación parcial (9 de 11 versiones con fotografía ilustrativa).**
+**Revisión: 27/12/2026. Paso 11 cerrado por decisión expresa del usuario: 11/11 imágenes provisionales; fotografías definitivas a suministrar.**
 
-Las imágenes son fotografías existentes de los mismos modelos y carrocerías, no generadas. Ninguna se presenta como fotografía exacta del año-modelo y versión seleccionados. Se ha preservado el diseño de tarjeta del paso 10: solo se añade una imagen con texto de alcance. No se han alterado los catálogos, precios, selección ni comparativa.
+Las tarjetas muestran ahora dibujos neutros y genéricos de carrocería, no fotografías de un modelo real, etiquetados «Imagen provisional». Las ocho fotografías anteriores se conservan como referencias históricas con sus créditos y metadatos en `docs/vehicle-photos-references.json`, fuera del registro activo. No se han alterado los catálogos, precios, selección ni comparativa.
 
-## Créditos y permisos
+## Créditos y permisos de las referencias anteriores (no visibles)
 
 Las licencias abiertas de las fichas individuales en Wikimedia Commons autorizan la redistribución. Las copias locales se han redimensionado y convertido a WebP sin recortar ni alterar el vehículo; conservan su licencia original, incluida la cláusula Compartir Igual cuando aplica. La atribución corresponde al autor, no a AutoSelect.
 
@@ -22,16 +22,38 @@ Las licencias abiertas de las fichas individuales en Wikimedia Commons autorizan
 ## Galerías oficiales y pendientes
 
 - Nissan Versa Sense CVT y Advance CVT 2027: [galería de diseño oficial](https://www.nissan.com.mx/vehiculos/todos/versa/diseno.html) y [catálogo 2027](https://www.nissan.com.mx/content/dam/Nissan/mexico/assets/versa/my27/vlp/catalogos/nissan-2027-versa-catalogo.pdf). No se encontró una fotografía redistribuible verificada del nuevo diseño. El [aviso legal de Nissan News](https://mexico.nissannews.com/es-MX/es-tos) restringe el uso de sus fotos. No usar imágenes de un Versa anterior.
-- Chevrolet Onix: se usa un Onix Plus LT 2025 ilustrativo; el [Onix 2026 mexicano conserva el diseño previo al rediseño brasileño](https://gmauthority.com/blog/2026/02/2026-chevy-onix-sedan-officially-launches-in-mexico/). Ver [versiones oficiales](https://www.chevrolet.com.mx/autos/sedan-deportivo-onix/especificaciones-tecnicas).
+- Chevrolet Onix: se conservó como referencia histórica un Onix Plus LT 2025 ilustrativo; el [Onix 2026 mexicano conserva el diseño previo al rediseño brasileño](https://gmauthority.com/blog/2026/02/2026-chevy-onix-sedan-officially-launches-in-mexico/). Ver [versiones oficiales](https://www.chevrolet.com.mx/autos/sedan-deportivo-onix/especificaciones-tecnicas).
 - Chevrolet Aveo: [Hatchback](https://www.chevrolet.com.mx/cars/2026-aveo-hb), [Sedán](https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan/precios-y-promociones).
 - Nissan Magnite: [kit de prensa 2026](https://mexico.nissannews.com/es-MX/releases/nissan-magnite-2026-kit-de-prensa).
 - Kia: [K3 Sedán](https://www.kia.com/mx/showroom/k3-sedan/specification.html), [K3 Hatchback](https://www.kia.com/mx/showroom/k3-hatchback/specification.html), [Sonet](https://www.kia.com/mx/showroom/sonet/specification.html). Los [términos de Kia México](https://www.kia.com/mx/util/legal.html) limitan la copia y transmisión a México; no se han redistribuido sus imágenes de web oficial en GitHub Pages.
 
+## Sustitución de imágenes por el usuario
+
+Subir las capturas originales al repositorio (PNG/JPG o WebP), idealmente a `assets/vehicles/uploads/`, usando el ID exacto como nombre base. No hace falta convertirlas ni editar JSON: en una tarea posterior se comprobará el año, la versión y el permiso de publicación, se convertirán a WebP (hasta 800 × 500 px) y se sustituirán los archivos individuales de `assets/vehicles/current/`. Mantener el origen y los créditos; una captura de un sitio oficial no implica por sí sola autorización de redistribución pública.
+
+| Vehículo | Nombre base (sin extensión) |
+|---|---|
+| Aveo Hatchback LT Plus automático 2026 | `chevrolet-aveo-hb` |
+| Aveo Sedán LT Plus automático 2026 | `chevrolet-aveo-sedan` |
+| Onix LS automático 2026 | `chevrolet-onix-ls` |
+| Versa Sense CVT 2027 | `nissan-versa-sense` |
+| Versa Advance CVT 2027 | `nissan-versa-advance` |
+| Magnite Advance CVT 2026 | `nissan-magnite-advance` |
+| K3 Sedán L TA 2027 | `kia-k3-sedan-l` |
+| K3 Sedán LX TA 2027 | `kia-k3-sedan-lx` |
+| K3 Sedán EX TA 2027 | `kia-k3-sedan-ex` |
+| K3 Hatchback EX TA 2027 | `kia-k3-hatch-ex` |
+| Sonet LX IVT 2027 | `kia-sonet-lx` |
+
 ## Mantenimiento
 
 - Los IDs y metadatos viven en `data/vehicle-photos.json`; los archivos en `assets/vehicles/`. Cada registro indica modelo, carrocería, año/version/mercado de la foto (null si no confirmado), fuente, autor, licencia, dimensiones y alcance.
-- Usar `illustrative` cuando no coinciden año, versión o mercado. Solo usar `exact` si la evidencia acredita los tres y la carrocería. Si falta permiso/identidad, usar `pending` y enlazar galería original.
+- Usar `placeholder` para dummy genérica sin identidad comercial. Usar `illustrative` cuando no coinciden año, versión o mercado. Solo usar `exact` si la evidencia acredita los tres y la carrocería. Si falta permiso/identidad, usar `pending` y enlazar galería original.
 - Archivos WebP locales, carga diferida, proporción fija, texto alternativo y estado de error. Sin peticiones a sitios de imágenes externos. La ausencia del registro no impide cargar el comparador.
 - Al cambiar imágenes, revisar correspondencia visual y licencia, actualizar esta página de créditos y ejecutar `node --test tests/regression.test.cjs`. Actualizar la prueba de cobertura/peso cuando se completen pendientes.
 
-## Verificación\n\n- Nueve pruebas de regresión aprobadas, incluyendo cobertura, permisos, formatos, peso, fallos de carga y selección.\n- [Despliegue GitHub Pages correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937) del [commit funcional](https://github.com/JesusRiddle/AutoSelect/commit/377d18051c83474bef28479e596605dc558b4034). HTML, JS, CSS, registro y ocho WebP publicados idénticos a los archivos locales.\n- Navegador real: 11 tarjetas, 9 imágenes cargadas, 2 pendientes, filtros y selección restaurados a nueve finalistas. Revisión visual de escritorio correcta. La auditoría responsive integral sigue en el paso 15.\n\n**Para cerrar el paso 11:** obtener fotografías libres/autorizadas de ambas versiones Versa 2027 y confirmar si se aceptan las demás fotos ilustrativas o se reemplazan por imágenes exactas. No avanzar al paso 12 sin autorización.
+## Verificación
+
+- Hito anterior: [GitHub Pages](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937), con ocho referencias WebP y dos pendientes.
+- Cierre autorizado: 11 archivos provisionales por ID, sin atribuir al dibujo la apariencia real del vehículo. Nueve pruebas locales aprobadas, incluyendo cobertura, rutas, formatos, fallos de carga y selección.
+- Las fotografías finales quedan como mejora de contenido posterior, no como bloqueo del paso 11. La adaptación responsive integral sigue en el paso 15.

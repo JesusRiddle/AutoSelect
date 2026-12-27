@@ -8,7 +8,7 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **10 de 27 pasos completados (37%). Paso 11 en curso — fotografías incorporadas parcialmente (9/11 versiones).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **12 de 27 pasos completados (44%). Siguiente: paso 13 — refinamiento de tablas comparativas.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 - 11 versiones, 9 finalistas; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtros por marca/finalistas, selección persistente, ordenamiento, solo diferencias, CSV.
@@ -16,13 +16,13 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 - Identidad visual azul noche/menta, fondos claros, monograma original y favicon.
 - Histórico de precios por marca/vehículo, con gráfica, variación en MXN y porcentaje, fechas, fuente y modalidad. Línea base: **11 observaciones reales del 27/12/2026**; aún no hay una segunda observación comparable. No se actualiza automáticamente.
 - Registro de fuentes centralizado: 37 referencias, 34 recuperadas en la revisión, 3 no recuperadas; 341 asociaciones de evidencia (290 documentadas, 23 parciales, 4 secundarias, 16 pendientes y 8 no aplicables).
-- Último cambio funcional verificado: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas en ese hito. Tras incorporar las fotos, nueve pruebas locales aprobadas. [Commit funcional del paso 11](https://github.com/JesusRiddle/AutoSelect/commit/377d18051c83474bef28479e596605dc558b4034) y [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937): ocho WebP publicados y verificados byte a byte; carga real de las nueve fotos, filtros y selección comprobados en navegador. No es aún una versión 1.0.
+- Hito anterior al paso 11: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas en ese hito. Tras incorporar las fotos, nueve pruebas locales aprobadas. [Commit funcional del paso 11](https://github.com/JesusRiddle/AutoSelect/commit/377d18051c83474bef28479e596605dc558b4034) y [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937): ocho WebP publicados y verificados byte a byte; carga real de las nueve fotos, filtros y selección comprobados en navegador. Nueve pruebas locales aprobadas tras los pasos 11–12. No es aún una versión 1.0.
 
-### Paso 11 en curso: fotografías
+### Pasos 11 y 12 completados
 
-Incorporar fotografías fieles a los vehículos evaluados, atendiendo año-modelo, carrocería y, cuando sea posible, la versión. Preferir imágenes oficiales o provistas/autorizadas por el usuario cuya utilización esté permitida. Registrar procedencia y alcance (si la imagen corresponde al modelo pero no a la versión, identificarla como ilustrativa). No presentar imágenes generadas o de otras versiones como fotografías exactas. Mantener rutas y assets editables; optimizar peso, tamaños y carga; no modificar datos ni adelantar el rediseño integral de tarjetas del paso 12. Verificar que las imágenes no fallen en GitHub Pages. No avanzar al paso 12 hasta que el usuario lo indique.
+El usuario autorizó cerrar el paso 11 con imágenes dummy y suministrará después las fotografías definitivas. Las 11 versiones tienen un archivo WebP provisional independiente en `assets/vehicles/current/<id>.webp`, con etiqueta visible «Imagen provisional». Las imágenes anteriormente documentadas se conservan como referencias, sin mostrarse en las tarjetas. El reemplazo posterior no bloqueará el plan; requiere confirmar correspondencia y permiso de uso. Véase [Fotografías](docs/fotografias.md).
 
-Implementación: ocho imágenes WebP locales con licencia abierta, para nueve versiones; todas identificadas como ilustrativas. Las dos versiones Versa 2027 tienen un estado pendiente y enlace de galería oficial. Créditos y límites: [docs/fotografias.md](docs/fotografias.md). La estructura, los datos y el histórico se mantienen. El cierre del paso queda pendiente de fotos autorizadas del Versa y confirmación de las referencias ilustrativas.
+El paso 12 reorganiza las tarjetas con imagen superior, marca/año, modelo y versión, precio de contado o referencia de lista, potencia y rendimiento combinado, y control de selección con estado visible. Mantiene selección persistente, filtros, ordenamiento, CSV, enlaces por columna, histórico y las 31 filas de comparativa. No se modifican especificaciones ni precios. Véase [Tarjetas](docs/tarjetas-vehiculos.md). No avanzar al paso 13 sin autorización.
 
 ## Plan de trabajo (27 pasos)
 
@@ -38,9 +38,9 @@ Implementación: ocho imágenes WebP locales con licencia abierta, para nueve ve
 | 08 | Homologar características, unidades y terminología | ✅ Completado |
 | 09 | Consolidar fuentes oficiales y fechas de actualización | ✅ Completado |
 | 10 | Diseñar la identidad visual | ✅ Completado |
-| **11** | **Incorporar fotografías de los vehículos** | **🟡 En curso (9/11)** |
-| 12 | Rediseñar tarjetas de vehículos | ⬜ Pendiente |
-| 13 | Refinar tablas comparativas | ⬜ Pendiente |
+| 11 | Incorporar fotografías de los vehículos | ✅ Completado (dummy; fotos definitivas por el usuario) |
+| 12 | Rediseñar tarjetas de vehículos | ✅ Completado |
+| **13** | **Refinar tablas comparativas** | ⬜ Siguiente |
 | 14 | Mejorar navegación y filtros | ⬜ Pendiente |
 | 15 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
 | 16 | Ventajas y desventajas de cada prospecto | ⬜ Pendiente |
@@ -101,7 +101,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/fields.json` | Diccionario amplio de atributos técnicos e históricos |
 | `data/sources.json` | Registro único de enlaces, fuentes y evidencia por ID y característica |
 | `data/price-history.json` | Observaciones fechadas de precios por ID, moneda, modalidad y fuente |
-| `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, autorización y WebP locales |
+| `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, archivos provisionales por ID y referencias WebP |
 | `tests/regression.test.cjs` | Nueve pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
@@ -131,7 +131,8 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Auditoría transversal de pasos 01–08](docs/auditoria-pasos-01-08.md).
 - [Fuentes y fechas (09)](docs/fuentes-y-fechas.md) — confirmación posterior del precio de contado de los dos Aveo.
 - [Identidad visual (10)](docs/identidad-visual.md).
-- [Fotografías (11)](docs/fotografias.md) — créditos y pendientes.
+- [Fotografías (11)](docs/fotografias.md) — rutas de sustitución, créditos y referencias.
+- [Tarjetas de vehículos (12)](docs/tarjetas-vehiculos.md).
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
 
 ### Incertidumbres pendientes

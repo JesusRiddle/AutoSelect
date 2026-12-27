@@ -69,8 +69,18 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.equal(vm.runInContext("compared().length",ctx),9);
  const photos=()=>get("cars").children.map(card=>card.children.find(n=>n.className==="vehicle-photo"));
  assert.equal(photos().length,9);
- assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,7);
- assert.equal(photos().filter(p=>p.children[0].children[0].textContent==="Foto pendiente").length,2);
+ for(const [i,card] of get("cars").children.entries()){
+  const c=cars.filter(c=>c.finalist)[i],content=card.children.find(n=>n.className==="car-content");
+  assert.equal(content.children[0].children[1].textContent,c.model);assert.equal(content.children[0].children[2].textContent,c.version);
+  assert.equal(content.children[1].children[0].textContent,new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(c.price));
+  assert.equal(content.children[2].children[0].children[0].textContent,c.hp+" hp");
+  assert.equal(content.children[2].children[1].children[0].textContent,c.combined.toFixed(2)+" km/L");
+  assert.equal(card.children.at(-1).textContent,"Seleccionado");assert.equal(card.children[0].checked,true);
+ }
+ const card=get("cars").children[0];card.children[0].checked=false;card.children[0].onchange();assert.equal(card.children.at(-1).textContent,"Comparar");
+ card.children[0].checked=true;card.children[0].onchange();assert.equal(card.children.at(-1).textContent,"Seleccionado");
+ assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,9);
+ assert.equal(photos().filter(p=>p.children[1].textContent==="Imagen provisional").length,9);
  const firstPhoto=photos()[0],firstImg=firstPhoto.children[0].children[0];
  assert.match(firstImg.src,/^assets\/vehicles\/.*\.webp$/);assert.equal(firstImg.loading,"lazy");assert.equal(firstImg.decoding,"async");assert.ok(firstImg.alt);
  firstImg.onerror();assert.equal(firstPhoto.children[0].children[0].textContent,"Foto no disponible");assert.equal(firstPhoto.children[1].textContent,"Foto no disponible");
@@ -79,7 +89,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  vm.runInContext('state.photos=oldPhotos;render()',ctx);
  const headerLinks=get("table").children[0].children[0].children[0].children[0].children.slice(1).flatMap(th=>th.children.at(-1).children);assert.equal(headerLinks.length,20);assert.equal(headerLinks.filter(a=>a.textContent==="Galería oficial").length,2);assert.ok(headerLinks.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
  get("finalists").checked=false;get("finalists").onchange();get("all").onclick();
- assert.equal(vm.runInContext("compared().length",ctx),11);assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,9);
+ assert.equal(vm.runInContext("compared().length",ctx),11);assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,11);
  get("sort").value="price";get("sort").onchange();
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
  get("csv").onclick();let csv=await blob.text();
@@ -90,6 +100,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  vm.runInContext('state.brand="Kia";render()',ctx);get("none").onclick();
  assert.equal(vm.runInContext("compared().length",ctx),0);assert.equal(get("csv").disabled,true);
  get("cars").children[0].children[0].checked=true;get("cars").children[0].children[0].onchange();
+ assert.equal(get("cars").children[0].children.at(-1).textContent,"Seleccionado");
  assert.equal(vm.runInContext("compared().length",ctx),1);assert.equal(get("different").disabled,true);
  assert.equal(vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx),31);
  assert.equal(JSON.parse(saved).length,7);
@@ -126,23 +137,24 @@ test("histórico: variaciones y cambios de modalidad sin falsas comparaciones",(
 });
 
 
-test("fotografías: cobertura, trazabilidad, formato local y alcance ilustrativo",()=>{
+test("fotografías: cobertura, rutas individuales, alcance y formato local",()=>{
  const registry=json("vehicle-photos"),assetPaths=new Set();
  assert.equal(registry.schemaVersion,1);assert.deepEqual(Object.keys(registry.vehicles).sort(),cars.map(c=>c.id).sort());
  for(const c of cars){
   const p=registry.vehicles[c.id];assert.equal(p.model,c.brand+" "+c.model);assert.equal(p.body,c.body);
   if(p.status==="pending"){assert.ok(!p.path);assert.ok(p.reason);assert.equal(new URL(p.officialGalleryUrl).protocol,"https:");continue;}
-  assert.ok(["illustrative","exact"].includes(p.status));
+  assert.ok(["placeholder","illustrative","exact"].includes(p.status));
   if(p.status==="exact"){assert.equal(p.photoModelYear,c.year);assert.equal(p.photoVersion,c.version);assert.equal(p.photoMarket,"México");}
-  assert.ok(p.caption&&p.alt&&p.author&&p.changes&&p.sourceTitle);
-  assert.equal(new URL(p.sourceUrl).protocol,"https:");assert.equal(new URL(p.licenseUrl).hostname,"creativecommons.org");
-  assert.match(p.license,/^CC BY(?:-SA)? [234]\.0$/);
-  assert.match(p.path,/^assets\/vehicles\/[a-z0-9-]+\.webp$/);
+  assert.ok(p.caption&&p.alt&&p.author);
+  if(p.status==="placeholder"){assert.equal(p.caption,"Imagen provisional");assert.ok(p.reason);assert.equal(p.author,"AutoSelect");}
+  else {assert.ok(p.changes&&p.sourceTitle);assert.equal(new URL(p.sourceUrl).protocol,"https:");assert.ok(p.license||p.authorization);}
+  assert.equal(p.path,"assets/vehicles/current/"+c.id+".webp");
+  assert.match(p.path,/^assets\/vehicles\/current\/[a-z0-9-]+\.webp$/);
   const bytes=fs.readFileSync(path.join(root,p.path));
   assert.equal(bytes.toString("ascii",0,4),"RIFF");assert.equal(bytes.toString("ascii",8,12),"WEBP");assert.ok(bytes.length<150000);
   assert.ok(p.width>0&&p.width<=800&&p.height>0&&p.height<=500);
   assetPaths.add(p.path);
  }
- assert.equal(assetPaths.size,8);assert.equal(Object.values(registry.vehicles).filter(p=>p.status==="pending").length,2);
+ assert.equal(assetPaths.size,11);assert.equal(Object.values(registry.vehicles).filter(p=>p.status==="placeholder").length,11);
  assert.ok([...assetPaths].reduce((n,p)=>n+fs.statSync(path.join(root,p)).size,0)<600000);
 });

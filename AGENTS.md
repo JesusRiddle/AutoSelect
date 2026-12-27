@@ -2,7 +2,7 @@
 
 ## Continuidad
 
-Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–10 y ajustes del histórico están completados; el paso 11 (fotografías) está en curso, con referencias ilustrativas para 9 de 11 versiones y dos Versa pendientes. Consultar README y docs/fotografias.md. No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
+Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–12 y ajustes del histórico están completados. El usuario autorizó cerrar el paso 11 con 11 imágenes dummy y proporcionará las fotos definitivas (consultar docs/fotografias.md). El siguiente paso es 13, solo por autorización expresa. Consultar README y docs/tarjetas-vehiculos.md. No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
 
 ## Reglas del proyecto
 
