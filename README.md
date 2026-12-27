@@ -8,7 +8,7 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **10 de 27 pasos completados (37%). Próximo: paso 11 — incorporación de fotografías de los vehículos.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **10 de 27 pasos completados (37%). Paso 11 en curso — fotografías incorporadas parcialmente (9/11 versiones).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 - 11 versiones, 9 finalistas; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtros por marca/finalistas, selección persistente, ordenamiento, solo diferencias, CSV.
@@ -16,11 +16,13 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 - Identidad visual azul noche/menta, fondos claros, monograma original y favicon.
 - Histórico de precios por marca/vehículo, con gráfica, variación en MXN y porcentaje, fechas, fuente y modalidad. Línea base: **11 observaciones reales del 27/12/2026**; aún no hay una segunda observación comparable. No se actualiza automáticamente.
 - Registro de fuentes centralizado: 37 referencias, 34 recuperadas en la revisión, 3 no recuperadas; 341 asociaciones de evidencia (290 documentadas, 23 parciales, 4 secundarias, 16 pendientes y 8 no aplicables).
-- Último cambio funcional verificado: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas. No es aún una versión 1.0.
+- Último cambio funcional verificado: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas en ese hito. Tras incorporar las fotos, nueve pruebas locales aprobadas; verificar el despliegue del paso 11. No es aún una versión 1.0.
 
-### Siguiente tarea: paso 11
+### Paso 11 en curso: fotografías
 
 Incorporar fotografías fieles a los vehículos evaluados, atendiendo año-modelo, carrocería y, cuando sea posible, la versión. Preferir imágenes oficiales o provistas/autorizadas por el usuario cuya utilización esté permitida. Registrar procedencia y alcance (si la imagen corresponde al modelo pero no a la versión, identificarla como ilustrativa). No presentar imágenes generadas o de otras versiones como fotografías exactas. Mantener rutas y assets editables; optimizar peso, tamaños y carga; no modificar datos ni adelantar el rediseño integral de tarjetas del paso 12. Verificar que las imágenes no fallen en GitHub Pages. No avanzar al paso 12 hasta que el usuario lo indique.
+
+Implementación: ocho imágenes WebP locales con licencia abierta, para nueve versiones; todas identificadas como ilustrativas. Las dos versiones Versa 2027 tienen un estado pendiente y enlace de galería oficial. Créditos y límites: [docs/fotografias.md](docs/fotografias.md). La estructura, los datos y el histórico se mantienen. El cierre del paso queda pendiente de fotos autorizadas del Versa y confirmación de las referencias ilustrativas.
 
 ## Plan de trabajo (27 pasos)
 
@@ -36,7 +38,7 @@ Incorporar fotografías fieles a los vehículos evaluados, atendiendo año-model
 | 08 | Homologar características, unidades y terminología | ✅ Completado |
 | 09 | Consolidar fuentes oficiales y fechas de actualización | ✅ Completado |
 | 10 | Diseñar la identidad visual | ✅ Completado |
-| **11** | **Incorporar fotografías de los vehículos** | **➡️ Siguiente** |
+| **11** | **Incorporar fotografías de los vehículos** | **🟡 En curso (9/11)** |
 | 12 | Rediseñar tarjetas de vehículos | ⬜ Pendiente |
 | 13 | Refinar tablas comparativas | ⬜ Pendiente |
 | 14 | Mejorar navegación y filtros | ⬜ Pendiente |
@@ -99,7 +101,8 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/fields.json` | Diccionario amplio de atributos técnicos e históricos |
 | `data/sources.json` | Registro único de enlaces, fuentes y evidencia por ID y característica |
 | `data/price-history.json` | Observaciones fechadas de precios por ID, moneda, modalidad y fuente |
-| `tests/regression.test.cjs` | Ocho pruebas automatizadas de regresión |
+| `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, autorización y WebP locales |
+| `tests/regression.test.cjs` | Nueve pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento
@@ -107,7 +110,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - Selecciona marca y finalistas, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones.
 - En cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
 - Para ejecutar localmente: `python -m http.server 8000` y abrir `http://localhost:8000/`. No abrir directamente mediante `file://`.
-- Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico y cambios de modalidad.
+- Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, créditos y fallos de carga.
 
 ### Actualización de precios y especificaciones
 
@@ -128,6 +131,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Auditoría transversal de pasos 01–08](docs/auditoria-pasos-01-08.md).
 - [Fuentes y fechas (09)](docs/fuentes-y-fechas.md) — confirmación posterior del precio de contado de los dos Aveo.
 - [Identidad visual (10)](docs/identidad-visual.md).
+- [Fotografías (11)](docs/fotografias.md) — créditos y pendientes.
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
 
 ### Incertidumbres pendientes

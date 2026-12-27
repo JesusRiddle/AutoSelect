@@ -67,9 +67,19 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  await new Promise(r=>setImmediate(r));
  assert.equal(errors.length,0);assert.equal(get("cars").children.length,9);
  assert.equal(vm.runInContext("compared().length",ctx),9);
- const headerLinks=get("table").children[0].children[0].children[0].children[0].children.slice(1).flatMap(th=>th.children.at(-1).children);assert.equal(headerLinks.length,18);assert.ok(headerLinks.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
+ const photos=()=>get("cars").children.map(card=>card.children.find(n=>n.className==="vehicle-photo"));
+ assert.equal(photos().length,9);
+ assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,7);
+ assert.equal(photos().filter(p=>p.children[0].children[0].textContent==="Foto pendiente").length,2);
+ const firstPhoto=photos()[0],firstImg=firstPhoto.children[0].children[0];
+ assert.match(firstImg.src,/^assets\/vehicles\/.*\.webp$/);assert.equal(firstImg.loading,"lazy");assert.equal(firstImg.decoding,"async");assert.ok(firstImg.alt);
+ firstImg.onerror();assert.equal(firstPhoto.children[0].children[0].textContent,"Foto no disponible");assert.equal(firstPhoto.children[1].textContent,"Foto no disponible");
+ vm.runInContext('const oldPhotos=state.photos;state.photos=null;render()',ctx);
+ assert.ok(photos().every(p=>p.children[0].children[0].textContent==="Foto pendiente"));
+ vm.runInContext('state.photos=oldPhotos;render()',ctx);
+ const headerLinks=get("table").children[0].children[0].children[0].children[0].children.slice(1).flatMap(th=>th.children.at(-1).children);assert.equal(headerLinks.length,20);assert.equal(headerLinks.filter(a=>a.textContent==="Galería oficial").length,2);assert.ok(headerLinks.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
  get("finalists").checked=false;get("finalists").onchange();get("all").onclick();
- assert.equal(vm.runInContext("compared().length",ctx),11);
+ assert.equal(vm.runInContext("compared().length",ctx),11);assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,9);
  get("sort").value="price";get("sort").onchange();
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
  get("csv").onclick();let csv=await blob.text();
@@ -113,4 +123,26 @@ test("histórico: variaciones y cambios de modalidad sin falsas comparaciones",(
  assert.equal(hp.summarize([o,{...next,amount:o.amount}]).difference,0);
  const changed=hp.summarize([o,{...next,priceType:"Precio de lista"}]);assert.equal(changed.difference,null);assert.ok(changed.changedMode);
  assert.equal(hp.validObservation({...o,priceType:"Crédito"}),false);assert.equal(hp.validObservation({...o,currency:"USD"}),false);assert.equal(hp.validObservation({...o,date:"2027-02-30"}),false);assert.throws(()=>hp.summarize([o,{...o,amount:1}]));
+});
+
+
+test("fotografías: cobertura, trazabilidad, formato local y alcance ilustrativo",()=>{
+ const registry=json("vehicle-photos"),assetPaths=new Set();
+ assert.equal(registry.schemaVersion,1);assert.deepEqual(Object.keys(registry.vehicles).sort(),cars.map(c=>c.id).sort());
+ for(const c of cars){
+  const p=registry.vehicles[c.id];assert.equal(p.model,c.brand+" "+c.model);assert.equal(p.body,c.body);
+  if(p.status==="pending"){assert.ok(!p.path);assert.ok(p.reason);assert.equal(new URL(p.officialGalleryUrl).protocol,"https:");continue;}
+  assert.ok(["illustrative","exact"].includes(p.status));
+  if(p.status==="exact"){assert.equal(p.photoModelYear,c.year);assert.equal(p.photoVersion,c.version);assert.equal(p.photoMarket,"México");}
+  assert.ok(p.caption&&p.alt&&p.author&&p.changes&&p.sourceTitle);
+  assert.equal(new URL(p.sourceUrl).protocol,"https:");assert.equal(new URL(p.licenseUrl).hostname,"creativecommons.org");
+  assert.match(p.license,/^CC BY(?:-SA)? [234]\.0$/);
+  assert.match(p.path,/^assets\/vehicles\/[a-z0-9-]+\.webp$/);
+  const bytes=fs.readFileSync(path.join(root,p.path));
+  assert.equal(bytes.toString("ascii",0,4),"RIFF");assert.equal(bytes.toString("ascii",8,12),"WEBP");assert.ok(bytes.length<150000);
+  assert.ok(p.width>0&&p.width<=800&&p.height>0&&p.height<=500);
+  assetPaths.add(p.path);
+ }
+ assert.equal(assetPaths.size,8);assert.equal(Object.values(registry.vehicles).filter(p=>p.status==="pending").length,2);
+ assert.ok([...assetPaths].reduce((n,p)=>n+fs.statSync(path.join(root,p)).size,0)<600000);
 });
