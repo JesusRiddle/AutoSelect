@@ -44,7 +44,7 @@ function valueFor(c,key){
 }
 function cellText(c,key,format){
  const v=valueFor(c,key);
- if(format==="cash")return v===null?"—":display(v,"money")+(c.priceType==="Contado"?"":c.priceType==="Precio de lista"?" (lista oficial)":" (ref. histórica, por confirmar)");
+ if(format==="cash")return v===null?"—":display(v,"money")+(c.priceType==="Referencia de contado"?" (ref. histórica, por confirmar)":"");
  if(format==="keyless")return missing(v)?"—":keylessLabels[v]??"—";
  if(format==="brandFeature"&&v===NOT_APPLICABLE)return "No aplica";
  if(format==="trunk"&&!missing(v))return display(v)+(c.trunkMethod?" ("+c.trunkMethod+")":" (método n/d)");
@@ -125,7 +125,8 @@ function renderCars(){
   const selectText=el("span","car-selection-text",checkbox.checked?"Seleccionado":"Comparar");
   checkbox.onchange=()=>{checkbox.checked?state.selected.add(c.id):state.selected.delete(c.id);selectText.textContent=checkbox.checked?"Seleccionado":"Comparar";save();renderTable();};
   const identity=el("span","car-identity");identity.append(el("span","make",c.brand+" · "+c.year),el("strong","car-model",c.model),el("span","version",c.version));
-  const pricing=el("span","car-pricing");pricing.append(el("span","price",display(cashPrice(c),"money")),el("small","car-price-type",cashStatus(c)));
+  const pricing=el("span","car-pricing"),price=el("span","price",display(cashPrice(c),"money"));price.title=cellTooltip(c,"cashPrice");pricing.append(price);
+  if(cashPrice(c)===null||c.priceType==="Referencia de contado")pricing.append(el("small","car-price-type",cashStatus(c)));
   const metrics=el("span","car-metrics");metrics.append(cardMetric(c.hp,"hp","Potencia"),cardMetric(c.combined,"km/L","Rend. combinado","decimal2"));
   content.append(identity,pricing,metrics);
   label.append(checkbox,renderVehiclePhoto(c),content,selectText);root.append(label);

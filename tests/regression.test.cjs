@@ -32,9 +32,11 @@ test("precio: no acreditar referencia histórica ni financiación como contado",
  const hb=by("chevrolet-aveo-hb"),onix=by("chevrolet-onix-ls"),sense=by("nissan-versa-sense");
  assert.equal(fn.cellText(hb,"cashPrice","cash"),"$384,600");
  assert.ok(fn.cellText({...hb,priceType:"Referencia de contado"},"cashPrice","cash").endsWith("(ref. histórica, por confirmar)"));
- assert.equal(fn.cellText(sense,"cashPrice","cash"),"$373,990 (lista oficial)");
- assert.equal(fn.cellText(by("kia-k3-sedan-l"),"cashPrice","cash"),"$335,700 (lista oficial)");
+ assert.equal(fn.cellText(sense,"cashPrice","cash"),"$373,990");
+ assert.equal(fn.cellText(by("kia-k3-sedan-l"),"cashPrice","cash"),"$335,700");
  assert.equal(fn.cashStatus(sense),"Lista oficial");
+ for(const c of cars)assert.equal(fn.cellText(c,"cashPrice","cash"),new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(c.price));
+ assert.equal(fields.find(f=>f[0]==="cashPrice")[1],"Precio (MXN)");
  assert.equal(fn.cellText(onix,"cashPrice","cash"),"$391,300");
  assert.equal(fn.cashPrice({...hb,priceType:"Crédito"}),null);
  assert.equal(fn.cashPrice({...hb,currency:"USD"}),null);
@@ -75,6 +77,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  for(const [i,card] of get("cars").children.entries()){
   const c=cars[i],content=card.children.find(n=>n.className==="car-content");
   assert.equal(content.children[0].children[1].textContent,c.model);assert.equal(content.children[0].children[2].textContent,c.version);
+  assert.equal(content.children[1].children.length,1);
   assert.equal(content.children[1].children[0].textContent,new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(c.price));
   assert.equal(content.children[2].children[0].children[0].textContent,c.hp+" hp");
   assert.equal(content.children[2].children[1].children[0].textContent,c.combined.toFixed(2)+" km/L");
@@ -117,7 +120,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();let csv=await blob.text();
- assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.match(csv,/lista oficial/);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);
+ assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.doesNotMatch(csv,/lista oficial|contado publicado/i);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);
  get("different").checked=true;get("different").onchange();
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();csv=await blob.text();

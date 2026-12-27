@@ -5,7 +5,7 @@
 ## Diseño y decisiones
 
 - Tarjetas independientes en cuadrícula adaptable, imagen superior de proporción 16:10, etiqueta de imagen provisional o alcance real.
-- Jerarquía: marca/año, modelo, versión, precio MXN y modalidad explícita. Los dos datos breves de selección son potencia (hp) y rendimiento combinado (km/L), reutilizados del catálogo sin recalcular.
+- Jerarquía: marca/año, modelo, versión, precio MXN sin etiquetas adicionales para importes oficiales (modalidad conservada en los datos y notas de procedencia). Los dos datos breves de selección son potencia (hp) y rendimiento combinado (km/L), reutilizados del catálogo sin recalcular.
 - Control de comparación nativo accesible por teclado y clic en toda la tarjeta; texto de selección y borde/contraste menta sincronizados. Selección persistente por ID, filtros y ordenamiento se mantienen.
 - Las tarjetas no muestran promociones, rankings ni botones decorativos; tampoco se agregan filas a la tabla.
 - Se mantiene el CSS compartido, icono y estética azul noche/menta. Las imágenes genéricas no representan los autos reales.

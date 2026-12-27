@@ -84,11 +84,11 @@ Referencias consultadas el 27/12/2026; importes en MXN. Para cifras vigentes, co
 | Kia | K3 Hatchback EX TA 2027 | $400,500 | Lista oficial |
 | Kia | Sonet LX IVT 2027 | $411,900 | Lista oficial |
 
-Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no cotizaciones finales de distribuidor. Los tres Chevrolet tienen una columna oficial de contado confirmada. Ninguno representa un importe financiado. Los 11 precios tienen evidencia oficial documentada; la interfaz muestra «Lista oficial» para Nissan/Kia sin «por confirmar», que sugería erróneamente incertidumbre sobre la cifra publicada. No se cambian importes, modalidades ni fechas.
+Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no cotizaciones finales de distribuidor. Los tres Chevrolet tienen una columna oficial de contado confirmada. Ninguno representa un importe financiado. Los 11 precios tienen evidencia oficial documentada; la interfaz muestra únicamente el importe en MXN para todos, en tarjetas, comparativa, CSV y resumen histórico; la modalidad real se conserva en los JSON, notas de procedencia y registros detallados del histórico. Solo una referencia histórica no verificada lleva indicación de incertidumbre. No se cambian importes, modalidades ni fechas.
 
 ## Preferencias y decisiones que se deben preservar
 
-- **Únicamente precios para compra de contado.** Excluir ofertas condicionadas a crédito, toma a cuenta, intereses, bonos financieros, etc. No confundir precio de lista con precio de contado cotizado. Indicarlos directamente con texto, sin asteriscos.
+- **Únicamente precios para compra de contado.** Excluir ofertas condicionadas a crédito, toma a cuenta, intereses, bonos financieros, etc. No confundir precio de lista con precio de contado cotizado. Mostrar los importes oficiales sin etiquetas añadidas ni asteriscos en la vista principal; distinguir la modalidad en datos, notas de procedencia e histórico detallado.
 - Tablas concisas: conservar las 31 características, incluyendo largo y altura en metros. No agregar filas, banners ni advertencias generales innecesarias sin solicitud del usuario. Los atributos detallados y fuentes se conservan en los JSON.
 - Los estados desconocidos no son ausencias confirmadas: `null` u omitido = pendiente; `false` = ausencia confirmada; «No aplica» es distinto.
 - Diferenciar apertura por manija, proximidad automática y encendido por botón; conectividad cableada/inalámbrica; métodos VDA y SAE de medición de cajuela. No inferir equipamiento ni comparar volúmenes con métodos incompatibles como si fueran equivalentes.

@@ -53,7 +53,7 @@ if(typeof module!=="undefined"&&module.exports){
   for(const c of list){
    const r=el("tr"),th=el("th","history-model"),btn=el("button","history-model-link",carName(c));th.scope="row";btn.type="button";btn.onclick=()=>selectCar(c);th.append(btn);r.append(th);
    const s=summaries.get(c.id);
-   if(s){appendTextCell(r,mxn.format(s.first.amount),dateLabel(s.first.date)+(s.changedMode?" · nueva modalidad":""));appendTextCell(r,mxn.format(s.latest.amount),labels[s.latest.priceType]);const v=variation(s);r.append(el("td",v.className,v.text));const status=appendTextCell(r,dateLabel(s.latest.date),s.all.length+" registro"+(s.all.length===1?"":"s"));if(!historyMatchesCatalog(c,s))status.append(el("small","history-up","Catálogo sin registro equivalente")); }
+   if(s){appendTextCell(r,mxn.format(s.first.amount),dateLabel(s.first.date)+(s.changedMode?" · nueva modalidad":""));appendTextCell(r,mxn.format(s.latest.amount),s.latest.priceType==="Referencia de contado"?labels[s.latest.priceType]:null);const v=variation(s);r.append(el("td",v.className,v.text));const status=appendTextCell(r,dateLabel(s.latest.date),s.all.length+" registro"+(s.all.length===1?"":"s"));if(!historyMatchesCatalog(c,s))status.append(el("small","history-up","Catálogo sin registro equivalente")); }
    else {appendTextCell(r,"—");appendTextCell(r,"—");appendTextCell(r,"Sin registro");appendTextCell(r,"—");}
    body.append(r);
   }
@@ -82,7 +82,7 @@ if(typeof module!=="undefined"&&module.exports){
   detail.replaceChildren();const c=vehicles.find(v=>v.id===car.value);
   if(!c){detail.append(el("p","empty","Selecciona un vehículo para consultar la gráfica y sus registros."));return;}
   const s=summaries.get(c.id);if(!s){detail.append(el("p","empty","Este vehículo aún no tiene registros de precio."));return;}
-  const card=el("article","panel history-detail-card");card.append(el("h3","",carName(c)));card.append(el("p","history-meta",labels[s.latest.priceType]+(s.changedMode?" · La gráfica compara solo el tramo de modalidad actual.":"")));
+  const card=el("article","panel history-detail-card");card.append(el("h3","",carName(c)));if(s.changedMode)card.append(el("p","history-meta","La gráfica compara solo el tramo de modalidad actual."));
   if(s.series.length<2)card.append(el("p","history-meta","Solo hay un registro de esta modalidad. La variación se calculará a partir de la próxima observación comparable."));
   const canvas=el("canvas","history-chart");canvas.setAttribute("role","img");canvas.setAttribute("aria-label","Evolución de "+carName(c)+": "+s.series.map(o=>dateLabel(o.date)+" "+mxn.format(o.amount)).join("; "));card.append(canvas);
   const {wrap,body}=table(["Fecha","Precio","Modalidad","Fuente"],"history-records");

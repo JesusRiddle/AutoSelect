@@ -10,7 +10,7 @@ Se homologaron 11 versiones (3 Chevrolet, 3 Nissan y 5 Kia). La vista conserva 3
 
 | Atributo | Tipo y unidad | Regla |
 |---|---|---|
-| `price` | número, MXN | Contado confirmado o lista no condicionada; modalidad en `priceType`. Lista oficial y referencia histórica de contado identificadas con texto; solo la referencia histórica no verificada lleva «por confirmar». |
+| `price` | número, MXN | Contado confirmado o lista no condicionada; modalidad en `priceType`. Modalidad conservada en datos y notas de procedencia; los importes oficiales se muestran sin etiqueta. Solo la referencia histórica no verificada lleva «por confirmar». |
 | `engineDisplacementL` | número, L | Cilindrada; motor mostrado con un decimal. |
 | `engineAspiration` | texto o null | atmosférico, turbo o pendiente. |
 | `cylinders`, `hp`, `torque` | número | Cilindros, hp, lb-pie. |
