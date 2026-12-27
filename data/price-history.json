@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "market": "MX",
+  "currency": "MXN",
+  "observations": {
+    "chevrolet-aveo-hb": [
+      {
+        "date": "2026-12-27",
+        "amount": 384600,
+        "currency": "MXN",
+        "priceType": "Contado",
+        "sourceId": "gm-aveo-hb-contado",
+        "sourceUrl": "https://www.chevrolet.com.mx/autos/auto-aveo-hatchback/precios-y-promociones"
+      }
+    ],
+    "chevrolet-aveo-sedan": [
+      {
+        "date": "2026-12-27",
+        "amount": 395900,
+        "currency": "MXN",
+        "priceType": "Contado",
+        "sourceId": "gm-aveo-sedan-contado",
+        "sourceUrl": "https://www.chevrolet.com.mx/autos/aveo-auto-tipo-sedan/precios-y-promociones"
+      }
+    ],
+    "chevrolet-onix-ls": [
+      {
+        "date": "2026-12-27",
+        "amount": 391300,
+        "currency": "MXN",
+        "priceType": "Contado",
+        "sourceId": "gm-onix-contado",
+        "sourceUrl": "https://ppigmm.com.mx/servicios/html_gmds/2026/onix/CHONI01/precios.html"
+      }
+    ],
+    "nissan-versa-sense": [
+      {
+        "date": "2026-12-27",
+        "amount": 373990,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "nissan-versa-lista",
+        "sourceUrl": "https://www.nissan.com.mx/vehiculos/todos/versa.html"
+      }
+    ],
+    "nissan-versa-advance": [
+      {
+        "date": "2026-12-27",
+        "amount": 410990,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "nissan-versa-lista",
+        "sourceUrl": "https://www.nissan.com.mx/vehiculos/todos/versa.html"
+      }
+    ],
+    "nissan-magnite-advance": [
+      {
+        "date": "2026-12-27",
+        "amount": 408990,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "nissan-magnite-lista",
+        "sourceUrl": "https://www.nissan.com.mx/vehiculos/todos/magnite.html"
+      }
+    ],
+    "kia-k3-sedan-l": [
+      {
+        "date": "2026-12-27",
+        "amount": 335700,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "kia-k3-sedan-lista",
+        "sourceUrl": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
+      }
+    ],
+    "kia-k3-sedan-lx": [
+      {
+        "date": "2026-12-27",
+        "amount": 372800,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "kia-k3-sedan-lista",
+        "sourceUrl": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
+      }
+    ],
+    "kia-k3-sedan-ex": [
+      {
+        "date": "2026-12-27",
+        "amount": 400500,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "kia-k3-sedan-lista",
+        "sourceUrl": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
+      }
+    ],
+    "kia-k3-hatch-ex": [
+      {
+        "date": "2026-12-27",
+        "amount": 400500,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "kia-k3-hb-lista",
+        "sourceUrl": "https://www.kia.com/mx/showroom/k3-hatchback/specification.html"
+      }
+    ],
+    "kia-sonet-lx": [
+      {
+        "date": "2026-12-27",
+        "amount": 411900,
+        "currency": "MXN",
+        "priceType": "Precio de lista",
+        "sourceId": "kia-sonet-lista",
+        "sourceUrl": "https://www.kia.com/mx/showroom/sonet/specification.html"
+      }
+    ]
+  }
+}

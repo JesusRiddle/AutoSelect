@@ -67,6 +67,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  await new Promise(r=>setImmediate(r));
  assert.equal(errors.length,0);assert.equal(get("cars").children.length,9);
  assert.equal(vm.runInContext("compared().length",ctx),9);
+ const headerLinks=get("table").children[0].children[0].children[0].children[0].children.slice(1).flatMap(th=>th.children.at(-1).children);assert.equal(headerLinks.length,18);assert.ok(headerLinks.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
  get("finalists").checked=false;get("finalists").onchange();get("all").onclick();
  assert.equal(vm.runInContext("compared().length",ctx),11);
  get("sort").value="price";get("sort").onchange();
@@ -97,4 +98,19 @@ test("registro de fuentes: trazabilidad completa y sin referencias huérfanas",(
  }
  assert.equal(cars.filter(c=>c.priceType==="Contado").length,3);
  assert.equal(cars.filter(c=>c.priceType==="Precio de lista").length,8);
+});
+
+const hp=require("../js/history.js");
+test("histórico: observación inicial real y coherencia con catálogo y fuentes",()=>{
+ const h=json("price-history"),r=json("sources");assert.equal(h.schemaVersion,1);assert.equal(h.currency,"MXN");
+ for(const c of cars){const recs=h.observations[c.id];assert.ok(Array.isArray(recs)&&recs.length>=1);const s=hp.summarize(recs);assert.ok(hp.historyMatchesCatalog(c,s),c.id);for(const o of recs){assert.ok(hp.validObservation(o));assert.ok(r.sources[o.sourceId]);}}
+});
+test("histórico: variaciones y cambios de modalidad sin falsas comparaciones",()=>{
+ const o=json("price-history").observations["chevrolet-aveo-hb"][0];const next={...o,date:"2027-01-01",amount:o.amount+10000};
+ const single=hp.summarize([o]);assert.equal(single.difference,null);assert.equal(hp.variation(single).text,"Sin comparación");
+ const rise=hp.summarize([next,o]);assert.equal(rise.difference,10000);assert.equal(rise.percent,10000/o.amount*100);assert.match(hp.variation(rise).text,/↑/);
+ const fall=hp.summarize([o,{...next,amount:o.amount-10000}]);assert.equal(fall.difference,-10000);assert.match(hp.variation(fall).text,/↓/);
+ assert.equal(hp.summarize([o,{...next,amount:o.amount}]).difference,0);
+ const changed=hp.summarize([o,{...next,priceType:"Precio de lista"}]);assert.equal(changed.difference,null);assert.ok(changed.changedMode);
+ assert.equal(hp.validObservation({...o,priceType:"Crédito"}),false);assert.equal(hp.validObservation({...o,currency:"USD"}),false);assert.equal(hp.validObservation({...o,date:"2027-02-30"}),false);assert.throws(()=>hp.summarize([o,{...o,amount:1}]));
 });

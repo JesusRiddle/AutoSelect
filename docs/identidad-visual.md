@@ -36,3 +36,5 @@ El verde/rojo expresa disponibilidad, no una calificación del vehículo. Las et
 ## Alcance
 
 Aplicado a comparador y fuentes; sin agregar fotos de vehículos ni rediseñar estructura de fichas y tablas. Los siguientes pasos desarrollarán las fotos (11), tarjetas (12), tablas (13), navegación (14) y adaptación responsive integral (15). La base se mantiene usable en pantallas estrechas, pero la auditoría visual integral se realizará en los pasos posteriores.
+
+**Ajuste anterior al paso 11:** el histórico de precios sustituye la página de fuentes en la navegación y reutiliza la misma identidad visual. Los enlaces documentales se integran en el encabezado de cada columna.

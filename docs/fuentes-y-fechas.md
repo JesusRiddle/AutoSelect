@@ -53,3 +53,5 @@ Se conservan dos manuales Chevrolet (Aveo y Onix) y la referencia histórica de 
 5. Ejecutar `node --test tests/regression.test.cjs` antes de actualizar main. La regresión comprueba integridad referencial, 31 características por vehículo, estados y fechas, además de los formatos ya existentes.
 
 Siguiente paso: 10 — identidad visual.
+
+**Ajuste posterior a paso 10:** la vista pública de fuentes se sustituyó por el histórico de precios. El registro `data/sources.json` se conserva sin cambios, y la comparativa enlaza la ficha técnica y fuente comercial de cada vehículo desde su columna. Consulte [histórico](historico-precios.md).

@@ -9,6 +9,7 @@ Comparador de automóviles nuevos para el mercado mexicano. Aplicación estátic
 - Selecciona los vehículos que deseas comparar. «Seleccionar visibles» y «Limpiar visibles» afectan únicamente a la marca y finalistas filtrados; las demás selecciones se conservan.
 - Ordena por precio de referencia para contado, rendimiento o potencia.
 - Activa «Solo diferencias» o exporta la comparativa a CSV.
+- Consulta ficha técnica y fuente del precio desde el encabezado de cada vehículo. Abre «Histórico de precios» para comparar observaciones del mismo tipo y explorar la evolución de cada vehículo.
 
 Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:8000`. No abras index.html directamente mediante file://, pues la aplicación usa fetch para cargar JSON.
 
@@ -18,7 +19,8 @@ Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:
 - `data/comparison-fields.json`: filas de la vista concisa y del CSV (grupos, orden, etiquetas y formatos).
 - `data/fields.json`: diccionario amplio de atributos históricos y técnicos homologados; no se usa directamente para mostrar la comparativa.
 - `css/styles.css` y `js/app.js`: presentación y comportamiento.
-- `data/sources.json`: registro único de URLs, revisión de acceso y trazabilidad de las 31 características por vehículo; se consulta en `fuentes.html`.
+- `data/sources.json`: registro único de URLs, revisión de acceso y trazabilidad de las 31 características por vehículo; la comparativa muestra solo los enlaces útiles.
+- `data/price-history.json`: observaciones de precio fechadas por ID de vehículo, sin promociones de crédito. Se consulta en `historico.html`.
 
 Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Los tres catálogos (Chevrolet, Nissan y Kia) ya fueron auditados documentalmente; los datos no corroborados se mantienen pendientes. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
 
@@ -29,7 +31,7 @@ Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión
 - Los valores numéricos no incluyen unidades en el JSON: las unidades están en el nombre de la fila.
 - Un atributo pendiente se omite o se representa con null; false indica ausencia confirmada. «No aplica» es distinto de ambos. Los datos técnicos utilizan schemaVersion 2 (véase el informe de homologación).
 - Los precios se guardan en MXN sin símbolos. `price` y `priceType` identifican contado publicado (`Contado`), lista oficial (`Precio de lista`) o referencia de contado recuperada sin matriz oficial por versión (`Referencia de contado`). Las etiquetas de precio indican directamente el tipo de referencia, sin asteriscos. Los dos últimos requieren cotización de contado; incluso un precio publicado puede cambiar al cotizar. No se incorporan ofertas de crédito en futuras auditorías. Los campos `promo*` anteriores quedan solo como historial y nunca alimentan tarjetas, orden de precios, tablas ni CSV.
-- Al cotejar datos nuevos, actualizar el valor y su fecha en el catálogo, y el registro asociado en `data/sources.json`. Reutilizar IDs de fuentes existentes, mantener fecha de acceso separada de fecha de evidencia, y conservar las versiones de historial en Git.
+- Al cotejar datos nuevos, actualizar el valor y su fecha en el catálogo, y el registro asociado en `data/sources.json`. Reutilizar IDs de fuentes existentes y mantener fecha de acceso separada de fecha de evidencia. Al verificar un nuevo precio, añadir una observación de ese mismo día y modalidad en `data/price-history.json` (o actualizar la observación de ese día), sin borrar registros anteriores. Véase [el mantenimiento del histórico](docs/historico-precios.md).
 
 ## Publicación
 
@@ -70,6 +72,10 @@ Registro centralizado de 37 referencias (34 recuperadas, 3 conservadas sin recup
 ## Identidad visual (paso 10)
 
 Sistema visual compartido por las dos páginas: azul noche, menta, superficies claras y tipografía de sistema. El logotipo y favicon original están en `assets/mark.png`; los tokens editables, en `css/styles.css`. Véase [la guía visual](docs/identidad-visual.md).
+
+## Ajuste previo al paso 11 — Histórico de precios
+
+La página de fuentes se retiró de la navegación y redirige al histórico. El registro de fuentes permanece íntegro en GitHub; cada columna del comparador tiene ficha técnica y fuente del precio. El histórico arranca con los 11 importes cotejados el 27/12/2026; no inventa variaciones ni mezcla modalidades. La actualización de precios se realiza mediante los JSON, no automáticamente. Véase [documentación](docs/historico-precios.md).
 
 ## Pendientes
 
