@@ -33,6 +33,10 @@ Cada vehículo tiene un ID único y un objeto de atributos. Agregar una versión
 
 En GitHub: Settings → Pages → Deploy from a branch → main → /(root) → Save.
 
+## Recuperación de datos (paso 04)
+
+Se ampliaron las tablas de 49 a 87 características comparables y se incorporaron 258 valores recuperados de la conversación previa. Consulte [el informe de recuperación](docs/recuperacion-tablas.md) para conocer las cifras, cambios y límites.
+
 ## Pendientes
 
 - Verificar fichas técnicas oficiales, completar atributos faltantes y vincular fuentes por vehículo.

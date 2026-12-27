@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "MX",
   "updatedAt": "2026-12-27",
-  "verification": "Recuperado de las comparativas previas; pendiente cotejar con fichas técnicas oficiales.",
+  "verification": "Datos recuperados de las tablas previas del 27/12/2026, no cotejados con fichas oficiales. Ver docs/recuperacion-tablas.md para límites de recuperación.",
   "vehicles": [
     {
       "brand": "Chevrolet",
@@ -41,7 +41,14 @@
       "airConditioning": "Electrónico",
       "airbags": 6,
       "esc": true,
-      "tpms": true
+      "tpms": true,
+      "steeringHeight": true,
+      "steeringDepth": false,
+      "centerArmrest": true,
+      "powerMirrors": true,
+      "rearBrakes": "Disco",
+      "onstar": false,
+      "touchscreen8": true
     },
     {
       "brand": "Chevrolet",
@@ -59,7 +66,18 @@
       "promoPrice": 297900,
       "length": 4.49,
       "trunk": 475,
-      "wheels": "Aluminio bitono 15″"
+      "wheels": "Aluminio bitono 15″",
+      "engine": "1.5 L",
+      "hp": 98,
+      "transmission": "CVT",
+      "airbags": 6,
+      "reverseCamera": true,
+      "reverseSensors": true,
+      "airConditioning": "Electrónico",
+      "screenIn": 8,
+      "carplay": true,
+      "androidAuto": true,
+      "touchscreen8": true
     },
     {
       "brand": "Chevrolet",
@@ -78,7 +96,7 @@
       "engine": "1.0 L turbo",
       "hp": 116,
       "torque": 129,
-      "transmission": "Automática",
+      "transmission": "Automática 6 vel.",
       "city": 19.2,
       "combined": 23.3,
       "wheels": "Acero 15″",
@@ -89,7 +107,20 @@
       "airConditioning": "Manual",
       "airbags": 6,
       "esc": true,
-      "tpms": true
+      "tpms": true,
+      "cylinders": 3,
+      "reverseCamera": false,
+      "reverseSensors": false,
+      "carplay": false,
+      "androidAuto": false,
+      "steeringControls": false,
+      "rearUsb": false,
+      "ledDrl": false,
+      "steeringHeight": true,
+      "centerArmrest": true,
+      "powerMirrors": true,
+      "rearBrakes": "Tambor",
+      "touchscreen8": false
     }
   ]
 }

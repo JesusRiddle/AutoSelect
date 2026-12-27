@@ -72,6 +72,10 @@
       [
         "range",
         "Autonomía estimada (km)"
+      ],
+      [
+        "steeringType",
+        "Tipo de dirección"
       ]
     ]
   ],
@@ -141,6 +145,106 @@
       [
         "steeringDepth",
         "Volante con ajuste de profundidad"
+      ],
+      [
+        "touchscreen8",
+        "Pantalla táctil de 8″"
+      ],
+      [
+        "wirelessCarplay",
+        "Apple CarPlay inalámbrico"
+      ],
+      [
+        "wirelessAndroidAuto",
+        "Android Auto inalámbrico"
+      ],
+      [
+        "speakers",
+        "Bocinas"
+      ],
+      [
+        "instrumentCluster",
+        "Cuadro de instrumentos"
+      ],
+      [
+        "powerLocks",
+        "Seguros eléctricos"
+      ],
+      [
+        "powerWindows",
+        "Vidrios eléctricos"
+      ],
+      [
+        "powerMirrors",
+        "Espejos de ajuste eléctrico"
+      ],
+      [
+        "powerFoldingMirrors",
+        "Espejos plegables eléctricamente"
+      ],
+      [
+        "heatedMirrors",
+        "Espejos calefactables"
+      ],
+      [
+        "steeringAdjustable",
+        "Volante ajustable (sin detalle)"
+      ],
+      [
+        "steeringHeight",
+        "Volante ajustable en altura"
+      ],
+      [
+        "driverSeatHeight",
+        "Asiento conductor ajustable en altura"
+      ],
+      [
+        "centerArmrest",
+        "Descansabrazos central"
+      ],
+      [
+        "rearSplit6040",
+        "Asiento trasero abatible 60/40"
+      ],
+      [
+        "upholstery",
+        "Vestiduras"
+      ],
+      [
+        "cruiseControl",
+        "Control crucero"
+      ],
+      [
+        "remoteStart",
+        "Encendido remoto"
+      ],
+      [
+        "rearAirVents",
+        "Salidas de aire traseras"
+      ],
+      [
+        "ledHeadlights",
+        "Faros principales LED"
+      ],
+      [
+        "headlightType",
+        "Tipo de faros principales"
+      ],
+      [
+        "autoHeadlights",
+        "Encendido automático de faros"
+      ],
+      [
+        "frontSensors",
+        "Sensores delanteros"
+      ],
+      [
+        "wirelessCharger",
+        "Cargador inalámbrico"
+      ],
+      [
+        "sunroof",
+        "Quemacocos"
       ]
     ]
   ],
@@ -186,6 +290,54 @@
       [
         "pedestrianDetection",
         "Detección de peatones"
+      ],
+      [
+        "frontBrakes",
+        "Frenos delanteros"
+      ],
+      [
+        "rearBrakes",
+        "Frenos traseros"
+      ],
+      [
+        "allWheelDisc",
+        "Frenos de disco en las 4 ruedas"
+      ],
+      [
+        "movingObjectDetection",
+        "Detección de objetos en movimiento"
+      ],
+      [
+        "blindSpot",
+        "Monitor de punto ciego"
+      ],
+      [
+        "forwardCollisionWarning",
+        "Alerta de colisión frontal"
+      ],
+      [
+        "driverAttention",
+        "Alerta de atención al conductor"
+      ],
+      [
+        "forwardCollisionAssist",
+        "Asistencia anticolisión frontal"
+      ],
+      [
+        "laneKeepAssist",
+        "Asistente de mantenimiento de carril"
+      ],
+      [
+        "laneFollowAssist",
+        "Asistente de seguimiento de carril"
+      ],
+      [
+        "highBeamAssist",
+        "Asistente de luces altas"
+      ],
+      [
+        "latinNcap",
+        "Latin NCAP (referencia histórica)"
       ]
     ]
   ],
