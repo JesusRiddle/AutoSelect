@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "market": "MX",
   "updatedAt": "2026-12-27",
-  "verification": "Largo y altura cotejados en ficha oficial del año-modelo el 27/12/2026. El resto se conserva de las comparativas previas y queda pendiente de auditoría completa.",
+  "verification": "Auditoría documental del 27/12/2026: cinco versiones Kia 2027, matrices oficiales del año-modelo, precios públicos y contrastes secundarios expresamente identificados. Datos no confirmados se mantienen pendientes. No se consideran promociones financieras.",
   "vehicles": [
     {
       "year": 2027,
@@ -16,7 +16,7 @@
       "tpms": true,
       "isofix": true,
       "screenIn": 8,
-      "source": "Comparativa Autos Kia del 27/12/2026",
+      "source": "Kia México — catálogo del año-modelo y tabla de precios oficiales, consulta 27/12/2026",
       "engine": "1.6 L",
       "hp": 121,
       "torque": 111,
@@ -31,7 +31,7 @@
       "version": "L TA",
       "price": 335700,
       "finalist": true,
-      "wheels": "Acero 15″",
+      "wheels": "Acero con tapón 15″",
       "startButton": false,
       "smartKey": false,
       "reverseCamera": false,
@@ -63,10 +63,80 @@
       "laneKeepAssist": false,
       "laneFollowAssist": false,
       "highBeamAssist": false,
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "latinNcap": "5 estrellas (ensayo 2024, familia K3 con 6 bolsas; verificar aplicabilidad a unidad/modelo 2027)",
       "height": 1.475,
       "dimensionsCheckedAt": "2026-12-27",
-      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/Brochure_K3_Sedan_2027.pdf"
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
+      "steeringControls": true,
+      "steeringHeight": true,
+      "steeringAdjustable": true,
+      "bluetooth": true,
+      "onstar": false,
+      "autoHeadlights": true,
+      "driverSeatHeight": true,
+      "rearSplit6040": true,
+      "frontUsb": 2,
+      "spareWheel": "Temporal",
+      "powerRpm": 6300,
+      "childDoorLock": true,
+      "touchscreen8": true,
+      "warranty": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)",
+      "frontSuspension": "McPherson",
+      "rearSuspension": "Viga tubular / eje de torsión CTBA",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
+      "range": 862,
+      "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
+          "trim": "L TA",
+          "page": 6
+        },
+        {
+          "kind": "official-spec-price",
+          "url": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
+        },
+        {
+          "kind": "official-crash-test",
+          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
+        },
+        {
+          "kind": "secondary-spec",
+          "url": "https://www.autocava.com.mx/auto/parameter-model/4767",
+          "scope": "Frenos traseros de tambor; confirma la configuración sin cuatro discos de la ficha oficial"
+        }
+      ],
+      "auditNotes": [
+        "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
+        "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
+        "L y LX: llave plegable, sin botón de arranque. Frenos traseros de tambor respaldados por fuente secundaria exacta de versión; la ficha Kia solo confirma que no llevan cuatro discos.",
+        "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
+        "L TA (no L TM) incorpora motor 1.6 L de 121 hp; los tres sedanes automáticos tienen rendimiento combinado de 19.16 km/L y cajuela VDA 544 L."
+      ],
+      "width": 1.765,
+      "wheelbase": 2.67,
+      "torqueRpm": 4850,
+      "steeringDepth": false,
+      "centerArmrest": false,
+      "rearUsb": false,
+      "ledDrl": false,
+      "ledTailLights": false,
+      "headlightType": "Halógeno",
+      "instrumentCluster": "LCD segmentado 7″",
+      "rearBrakes": "Tambor",
+      "frontBrakes": "Disco",
+      "tires": "185/65 R15",
+      "proximity": false,
+      "aeb": false,
+      "rearBrakesNote": "Tambor (ref.)"
     },
     {
       "year": 2027,
@@ -80,7 +150,7 @@
       "tpms": true,
       "isofix": true,
       "screenIn": 8,
-      "source": "Comparativa Autos Kia del 27/12/2026",
+      "source": "Kia México — catálogo del año-modelo y tabla de precios oficiales, consulta 27/12/2026",
       "engine": "1.6 L",
       "hp": 121,
       "torque": 111,
@@ -127,10 +197,80 @@
       "laneKeepAssist": true,
       "laneFollowAssist": true,
       "highBeamAssist": true,
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "latinNcap": "5 estrellas (ensayo 2024, familia K3 con 6 bolsas; verificar aplicabilidad a unidad/modelo 2027)",
       "height": 1.475,
       "dimensionsCheckedAt": "2026-12-27",
-      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/Brochure_K3_Sedan_2027.pdf"
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
+      "steeringControls": true,
+      "steeringHeight": true,
+      "steeringAdjustable": true,
+      "bluetooth": true,
+      "onstar": false,
+      "autoHeadlights": true,
+      "driverSeatHeight": true,
+      "rearSplit6040": true,
+      "frontUsb": 2,
+      "spareWheel": "Temporal",
+      "powerRpm": 6300,
+      "childDoorLock": true,
+      "touchscreen8": true,
+      "warranty": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)",
+      "frontSuspension": "McPherson",
+      "rearSuspension": "Viga tubular / eje de torsión CTBA",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
+      "range": 862,
+      "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
+          "trim": "LX TA",
+          "page": 6
+        },
+        {
+          "kind": "official-spec-price",
+          "url": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
+        },
+        {
+          "kind": "official-crash-test",
+          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
+        },
+        {
+          "kind": "secondary-spec",
+          "url": "https://www.autocava.com.mx/auto/parameter-model/4769",
+          "scope": "Frenos traseros de tambor; confirma la configuración sin cuatro discos de la ficha oficial"
+        }
+      ],
+      "auditNotes": [
+        "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
+        "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
+        "L y LX: llave plegable, sin botón de arranque. Frenos traseros de tambor respaldados por fuente secundaria exacta de versión; la ficha Kia solo confirma que no llevan cuatro discos.",
+        "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
+        "ADAS incluye FCA, LKA, LFA, DAW y HBA; no se añade detección de peatones ni se equiparan alcances de frenado sin confirmación específica.",
+        "L TA (no L TM) incorpora motor 1.6 L de 121 hp; los tres sedanes automáticos tienen rendimiento combinado de 19.16 km/L y cajuela VDA 544 L."
+      ],
+      "width": 1.765,
+      "wheelbase": 2.67,
+      "torqueRpm": 4850,
+      "steeringDepth": false,
+      "centerArmrest": false,
+      "rearUsb": false,
+      "ledDrl": false,
+      "ledTailLights": false,
+      "headlightType": "Halógeno",
+      "instrumentCluster": "Digital 4.2″",
+      "rearBrakes": "Tambor",
+      "frontBrakes": "Disco",
+      "tires": "185/65 R15",
+      "proximity": false,
+      "rearBrakesNote": "Tambor (ref.)"
     },
     {
       "year": 2027,
@@ -144,7 +284,7 @@
       "tpms": true,
       "isofix": true,
       "screenIn": 8,
-      "source": "Comparativa Autos Kia del 27/12/2026",
+      "source": "Kia México — catálogo del año-modelo y tabla de precios oficiales, consulta 27/12/2026",
       "engine": "1.6 L",
       "hp": 121,
       "torque": 111,
@@ -194,10 +334,77 @@
       "steeringHeight": true,
       "steeringDepth": true,
       "headlightType": "LED",
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "latinNcap": "5 estrellas (ensayo 2024, familia K3 con 6 bolsas; verificar aplicabilidad a unidad/modelo 2027)",
       "height": 1.475,
       "dimensionsCheckedAt": "2026-12-27",
-      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/Brochure_K3_Sedan_2027.pdf"
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
+      "steeringControls": true,
+      "steeringAdjustable": true,
+      "bluetooth": true,
+      "onstar": false,
+      "autoHeadlights": true,
+      "driverSeatHeight": true,
+      "rearSplit6040": true,
+      "frontUsb": 2,
+      "spareWheel": "Temporal",
+      "powerRpm": 6300,
+      "childDoorLock": true,
+      "touchscreen8": true,
+      "warranty": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)",
+      "frontSuspension": "McPherson",
+      "rearSuspension": "Viga tubular / eje de torsión CTBA",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
+      "range": 862,
+      "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-sedan/pdf/brochure_K3_Sedan_2027.pdf",
+          "trim": "EX TA",
+          "page": 6
+        },
+        {
+          "kind": "official-spec-price",
+          "url": "https://www.kia.com/mx/showroom/k3-sedan/specification.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
+        },
+        {
+          "kind": "official-crash-test",
+          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
+        },
+        {
+          "kind": "secondary-spec",
+          "url": "https://www.autocava.com.mx/auto/parameter-model/4770",
+          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
+        }
+      ],
+      "auditNotes": [
+        "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
+        "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
+        "Llave inteligente y arranque por botón oficiales. Fuente secundaria del modelo/versión reporta acceso sin llave; el fabricante no detalla si es por manija o desbloqueo automático al acercarse.",
+        "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
+        "ADAS incluye FCA, LKA, LFA, DAW y HBA; no se añade detección de peatones ni se equiparan alcances de frenado sin confirmación específica.",
+        "L TA (no L TM) incorpora motor 1.6 L de 121 hp; los tres sedanes automáticos tienen rendimiento combinado de 19.16 km/L y cajuela VDA 544 L."
+      ],
+      "width": 1.765,
+      "wheelbase": 2.67,
+      "torqueRpm": 4850,
+      "centerArmrest": false,
+      "rearUsb": false,
+      "ledDrl": true,
+      "ledTailLights": false,
+      "instrumentCluster": "Digital 4.2″",
+      "rearBrakes": "Disco",
+      "frontBrakes": "Disco",
+      "tires": "205/55 R16",
+      "proximity": null,
+      "keylessAccessNote": "Sí (ref.; mecanismo por confirmar)"
     },
     {
       "year": 2027,
@@ -211,7 +418,7 @@
       "tpms": true,
       "isofix": true,
       "screenIn": 8,
-      "source": "Comparativa Autos Kia del 27/12/2026",
+      "source": "Kia México — catálogo del año-modelo y tabla de precios oficiales, consulta 27/12/2026",
       "engine": "1.6 L",
       "hp": 121,
       "torque": 111,
@@ -261,10 +468,77 @@
       "steeringHeight": true,
       "steeringDepth": true,
       "headlightType": "LED",
-      "latinNcap": "5 estrellas (2024, familia K3; aplicación por versión pendiente)",
+      "latinNcap": "5 estrellas (ensayo 2024, familia K3 con 6 bolsas; verificar aplicabilidad a unidad/modelo 2027)",
       "height": 1.475,
       "dimensionsCheckedAt": "2026-12-27",
-      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-hb/pdf/Web_Brochure_K3_HB_2027.pdf"
+      "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-hb/pdf/Web_Brochure_K3_HB_2027.pdf",
+      "steeringControls": true,
+      "steeringAdjustable": true,
+      "bluetooth": true,
+      "onstar": false,
+      "autoHeadlights": true,
+      "driverSeatHeight": true,
+      "rearSplit6040": true,
+      "frontUsb": 2,
+      "spareWheel": "Temporal",
+      "powerRpm": 6300,
+      "childDoorLock": true,
+      "touchscreen8": true,
+      "warranty": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)",
+      "frontSuspension": "McPherson",
+      "rearSuspension": "Viga tubular / eje de torsión CTBA",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
+      "range": 831,
+      "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.kia.com/content/dam/kwcms/mx/es/images/showroom/2027/k3-hb/pdf/Web_Brochure_K3_HB_2027.pdf",
+          "trim": "EX TA",
+          "page": 6
+        },
+        {
+          "kind": "official-spec-price",
+          "url": "https://www.kia.com/mx/showroom/k3-hatchback/specification.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
+        },
+        {
+          "kind": "official-crash-test",
+          "url": "https://www.latinncap.com/es/resultado/kia-k3-k3-sedan-k3-hatchback-k3-cross"
+        },
+        {
+          "kind": "secondary-spec",
+          "url": "https://www.autocava.com.mx/auto/parameter-model/4817",
+          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
+        }
+      ],
+      "auditNotes": [
+        "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
+        "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
+        "Llave inteligente y arranque por botón oficiales. Fuente secundaria del modelo/versión reporta acceso sin llave; el fabricante no detalla si es por manija o desbloqueo automático al acercarse.",
+        "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
+        "ADAS incluye FCA, LKA, LFA, DAW y HBA; no se añade detección de peatones ni se equiparan alcances de frenado sin confirmación específica.",
+        "EX Hatchback mide 1.475 m; 1.495 m corresponde a EX Pack/GT-Line. Capacidad de cajuela VDA 390 L."
+      ],
+      "width": 1.765,
+      "wheelbase": 2.67,
+      "torqueRpm": 4850,
+      "centerArmrest": false,
+      "rearUsb": false,
+      "ledDrl": true,
+      "ledTailLights": false,
+      "instrumentCluster": "Digital 4.2″",
+      "rearBrakes": "Disco",
+      "frontBrakes": "Disco",
+      "tires": "205/55 R16",
+      "proximity": null,
+      "keylessAccessNote": "Sí (ref.; mecanismo por confirmar)"
     },
     {
       "year": 2027,
@@ -278,7 +552,7 @@
       "tpms": true,
       "isofix": true,
       "screenIn": 8,
-      "source": "Comparativa Autos Kia del 27/12/2026",
+      "source": "Kia México — catálogo del año-modelo y tabla de precios oficiales, consulta 27/12/2026",
       "id": "kia-sonet-lx",
       "model": "Sonet",
       "version": "LX IVT",
@@ -299,7 +573,6 @@
       "reverseCamera": true,
       "adas": false,
       "cylinders": 4,
-      "drive": "Delantera",
       "powerLocks": true,
       "powerWindows": true,
       "airConditioning": "Automático",
@@ -312,13 +585,11 @@
       "ledHeadlights": false,
       "powerMirrors": true,
       "powerFoldingMirrors": false,
-      "heatedMirrors": false,
       "wirelessCharger": false,
       "sunroof": false,
       "upholstery": "Tela con piel artificial",
-      "frontSensors": false,
-      "reverseSensors": false,
-      "blindSpot": false,
+      "frontSensors": true,
+      "reverseSensors": true,
       "allWheelDisc": true,
       "driverAttention": false,
       "forwardCollisionAssist": false,
@@ -328,8 +599,73 @@
       "height": 1.61,
       "dimensionsCheckedAt": "2026-12-27",
       "dimensionsSource": "https://www.kia.com/content/dam/kwcms/mx/es/pdf/brochures/Brochure_Sonet_MY27.pdf",
-      "heightWithRoofRails": 1.642,
-      "heightNote": "1.610 m sin rieles; 1.642 m con rieles. Confirmar configuración exacta de la unidad LX."
+      "heightNote": "1.610 m sin rieles; 1.642 m con rieles, presentados en las versiones superiores. Verificar si la unidad LX lleva accesorios añadidos.",
+      "steeringControls": true,
+      "steeringHeight": true,
+      "steeringAdjustable": true,
+      "bluetooth": true,
+      "onstar": false,
+      "autoHeadlights": true,
+      "driverSeatHeight": true,
+      "rearSplit6040": true,
+      "frontUsb": 2,
+      "spareWheel": "Temporal",
+      "powerRpm": 6300,
+      "childDoorLock": true,
+      "touchscreen8": true,
+      "warranty": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)",
+      "frontSuspension": "McPherson",
+      "rearSuspension": "Viga tubular / eje de torsión CTBA",
+      "auditStatus": "auditado-documentalmente",
+      "auditedAt": "2026-12-27",
+      "priceCheckedAt": "2026-12-27",
+      "priceNote": "Precio público oficial de configuración/lista; no cotización final de contado. No incluye bonos sujetos a crédito.",
+      "range": 811,
+      "rangeMethod": "Consumo combinado oficial × capacidad del tanque; cálculo teórico, no garantiza autonomía real.",
+      "sources": [
+        {
+          "kind": "official-spec",
+          "url": "https://www.kia.com/content/dam/kwcms/mx/es/pdf/brochures/Brochure_Sonet_MY27.pdf",
+          "trim": "LX IVT",
+          "page": 6
+        },
+        {
+          "kind": "official-spec-price",
+          "url": "https://www.kia.com/mx/showroom/sonet/specification.html"
+        },
+        {
+          "kind": "official-warranty",
+          "url": "https://dealers.kia.com/mx/campestre/owners/warranty-recalls/warranty.html"
+        },
+        {
+          "kind": "official-model",
+          "url": "https://www.kia.com/mx/showroom/sonet.html"
+        }
+      ],
+      "auditNotes": [
+        "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
+        "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
+        "Tabla de equipamiento impresa p. 6: sensores delanteros y traseros sí (la tabla web los omite), USB delanteros y traseros sí, consola central y descansabrazos trasero sí. En LX la llave inteligente con botón no figura; los faros y DRL son halógenos.",
+        "Se confirma ajuste de altura del volante, no la profundidad; queda pendiente. Los EX/SX presentan rieles en toldo; la altura de LX se compara sin rieles."
+      ],
+      "width": 1.79,
+      "wheelbase": 2.5,
+      "torqueRpm": 4500,
+      "headlightType": "Halógeno",
+      "ledDrl": false,
+      "ledTailLights": false,
+      "centerArmrest": true,
+      "rearUsb": true,
+      "frontBrakes": "Disco",
+      "rearBrakes": "Disco",
+      "tires": "205/55 R16",
+      "proximity": false,
+      "instrumentCluster": "TFT LCD 4.2″",
+      "historicalUnverified": {
+        "heatedMirrors": false,
+        "blindSpot": false,
+        "drive": "Delantera"
+      }
     }
   ]
 }

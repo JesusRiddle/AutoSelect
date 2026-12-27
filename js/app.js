@@ -20,6 +20,7 @@ if(key==="phoneIntegration"){
 }
 if(key==="proximity"&&c.keylessAccessNote)return c.keylessAccessNote;
 if(key==="proximity"&&c.entryKeyless===true)return "Sí (manija)";
+if(key==="rearBrakes"&&c.rearBrakesNote)return c.rearBrakesNote;
 if(key==="screenIn"&&missing(c.screenIn)&&c.screenNote)return c.screenNote;
 if(key==="height"&&!missing(c.heightWithRoofRails))return number.format(c.height)+" / "+number.format(c.heightWithRoofRails)+" con rieles";
 return c[key];

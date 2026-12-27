@@ -19,7 +19,7 @@ Para ejecutar localmente: `python -m http.server 8000` y abre `http://localhost:
 - `data/fields.json`: diccionario ampliado de atributos históricos y técnicos; no se usa para mostrar la comparativa.
 - `css/styles.css` y `js/app.js`: presentación y comportamiento.
 
-Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Chevrolet y Nissan ya fueron auditados; las dimensiones de Kia se verificaron y el resto de sus datos es preliminar. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
+Los datos iniciales se recuperaron de las comparativas del 27 de diciembre de 2026. Los tres catálogos (Chevrolet, Nissan y Kia) ya fueron auditados documentalmente; los datos no corroborados se mantienen pendientes. Hay 11 versiones, de las cuales 9 están marcadas como finalistas; K3 Hatchback EX TA y Sonet LX IVT pueden consultarse quitando el filtro.
 
 ### Mantenimiento
 
@@ -46,11 +46,15 @@ Se cotejaron los tres Chevrolet 2026 con las fichas de México y documentación 
 
 Se cotejaron las versiones Versa Sense CVT 2027, Versa Advance CVT 2027 y Magnite Advance CVT 2026 con fichas y listas de precios oficiales. Véase [el informe de auditoría](docs/auditoria-nissan.md) para los resultados, fuentes y consultas pendientes. Se mantiene la vista de 31 características, sin ofertas de crédito.
 
+## Auditoría de Kia (paso 07)
+
+Se cotejaron K3 Sedán L TA, LX TA y EX TA, K3 Hatchback EX TA y Sonet LX IVT (2027). Véase [el informe de auditoría](docs/auditoria-kia.md) para las fuentes, discrepancias y precios de lista. Se conserva la selección de finalistas y las 31 características.
+
 ## Alcance de la comparativa
 
-Se muestran 31 características: precio, motor y rendimiento, equipamiento, seguridad y dimensiones. Se combinan Android Auto y Apple CarPlay en una fila; se usa el tamaño real de pantalla cuando consta. Los datos adicionales siguen en los JSON de cada marca. Largo y alto en metros fueron verificados para los 11 vehículos; la Sonet presenta la altura con y sin rieles (confirmar la unidad LX). Véase `dimensionsSource` en los JSON de Nissan y Kia. 
+Se muestran 31 características: precio, motor y rendimiento, equipamiento, seguridad y dimensiones. Se combinan Android Auto y Apple CarPlay en una fila; se usa el tamaño real de pantalla cuando consta. Los datos adicionales siguen en los JSON de cada marca. Largo y alto en metros fueron verificados para los 11 vehículos; la Sonet LX se compara sin rieles; la altura con rieles está documentada en las notas de la unidad. Véase `dimensionsSource` en los JSON de Nissan y Kia. 
 
 ## Pendientes
 
-- Auditar Kia con fichas y precios de lista/contado oficiales; confirmar con distribuidores los datos pendientes de Chevrolet y Nissan.
+- Confirmar cotizaciones de contado y atributos pendientes de las tres marcas con los distribuidores. Revisar cobertura y consistencia transversal de la comparativa.
 - Incorporar ranking ponderado cuando se confirme la cobertura de los datos y se definan pesos.
