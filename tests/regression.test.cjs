@@ -9,7 +9,7 @@ const datasets = brands.map(json);
 const cars = datasets.flatMap(d=>d.vehicles);
 const fields = json("comparison-fields").flatMap(([,r])=>r);
 const source = fs.readFileSync(path.join(root,"js/app.js"),"utf8");
-const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestIndex};")({});
+const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestCells};")({});
 const by = id=>cars.find(c=>c.id===id);
 test("catálogo: 11 versiones, 31 filas, IDs únicos",()=>{
  assert.equal(cars.length,11);assert.ok(cars.every(c=>!("finalist" in c)));
@@ -51,12 +51,28 @@ test("comparación: no confundir ausencia, referencia y falta de datos",()=>{
  assert.equal(fn.hasDifference([hb,kia],"phoneIntegration"),true);
  assert.equal(fn.hasDifference([{androidAuto:true,carplay:null},{androidAuto:false,carplay:null}],"phoneIntegration"),true);
  assert.equal(fn.hasDifference([magnite,kia],"trunk"),false);
- assert.equal(fn.bestIndex([magnite,kia],"trunk"),null);
+ assert.equal(fn.bestCells([magnite,kia],"trunk",json("sources")).size,0);
  assert.equal(fn.hasDifference([kia,kh],"trunk"),true);
- assert.equal(fn.bestIndex([kia,kh],"trunk"),544);
+ assert.equal(fn.bestCells([kia,kh],"trunk",json("sources")).has(kia.id),true);
  assert.equal(fn.hasDifference([kia,kh],"rearBrakes"),false);
  assert.equal(fn.cellText(onix,"screenIn","screen"),"Sin pantalla táctil");
 });
+test("ventajas por rubro: precio, empates, datos documentados y criterios no comparables",()=>{
+ const sources=json("sources"),w=(key,selection=cars)=>[...fn.bestCells(selection,key,sources).keys()].sort();
+ assert.deepEqual(w("cashPrice"),["kia-k3-sedan-l"]);
+ assert.deepEqual(w("screenIn"),["nissan-versa-advance","nissan-versa-sense"]);
+ assert.deepEqual(w("trunk"),["kia-k3-sedan-ex","kia-k3-sedan-l","kia-k3-sedan-lx"]);
+ assert.deepEqual(w("airConditioning"),["kia-sonet-lx","nissan-magnite-advance"]);
+ assert.deepEqual(w("keylessAccessMode"),["nissan-magnite-advance","nissan-versa-advance"]);
+ assert.ok(w("startButton").includes("chevrolet-onix-ls"));assert.ok(!w("startButton").includes("chevrolet-aveo-hb"));
+ assert.ok(w("rearBrakes").includes("kia-k3-sedan-ex"));assert.ok(!w("rearBrakes").includes("kia-k3-sedan-l"));
+ for(const key of ["engine","cylinders","transmission","length","height","onstar","centerArmrest"])assert.deepEqual(w(key),[]);
+ assert.deepEqual(w("cashPrice",[by("kia-k3-sedan-ex"),by("kia-k3-hatch-ex")]),[]);
+ assert.deepEqual(w("cashPrice",[by("kia-k3-sedan-l")]),[]);
+ assert.deepEqual(w("cashPrice",[{...by("kia-k3-sedan-l"),priceType:"Referencia de contado"},by("kia-k3-sedan-lx"),by("kia-k3-sedan-ex")]),["kia-k3-sedan-lx"]);
+ assert.equal(fn.bestCells(cars,"cashPrice",null).size,0);
+});
+
 
 test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  const vm=require("node:vm");
@@ -76,6 +92,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.equal(photos().length,11);
  for(const [i,card] of get("cars").children.entries()){
   const c=cars[i],content=card.children.find(n=>n.className==="car-content");
+  assert.equal(card.attributes["data-brand"],c.brand.toLowerCase());
   assert.equal(content.children[0].children[1].textContent,c.model);assert.equal(content.children[0].children[2].textContent,c.version);
   assert.equal(content.children[1].children.length,1);
   assert.equal(content.children[1].children[0].textContent,new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(c.price));
@@ -100,7 +117,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
   assert.equal(header.length,comparedCars.length+1);assert.equal(footer.length,comparedCars.length+1);
   assert.equal(footer[0].textContent,"Documentación");assert.equal(footer[0].scope,"row");
   for(const [i,c] of comparedCars.entries()){
-   const column=header[i+1];assert.equal(column.scope,"col");assert.equal(column.className,"compare-vehicle");
+   const column=header[i+1];assert.equal(column.scope,"col");assert.equal(column.className,"compare-vehicle");assert.equal(column.attributes["data-brand"],c.brand.toLowerCase());
    assert.deepEqual(column.children.map(n=>n.className),["compare-brand","compare-model","compare-version"]);
    assert.deepEqual(column.children.map(n=>n.textContent),[c.brand+" · "+c.year,c.model,c.version]);
    const links=footer[i+1].children[0].children;const registry=json("sources"),ref=registry.vehicles[c.id];
@@ -111,6 +128,9 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
   assert.equal(body.children.filter(n=>n.className!=="group").length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
  };
  checkTable(cars);
+ const winningCells=(label,selection)=>{const row=getTable().children[1].children.find(tr=>tr.children[0]?.textContent===label);return row.children.slice(1).flatMap((td,i)=>td.className.includes("best")?[selection[i].id]:[]);};
+ assert.deepEqual(winningCells("Precio (MXN)",cars),["kia-k3-sedan-l"]);
+ assert.deepEqual(winningCells("Pantalla táctil (″)",cars),["nissan-versa-sense","nissan-versa-advance"]);
  const footerLinks=getTable().children[2].children[0].children.slice(1).flatMap(td=>td.children[0].children);
  assert.equal(footerLinks.length,24);assert.equal(footerLinks.filter(a=>a.textContent==="Galería oficial").length,2);
 
@@ -119,6 +139,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  get("sort").value="price";get("sort").onchange();
  assert.equal(vm.runInContext("compared()[0].id",ctx),"kia-k3-sedan-l");
  checkTable([...cars].sort((a,b)=>a.price-b.price));
+ assert.deepEqual(winningCells("Precio (MXN)",[...cars].sort((a,b)=>a.price-b.price)),["kia-k3-sedan-l"]);
  get("csv").onclick();let csv=await blob.text();
  assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.doesNotMatch(csv,/lista oficial|contado publicado/i);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);
  get("different").checked=true;get("different").onchange();

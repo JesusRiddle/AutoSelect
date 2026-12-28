@@ -45,6 +45,10 @@ Página independiente [Pros y contras](analisis.html) para analizar las 11 versi
 
 Reauditoría del 27/12/2026: las 11 versiones coinciden con los importes ya registrados (tres de contado Chevrolet y ocho de lista Nissan/Kia); se comprobaron las tablas oficiales por año, versión y modalidad, incluidas las tablas Chevrolet incrustadas. No se cambia ningún importe ni se añade una observación artificial del mismo día. El histórico distingue la variación acumulada del tramo comparable y el último cambio, muestra ambos en el detalle con sus fechas y evita calcular variaciones para referencias históricas sin verificación. Se endurece la validación de importes, fechas, URLs e IDs sin incorporar filtros ni promociones. Véase [Auditoría de precios (16)](docs/auditoria-precios.md).
 
+### Ajustes visuales y ventajas por rubro posteriores al paso 16
+
+Por solicitud del usuario, las tarjetas seleccionables y cabeceras de la comparativa usan acentos por marca: Chevrolet dorado, Nissan rojo vino y Kia azul. Las ventajas por fila se destacan en verde con texto reforzado, calculadas de nuevo al modificar selección o marca. Se incluyen empates en ventaja, pero no se marca una fila si todos los datos comparables son iguales. Solo se comparan valores documentados y compatibles; criterios sin ventaja objetiva quedan neutrales. Los rines de aluminio y frenos traseros de disco representan preferencias de equipamiento, no superioridad universal. La página de pros y contras se conserva y no se asignan puntos ni ranking general. Véase [criterios de resaltado](docs/tablas-comparativas.md#ajuste-posterior-al-paso-16).
+
 ## Plan de trabajo (27 pasos)
 
 | Paso | Objetivo | Estado |
@@ -125,7 +129,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/price-history.json` | Observaciones fechadas de precios por ID, moneda, modalidad y fuente |
 | `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, archivos provisionales por ID y referencias WebP |
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
-| `tests/regression.test.cjs` | Trece pruebas automatizadas de regresión |
+| `tests/regression.test.cjs` | Catorce pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento

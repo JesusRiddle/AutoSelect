@@ -16,3 +16,13 @@
 - La auditoría integral de dispositivos sigue reservada para el paso 24.
 
 El paso 14 fue completado posteriormente (véase [Navegación y filtros](navegacion-filtros.md)).
+
+## Ajuste posterior al paso 16
+
+- Las tarjetas y cabeceras presentan acentos de identidad por marca: Chevrolet dorado, Nissan rojo vino, Kia azul. El estado seleccionado sigue siendo explícito mediante el checkbox y el texto. No se ensanchan columnas ni se cambia el pie documental.
+- El verde indica una ventaja en una fila, **no** un ganador general. Solo se comparan vehículos seleccionados y visibles con evidencia de campo `documentado` en `data/sources.json`. Sin ese registro no se marca ventaja. Empates en el valor ganador se resaltan todos cuando existe un valor distinto comparable; si todos empatan, no se resalta ninguno. Con un solo dato disponible tampoco se marca.
+- Criterios: menor precio publicado (contado/lista oficial, excluidas referencias históricas); mayor potencia, torque, rendimiento urbano/combinado, tamaño de pantalla y bolsas de aire; presencia confirmada de equipamiento o seguridad; acceso automático sobre manija sobre ausencia; ambos sistemas de conectividad inalámbricos sobre ambos cableados sobre ausencia; aire acondicionado automático sobre manual/electrónico.
+- En rines se prefiere el aluminio como equipamiento, no se premia el diámetro; en frenos traseros se prefiere disco como equipamiento, no se afirma una distancia de frenado menor. Estas preferencias son decisiones de presentación revisables. Los valores parciales, secundarios y desconocidos no son candidatos. Por ello no se marcan descansabrazos actualmente, cuya evidencia es parcial. OnStar no compite con servicios de otras marcas.
+- Cajuela: se compara exclusivamente dentro de grupos de medición VDA o SAE documentados; puede haber ganadores independientes por método. No se dan ganadores por cilindrada, número de cilindros, transmisión, largo o altura, que dependen del uso y no constituyen una ventaja universal.
+- Una leyenda visible explica el significado del verde; la ayuda de celda y etiqueta accesible identifican la ventaja. Se conserva la página de análisis y todas sus ventajas/desventajas. No se agrega filtro, puntuación agregada, ni ranking; no cambia el CSV ni los JSON.
+- 14 pruebas de regresión incluyen color de marca en tarjetas/cabeceras, ganador de precio, pantallas empatadas, otras ventajas, criterios neutrales, referencias de precios excluidas, datos parciales y recálculo de posiciones tras ordenar.

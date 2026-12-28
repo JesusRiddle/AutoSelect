@@ -127,6 +127,7 @@ function renderCars(){
  const list=visible(),root=$("cars");root.replaceChildren();$("count").textContent="("+list.length+")";
  for(const c of list){
   const label=el("label","car"),checkbox=el("input"),content=el("span","car-content");
+  label.setAttribute("data-brand",c.brand.toLowerCase());
   checkbox.type="checkbox";checkbox.checked=state.selected.has(c.id);
   checkbox.setAttribute("aria-label","Comparar "+c.brand+" "+c.model+" "+c.version);
   const selectText=el("span","car-selection-text",checkbox.checked?"Seleccionado":"Comparar");
@@ -139,11 +140,42 @@ function renderCars(){
   label.append(checkbox,renderVehiclePhoto(c),content,selectText);root.append(label);
  }
 }
-function bestIndex(cars,key){if(!["combined","hp","torque","trunk"].includes(key)||cars.length<2||cars.some(c=>missing(c[key])))return null;if(key==="trunk"&&(cars.some(c=>missing(c.trunkMethod))||new Set(cars.map(c=>c.trunkMethod)).size!==1))return null;const nums=cars.map(c=>c[key]);if(new Set(nums).size===1)return null;return Math.max(...nums);}
+// Ventajas por rubro, no puntuación agregada. Se excluyen datos no documentados.
+const binaryAdvantages=new Set(["startButton","reverseCamera","reverseSensors","steeringControls","steeringHeight","steeringDepth","centerArmrest","rearUsb","powerMirrors","ledDrl","tpms","esc"]);
+function advantageValue(c,key){
+ if(binaryAdvantages.has(key))return typeof c[key]==="boolean"?Number(c[key]):null;
+ if(key==="cashPrice")return c.priceType==="Referencia de contado"?null:cashPrice(c);
+ if(["hp","torque","city","combined","airbags","trunk"].includes(key))return Number.isFinite(c[key])?c[key]:null;
+ if(key==="screenIn")return c.hasTouchscreen===false?0:Number.isFinite(c.screenIn)?c.screenIn:null;
+ if(key==="keylessAccessMode")return ({automatic:2,handle:1,none:0})[c.keylessAccessMode]??null;
+ if(key==="phoneIntegration"){
+  if(c.androidAuto===false&&c.carplay===false)return 0;
+  if(c.androidAuto===true&&c.carplay===true){
+   if(c.wirelessAndroidAuto===true&&c.wirelessCarplay===true)return 2;
+   if(c.wirelessAndroidAuto===false&&c.wirelessCarplay===false)return 1;
+  }
+  return null;
+ }
+ if(key==="airConditioning")return ({"Automático":1,"Manual":0,"Control electrónico":0})[c.airConditioning]??null;
+ if(key==="wheels")return ({"Aluminio":1,"Acero":0})[c.wheelMaterial]??null;
+ if(key==="rearBrakes")return c.rearBrakesNote?null:({"Disco":1,"Tambor":0})[c.rearBrakes]??null;
+ return null;
+}
+function bestCells(cars,key,registry){
+ const result=new Map(),groups=key==="trunk"?["VDA","SAE"].map(m=>cars.filter(c=>c.trunkMethod===m)):[cars];
+ for(const group of groups){
+  const candidates=group.filter(c=>registry?.vehicles?.[c.id]?.fields?.[key]?.status==="documentado").map(c=>({c,v:advantageValue(c,key)})).filter(x=>Number.isFinite(x.v));
+  if(candidates.length<2||new Set(candidates.map(x=>x.v)).size<2)continue;
+  const scores=candidates.map(x=>x.v),best=key==="cashPrice"?Math.min(...scores):Math.max(...scores);
+  const reason=key==="trunk"?"Mayor cajuela documentada entre mediciones "+group[0].trunkMethod:key==="cashPrice"?"Menor precio publicado":key==="wheels"?"Rin de aluminio: preferencia de equipamiento, no diámetro":key==="rearBrakes"?"Freno de disco: preferencia de equipamiento, no prueba de frenado":"Ventaja documentada en este rubro";
+  for(const {c,v} of candidates)if(v===best)result.set(c.id,reason);
+ }
+ return result;
+}
 function comparisonGroups(cars){return state.fields.map(([group,fields])=>[group,fields.filter(([key])=>cars.length<2||!$("different").checked||hasDifference(cars,key))]).filter(([,rows])=>rows.length);}
 function vehicleSourceLink(c,kind,text){const rec=state.sources?.vehicles?.[c.id],id=kind==="technical"?rec?.technicalSourceId:rec?.priceSourceId,s=state.sources?.sources?.[id];if(!s||typeof s.url!=="string"||!/^https:\/\//i.test(s.url))return null;const link=el("a","column-link",text);link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",text+" de "+c.brand+" "+c.model+" "+c.version+" "+c.year);return link;}
 function comparisonHeader(c){
- const th=el("th","compare-vehicle");th.scope="col";
+ const th=el("th","compare-vehicle");th.scope="col";th.setAttribute("data-brand",c.brand.toLowerCase());
  th.append(el("span","compare-brand",c.brand+" · "+c.year),el("strong","compare-model",c.model),el("span","compare-version",c.version));
  return th;
 }
@@ -177,11 +209,15 @@ function renderTable(){
  for(const [group,rows] of groups){
   const gr=el("tr","group"),gt=el("th","",group);gt.colSpan=cars.length+1;gr.append(gt);tbody.append(gr);
   for(const [key,label,fmt] of rows){
-   const tr=el("tr"),th=el("th","",label);th.scope="row";tr.append(th);const best=bestIndex(cars,key);
+   const tr=el("tr"),th=el("th","",label);th.scope="row";tr.append(th);const best=bestCells(cars,key,state.sources);
    for(const c of cars){
     const value=valueFor(c,key);let cls=missing(value)||value===NOT_APPLICABLE?"missing":value===true?"yes":value===false||(key==="keylessAccessMode"&&value==="none")?"no":"";
-    if(best!==null&&best===value)cls+=" best";
-    const td=el("td",cls,cellText(c,key,fmt));const tip=cellTooltip(c,key);if(tip)td.title=tip;tr.append(td);
+    const winning=best.get(c.id);
+    if(winning)cls+=" best";
+    const td=el("td",cls,cellText(c,key,fmt));const tip=cellTooltip(c,key);
+    if(winning){td.setAttribute("aria-label",td.textContent+" · "+winning);td.title=[winning,tip].filter(Boolean).join(" · ");}
+    else if(tip)td.title=tip;
+    tr.append(td);
    }
    tbody.append(tr);
   }

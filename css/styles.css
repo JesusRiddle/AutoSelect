@@ -243,3 +243,20 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
  .analysis-grid,.analysis-points.checks ul { grid-template-columns:1fr; gap:14px; }
  .analysis-metrics { text-align:left; }
 }
+
+/* Diferenciación de marca; verde reservado a ventajas por rubro. */
+[data-brand="chevrolet"] { --brand-color:#80551B; --brand-bg:#FBF2DF; --brand-line:#C29A56; --brand-header:#694415; --brand-light:#F9DEAA; }
+[data-brand="nissan"] { --brand-color:#9B2743; --brand-bg:#FCECF0; --brand-line:#C77A8D; --brand-header:#8E2340; --brand-light:#FAD3DD; }
+[data-brand="kia"] { --brand-color:#175985; --brand-bg:#E9F3FB; --brand-line:#7BAAC9; --brand-header:#184B71; --brand-light:#D2EBFF; }
+.car[data-brand] { border-top:4px solid var(--brand-line); }
+.car[data-brand] input { accent-color:var(--brand-color); }
+.car[data-brand] .make { color:var(--brand-color); }
+.car[data-brand] .car-content { background:linear-gradient(180deg,var(--brand-bg),var(--surface) 62%); }
+.car[data-brand]:hover { border-color:var(--brand-color); }
+.car[data-brand]:has(input:checked) { border-color:var(--brand-color); box-shadow:0 0 0 1px var(--brand-color); }
+.car[data-brand]:has(input:checked) .car-selection-text { color:var(--brand-color); background:var(--brand-bg); border-top-color:var(--brand-line); }
+.comparison-table th.compare-vehicle[data-brand] { background:var(--brand-header); border-color:var(--brand-line); }
+.compare-vehicle[data-brand] .compare-brand,.compare-vehicle[data-brand] .compare-version { color:var(--brand-light); }
+.comparison-table .best { background:#DBF3E2 !important; color:#135B34; font-weight:780; box-shadow:inset 3px 0 #268449; }
+.comparison-legend { font-size:12px; margin:0 0 10px; display:flex; align-items:baseline; gap:7px; }
+.comparison-legend::before { content:""; width:11px; height:11px; flex:none; background:#DBF3E2; border-left:3px solid #268449; }
