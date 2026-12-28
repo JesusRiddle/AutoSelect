@@ -305,7 +305,8 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 
 .comparison-table .score-row th,.comparison-table .score-row td { background:#E7EEF5; font-weight:750; border-top:2px solid var(--line); }
 
-.comparison-table [data-favorite] {
+.comparison-table tbody [data-favorite],
+.comparison-table tfoot [data-favorite] {
   background-color:#FFF8E8 !important;
 }
 .comparison-table .best[data-favorite] {
