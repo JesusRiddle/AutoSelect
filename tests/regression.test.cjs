@@ -361,3 +361,20 @@ test("costo-beneficio: render de 11 vehículos y nueve contrastes; fallo de carg
  fail=true;const badCtx=vm.createContext({document:{getElementById:get,createElement:node},fetch:async()=>({ok:false}),Intl,console:{error:e=>errors.push(e)}});vm.runInContext(script,badCtx);
  await new Promise(r=>setImmediate(r));assert.match(rootNode.children[0].textContent,/No se pudo cargar/);assert.equal(errors.length,1);
 });
+
+test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=>{
+ const css=fs.readFileSync(path.join(root,"css/styles.css"),"utf8");
+ const expected={chevrolet:["#087D9C","#E0F2F8"],nissan:["#BB513B","#FCE9E2"],kia:["#7053A2","#EEE8F9"]};
+ function luminance(hex){return hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
+ function contrast(a,b){const aa=luminance(a),bb=luminance(b);return (Math.max(aa,bb)+.05)/(Math.min(aa,bb)+.05);}
+ for(const [brand,[header,bg]] of Object.entries(expected)){
+  const style=css.match(new RegExp('\\[data-brand="'+brand+'"\\] \\{([^}]+)\\}'))[1];
+  const read=key=>style.match(new RegExp('--brand-'+key+':(#[0-9A-Fa-f]{6})'))[1];
+  assert.equal(read("header"),header);assert.equal(read("bg"),bg);
+  assert.ok(contrast(read("light"),header)>=4.5);
+  assert.ok(contrast("#F7FAFC",header)>=4.5);
+  assert.ok(contrast(read("color"),bg)>=4.5);
+ }
+ assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
+ for(const page of ["index.html","analisis.html","historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
+});

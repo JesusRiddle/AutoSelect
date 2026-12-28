@@ -48,7 +48,7 @@ Reauditoría del 27/12/2026: las 11 versiones coinciden con los importes ya regi
 
 ### Ajustes visuales y ventajas por rubro posteriores al paso 16
 
-Por solicitud del usuario, las tarjetas seleccionables y cabeceras de la comparativa usan acentos por marca: Chevrolet dorado, Nissan rojo vino y Kia azul. Las ventajas por fila se destacan en verde con texto reforzado, calculadas de nuevo al modificar selección o marca. Se incluyen empates en ventaja, pero no se marca una fila si todos los datos comparables son iguales. Solo se comparan valores documentados y compatibles; criterios sin ventaja objetiva quedan neutrales. Los rines de aluminio y frenos traseros de disco representan preferencias de equipamiento, no superioridad universal. La página de pros y contras se conserva y no se asignan puntos ni ranking general. Véase [criterios de resaltado](docs/tablas-comparativas.md#ajuste-posterior-al-paso-16).
+Por solicitud del usuario, las tarjetas seleccionables y cabeceras de la comparativa usan acentos por marca: Chevrolet azul turquesa, Nissan coral y Kia violeta. Las ventajas por fila se destacan en verde con texto reforzado, calculadas de nuevo al modificar selección o marca. Se incluyen empates en ventaja, pero no se marca una fila si todos los datos comparables son iguales. Solo se comparan valores documentados y compatibles; criterios sin ventaja objetiva quedan neutrales. Los rines de aluminio y frenos traseros de disco representan preferencias de equipamiento, no superioridad universal. La página de pros y contras se conserva y no se asignan puntos ni ranking general. Véase [criterios de resaltado](docs/tablas-comparativas.md#ajuste-posterior-al-paso-16).
 
 ### Paso 17 completado: costo-beneficio
 
@@ -135,7 +135,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, archivos provisionales por ID y referencias WebP |
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
 | `costo-beneficio.html`, `js/value.js` | Inversión, diferencia frente al precio mínimo y nueve contrastes de versión derivados de evidencia e histórico |
-| `tests/regression.test.cjs` | Dieciséis pruebas automatizadas de regresión |
+| `tests/regression.test.cjs` | Diecisiete pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento

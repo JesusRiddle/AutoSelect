@@ -245,9 +245,9 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 }
 
 /* Diferenciación de marca; verde reservado a ventajas por rubro. */
-[data-brand="chevrolet"] { --brand-color:#80551B; --brand-bg:#FBF2DF; --brand-line:#C29A56; --brand-header:#694415; --brand-light:#F9DEAA; }
-[data-brand="nissan"] { --brand-color:#9B2743; --brand-bg:#FCECF0; --brand-line:#C77A8D; --brand-header:#8E2340; --brand-light:#FAD3DD; }
-[data-brand="kia"] { --brand-color:#175985; --brand-bg:#E9F3FB; --brand-line:#7BAAC9; --brand-header:#184B71; --brand-light:#D2EBFF; }
+[data-brand="chevrolet"] { --brand-color:#076781; --brand-bg:#E0F2F8; --brand-line:#70B8CE; --brand-header:#087D9C; --brand-light:#FFFFFF; }
+[data-brand="nissan"] { --brand-color:#A23F2D; --brand-bg:#FCE9E2; --brand-line:#DA927E; --brand-header:#BB513B; --brand-light:#FFFFFF; }
+[data-brand="kia"] { --brand-color:#63438E; --brand-bg:#EEE8F9; --brand-line:#B19BCD; --brand-header:#7053A2; --brand-light:#FFFFFF; }
 .car[data-brand] { border-top:4px solid var(--brand-line); }
 .car[data-brand] input { accent-color:var(--brand-color); }
 .car[data-brand] .make { color:var(--brand-color); }
