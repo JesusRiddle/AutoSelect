@@ -200,3 +200,51 @@ test("fotografías: cobertura, rutas individuales, alcance y formato local",()=>
  assert.equal(assetPaths.size,11);assert.equal(Object.values(registry.vehicles).filter(p=>p.status==="placeholder").length,11);
  assert.ok([...assetPaths].reduce((n,p)=>n+fs.statSync(path.join(root,p)).size,0)<600000);
 });
+
+const analysisHelpers=require("../js/analysis.js");
+test("análisis: once versiones, ventajas/desventajas y comprobaciones trazables",()=>{
+ const a=json("prospect-analysis"),map=new Map(cars.map(c=>[c.id,c]));
+ assert.ok(analysisHelpers.validAnalysis(a,cars));
+ assert.deepEqual(Object.keys(a.vehicles).sort(),cars.map(c=>c.id).sort());
+ for(const c of cars){
+  const r=a.vehicles[c.id];
+  assert.ok(analysisHelpers.analysisCurrent(r,c,map),c.id);
+  assert.ok(r.advantages.length>=4&&r.disadvantages.length>=3&&r.checks.length>=1);
+  for(const k of ["advantages","disadvantages","checks"]){
+   assert.equal(new Set(r[k].map(p=>p.title)).size,r[k].length);
+   for(const p of r[k]){
+    assert.ok(p.facts.every(f=>!f.key.startsWith("promo")));
+    assert.ok(analysisHelpers.pointCurrent(p,map));
+   }
+  }
+ }
+ const k=a.vehicles["kia-k3-sedan-ex"],peer=by("kia-k3-sedan-lx"),changed=new Map(map);
+ changed.set(peer.id,{...peer,price:peer.price+1});
+ assert.ok(!analysisHelpers.pointCurrent(k.disadvantages[0],changed));
+ assert.ok(!analysisHelpers.analysisCurrent(k,by("kia-k3-sedan-ex"),changed));
+ assert.ok(!analysisHelpers.analysisCurrent(k,{...by("kia-k3-sedan-ex"),year:2028},map));
+ assert.equal(analysisHelpers.validPrice({...peer,priceType:"Crédito"}),false);
+ assert.equal(analysisHelpers.validPrice({...peer,priceType:"Referencia de contado"}),false);
+ for(const page of ["index.html","historico.html","analisis.html"]){
+  const html=fs.readFileSync(path.join(root,page),"utf8");
+  assert.match(html,/href="analisis.html"/);
+ }
+});
+
+test("análisis: render completo de once versiones y 114 puntos",async()=>{
+ const vm=require("node:vm"),map=new Map(),errors=[];
+ const node=tag=>({tag,textContent:"",className:"",children:[],append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},setAttribute(){}});
+ const get=id=>{if(!map.has(id))map.set(id,node("div"));return map.get(id)};
+ const data=json("prospect-analysis");
+ const ctx=vm.createContext({document:{getElementById:get,createElement:node},fetch:async url=>({ok:true,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)}});
+ vm.runInContext(fs.readFileSync(path.join(root,"js/analysis.js"),"utf8"),ctx);
+ await new Promise(r=>setImmediate(r));
+ assert.equal(errors.length,0);
+ const groups=get("analysis").children.filter(n=>n.className==="analysis-group");
+ assert.deepEqual(groups.map(g=>g.children[0].textContent),["Chevrolet","Nissan","Kia"]);
+ const cards=groups.flatMap(g=>g.children.slice(1));
+ assert.equal(cards.length,11);
+ assert.equal(cards.flatMap(c=>c.children[2].children.flatMap(s=>s.children[1].children)).length,92);
+ assert.equal(cards.flatMap(c=>c.children[3].children[1].children).length,22);
+ for(const c of cards)assert.equal(c.children[1].textContent,data.vehicles[c.id].fit);
+});

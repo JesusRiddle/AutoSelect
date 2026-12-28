@@ -1,0 +1,1277 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-27",
+  "vehicles": {
+    "chevrolet-aveo-hb": {
+      "fit": "Prioriza estacionamiento urbano, equipamiento de reversa y conectividad por cable.",
+      "advantages": [
+        {
+          "title": "Carrocería compacta",
+          "detail": "4.170 m de largo: 32 cm menos que el Aveo Sedán; facilita buscar espacio al estacionar.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "length", "value": 4.17, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "length", "value": 4.49, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Estacionamiento asistido",
+          "detail": "Cámara y sensores traseros de fábrica, útiles en maniobras cotidianas.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "reverseCamera", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "reverseSensors", "value": true, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Conectividad y comodidad",
+          "detail": "Pantalla de 8″, Android Auto/CarPlay por cable, USB trasero y aire de control electrónico.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "screenIn", "value": 8, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "androidAuto", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "carplay", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "wirelessAndroidAuto", "value": false, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "wirelessCarplay", "value": false, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "rearUsb", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "airConditioning", "value": "Control electrónico", "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Equipo mecánico",
+          "detail": "Rines de aluminio de 15″ y discos en las cuatro ruedas; seis bolsas de aire y ESC.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "wheelMaterial", "value": "Aluminio", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "wheelDiameterIn", "value": 15, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "frontBrakes", "value": "Disco", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "rearBrakes", "value": "Disco", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "airbags", "value": 6, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "esc", "value": true, "year": 2026, "version": "LT Plus automático"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Motor menos potente",
+          "detail": "98 hp y 105 lb-pie; el Onix ofrece 116 hp y 129 lb-pie. Conviene probar incorporaciones con carga.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "hp", "value": 98, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "torque", "value": 105, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-onix-ls", "key": "hp", "value": 116, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "torque", "value": 129, "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Consumo publicado",
+          "detail": "15.00 km/L en ciudad y 18.20 combinado; ambos menores que los del Onix.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "city", "value": 15, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "combined", "value": 18.2, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-onix-ls", "key": "city", "value": 19.2, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "combined", "value": 23.3, "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Menos espacio de equipaje",
+          "detail": "304 L publicados frente a 475 L del Aveo Sedán; el método de medición no está indicado.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "trunk", "value": 304, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "trunkMethod", "value": null, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "trunk", "value": 475, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "trunkMethod", "value": null, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Sin conexión inalámbrica",
+          "detail": "Para usar Android Auto o CarPlay necesita cable.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "wirelessAndroidAuto", "value": false, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "wirelessCarplay", "value": false, "year": 2026, "version": "LT Plus automático"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Acceso y volante",
+          "detail": "Confirmar encendido por botón, apertura sin llave y ajuste de profundidad en la unidad LT Plus.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "startButton", "value": null, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "keylessAccessMode", "value": null, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "steeringDepth", "value": null, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Equipaje",
+          "detail": "Probar la cajuela con las maletas habituales; no comparar litros con otros métodos.",
+          "facts": [
+            {"id": "chevrolet-aveo-hb", "key": "trunk", "value": 304, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "trunkMethod", "value": null, "year": 2026, "version": "LT Plus automático"}
+          ]
+        }
+      ],
+      "year": 2026,
+      "version": "LT Plus automático"
+    },
+    "chevrolet-aveo-sedan": {
+      "fit": "Prioriza cajuela de sedán sin renunciar a cámara, sensores y conectividad.",
+      "advantages": [
+        {
+          "title": "Equipaje",
+          "detail": "475 L publicados frente a 304 L del Aveo Hatchback, con método no especificado en ambos.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "trunk", "value": 475, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "trunkMethod", "value": null, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "trunk", "value": 304, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "trunkMethod", "value": null, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Maniobras y tecnología",
+          "detail": "Cámara y sensores traseros, pantalla de 8″ con Android Auto/CarPlay por cable.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "reverseCamera", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "reverseSensors", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "screenIn", "value": 8, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "androidAuto", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "carplay", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "wirelessAndroidAuto", "value": false, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "wirelessCarplay", "value": false, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Frenos y rines",
+          "detail": "Discos delanteros y traseros y rines de aluminio 15″.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "frontBrakes", "value": "Disco", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "rearBrakes", "value": "Disco", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "wheelMaterial", "value": "Aluminio", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "wheelDiameterIn", "value": 15, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Comodidad atrás",
+          "detail": "USB trasero y aire acondicionado de control electrónico.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "rearUsb", "value": true, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "airConditioning", "value": "Control electrónico", "year": 2026, "version": "LT Plus automático"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Costo y tamaño vs. hatchback",
+          "detail": "En el registro de precios auditado cuesta $11,300 más y mide 32 cm más; no gana potencia.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "price", "value": 395900, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "length", "value": 4.49, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "hp", "value": 98, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "price", "value": 384600, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "length", "value": 4.17, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "hp", "value": 98, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "priceType", "value": "Contado", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "currency", "value": "MXN", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "priceType", "value": "Contado", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "currency", "value": "MXN", "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Rendimiento menor",
+          "detail": "14.90 km/L ciudad y 18.00 combinado frente a 19.20 y 23.30 del Onix, en pruebas publicadas.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "city", "value": 14.9, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "combined", "value": 18, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-onix-ls", "key": "city", "value": 19.2, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "combined", "value": 23.3, "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Potencia limitada frente al Onix",
+          "detail": "98 hp/105 lb-pie frente a 116 hp/129 lb-pie; probar respuesta con pasajeros.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "hp", "value": 98, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "torque", "value": 105, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-onix-ls", "key": "hp", "value": 116, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "torque", "value": 129, "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Conectividad por cable",
+          "detail": "No hay Android Auto ni CarPlay inalámbricos en esta versión.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "wirelessAndroidAuto", "value": false, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "wirelessCarplay", "value": false, "year": 2026, "version": "LT Plus automático"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Acceso y volante",
+          "detail": "Confirmar arranque por botón, apertura sin llave y ajuste de profundidad.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "startButton", "value": null, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "keylessAccessMode", "value": null, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "steeringDepth", "value": null, "year": 2026, "version": "LT Plus automático"}
+          ]
+        },
+        {
+          "title": "Cajuela",
+          "detail": "Confirmar comodidad de la boca de carga y capacidad útil con equipaje real.",
+          "facts": [
+            {"id": "chevrolet-aveo-sedan", "key": "trunk", "value": 475, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "trunkMethod", "value": null, "year": 2026, "version": "LT Plus automático"}
+          ]
+        }
+      ],
+      "year": 2026,
+      "version": "LT Plus automático"
+    },
+    "chevrolet-onix-ls": {
+      "fit": "Prioriza consumo publicado, respuesta del motor y arranque cómodo sobre multimedia de fábrica.",
+      "advantages": [
+        {
+          "title": "Consumo de laboratorio",
+          "detail": "19.20 km/L en ciudad y 23.30 combinado; la mejor cifra combinada de los 11 registros actuales.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "city", "value": 19.2, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "combined", "value": 23.3, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-aveo-hb", "key": "combined", "value": 18.2, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "combined", "value": 18, "year": 2026, "version": "LT Plus automático"},
+            {"id": "nissan-versa-sense", "key": "combined", "value": 18.77, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-advance", "key": "combined", "value": 18.77, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "combined", "value": 17.7, "year": 2026, "version": "Advance CVT"},
+            {"id": "kia-k3-sedan-l", "key": "combined", "value": 19.16, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-lx", "key": "combined", "value": 19.16, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "combined", "value": 18.46, "year": 2027, "version": "EX TA"},
+            {"id": "kia-sonet-lx", "key": "combined", "value": 18.03, "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Motor turbo",
+          "detail": "116 hp y 129 lb-pie: más potencia y torque que los Aveo y el mayor torque publicado del catálogo.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "engineAspiration", "value": "turbo", "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "hp", "value": 116, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "torque", "value": 129, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-aveo-hb", "key": "hp", "value": 98, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "hp", "value": 98, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "torque", "value": 105, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "torque", "value": 105, "year": 2026, "version": "LT Plus automático"},
+            {"id": "nissan-versa-sense", "key": "torque", "value": 110, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-advance", "key": "torque", "value": 110, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "torque", "value": 112, "year": 2026, "version": "Advance CVT"},
+            {"id": "kia-k3-sedan-l", "key": "torque", "value": 111, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-lx", "key": "torque", "value": 111, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "torque", "value": 111, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "torque", "value": 111, "year": 2027, "version": "EX TA"},
+            {"id": "kia-sonet-lx", "key": "torque", "value": 106, "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Arranque y acceso",
+          "detail": "Botón de encendido y acceso sin llave por manija según ficha; no se atribuye apertura automática por proximidad.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "startButton", "value": true, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "keylessAccessMode", "value": "handle", "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Equipamiento base de seguridad",
+          "detail": "Seis bolsas, ESC, TPMS y OnStar de asistencia; no implica hotspot Wi-Fi.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "airbags", "value": 6, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "esc", "value": true, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "tpms", "value": true, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "onstar", "value": true, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "onstarWifi", "value": false, "year": 2026, "version": "LS automático"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Multimedia básica",
+          "detail": "Sin pantalla táctil, Android Auto ni Apple CarPlay; radio con Bluetooth/USB.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "hasTouchscreen", "value": false, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "androidAuto", "value": false, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "carplay", "value": false, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "bluetooth", "value": true, "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Estacionamiento sin ayudas",
+          "detail": "Sin cámara ni sensores de reversa de fábrica; probar visibilidad y costear accesorios si interesan.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "reverseCamera", "value": false, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "reverseSensors", "value": false, "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Menos comodidad",
+          "detail": "Sin USB trasero ni controles de audio al volante; aire manual.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "rearUsb", "value": false, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "steeringControls", "value": false, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "airConditioning", "value": "Manual", "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Menos equipo de ruedas",
+          "detail": "Rines de acero 15″ y frenos de tambor traseros, frente a aluminio y discos de los Aveo.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "wheelMaterial", "value": "Acero", "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "wheelDiameterIn", "value": 15, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "rearBrakes", "value": "Tambor", "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-aveo-hb", "key": "wheelMaterial", "value": "Aluminio", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "rearBrakes", "value": "Disco", "year": 2026, "version": "LT Plus automático"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Acceso sin llave",
+          "detail": "Probar el desbloqueo por manija; no consta desbloqueo automático al acercarse.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "keylessAccessMode", "value": "handle", "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "proximity", "value": null, "year": 2026, "version": "LS automático"}
+          ]
+        },
+        {
+          "title": "Multimedia adicional",
+          "detail": "Pedir precio, compatibilidad y condiciones de garantía si se instala pantalla/cámara.",
+          "facts": [
+            {"id": "chevrolet-onix-ls", "key": "hasTouchscreen", "value": false, "year": 2026, "version": "LS automático"},
+            {"id": "chevrolet-onix-ls", "key": "reverseCamera", "value": false, "year": 2026, "version": "LS automático"}
+          ]
+        }
+      ],
+      "year": 2026,
+      "version": "LS automático"
+    },
+    "nissan-versa-sense": {
+      "fit": "Prioriza seguridad de asistencia, conectividad inalámbrica y encendido por botón sin subir a Advance.",
+      "advantages": [
+        {
+          "title": "Precio frente a Advance",
+          "detail": "En el catálogo auditado cuesta $37,000 menos, con los mismos 118 hp y 18.77 km/L combinados.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "price", "value": 373990, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "hp", "value": 118, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "combined", "value": 18.77, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-advance", "key": "price", "value": 410990, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "hp", "value": 118, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "combined", "value": 18.77, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-sense", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "currency", "value": "MXN", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-advance", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "currency", "value": "MXN", "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Asistencia de frenado",
+          "detail": "Frenado de emergencia con detección de peatones documentado, seis bolsas y ESC. No sustituye al conductor.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "aeb", "value": true, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "airbags", "value": 6, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "esc", "value": true, "year": 2027, "version": "Sense CVT"}
+          ]
+        },
+        {
+          "title": "Tecnología cotidiana",
+          "detail": "Botón de encendido, pantalla de 9″ y Android Auto/CarPlay inalámbricos.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "startButton", "value": true, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "screenIn", "value": 9, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "wirelessAndroidAuto", "value": true, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "wirelessCarplay", "value": true, "year": 2027, "version": "Sense CVT"}
+          ]
+        },
+        {
+          "title": "Ergonomía y reversa",
+          "detail": "Ajuste de volante en profundidad, sensores de reversa y gasolina regular.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "steeringDepth", "value": true, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "reverseSensors", "value": true, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "fuel", "value": "Gasolina regular", "year": 2027, "version": "Sense CVT"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Sin vista 360°",
+          "detail": "No incluye monitor 360° ni desbloqueo automático al acercarse (Advance sí).",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "camera360", "value": false, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "proximity", "value": false, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-advance", "key": "camera360", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "proximity", "value": true, "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Equipo interior más sencillo",
+          "detail": "Sin USB trasero; aire acondicionado manual.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "rearUsb", "value": false, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "airConditioning", "value": "Manual", "year": 2027, "version": "Sense CVT"}
+          ]
+        },
+        {
+          "title": "Ruedas y frenos",
+          "detail": "Rines de acero 15″ y tambores traseros; no tiene los rines de aluminio 16″ de Advance.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "wheelMaterial", "value": "Acero", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "wheelDiameterIn", "value": 15, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "rearBrakes", "value": "Tambor", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-advance", "key": "wheelMaterial", "value": "Aluminio", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "wheelDiameterIn", "value": 16, "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Tamaño para ciudad",
+          "detail": "4.50 m de largo; ocupa más espacio que Magnite (3.99 m).",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "length", "value": 4.5, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-magnite-advance", "key": "length", "value": 3.99, "year": 2026, "version": "Advance CVT"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Cámara y manija",
+          "detail": "Confirmar cámara independiente de reversa y desbloqueo pasivo por manija; sí están confirmados sensores y botón.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "reverseCamera", "value": null, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "keylessAccessMode", "value": "automatic_no_handle_unknown", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "reverseSensors", "value": true, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "startButton", "value": true, "year": 2027, "version": "Sense CVT"}
+          ]
+        },
+        {
+          "title": "Prueba de manejo",
+          "detail": "Comprobar visibilidad, respuesta CVT y ajuste del volante; la ficha no sustituye la prueba.",
+          "facts": [
+            {"id": "nissan-versa-sense", "key": "transmission", "value": "CVT", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "steeringDepth", "value": true, "year": 2027, "version": "Sense CVT"}
+          ]
+        }
+      ],
+      "year": 2027,
+      "version": "Sense CVT"
+    },
+    "nissan-versa-advance": {
+      "fit": "Prioriza estacionamiento con monitor 360°, acceso por proximidad y conectividad.",
+      "advantages": [
+        {
+          "title": "Acceso cómodo",
+          "detail": "Botón y desbloqueo automático por proximidad documentados.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "startButton", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "proximity", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "keylessAccessMode", "value": "automatic", "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Estacionamiento asistido",
+          "detail": "Monitor 360° y cámara/sensores traseros; útil al maniobrar un sedán de 4.50 m.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "camera360", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "reverseCamera", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "reverseSensors", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "length", "value": 4.5, "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Seguridad y tecnología",
+          "detail": "Frenado de emergencia con detección de peatones, seis bolsas, pantalla 9″ y conexión inalámbrica.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "aeb", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "airbags", "value": 6, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "screenIn", "value": 9, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "wirelessAndroidAuto", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "wirelessCarplay", "value": true, "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Equipo cotidiano",
+          "detail": "Rines aluminio 16″, USB trasero, ajuste de profundidad y gasolina regular.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "wheelMaterial", "value": "Aluminio", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "wheelDiameterIn", "value": 16, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "rearUsb", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "steeringDepth", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "fuel", "value": "Gasolina regular", "year": 2027, "version": "Advance CVT"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Subida de precio",
+          "detail": "Cuesta $37,000 más que Sense con igual motor, potencia y consumo combinado publicados; el salto es de equipamiento.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "price", "value": 410990, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "hp", "value": 118, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "combined", "value": 18.77, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-sense", "key": "price", "value": 373990, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "hp", "value": 118, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "combined", "value": 18.77, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-advance", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "currency", "value": "MXN", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-sense", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "currency", "value": "MXN", "year": 2027, "version": "Sense CVT"}
+          ]
+        },
+        {
+          "title": "Aire acondicionado manual",
+          "detail": "No ofrece control automático como Magnite Advance o Sonet LX.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "airConditioning", "value": "Manual", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "airConditioning", "value": "Automático", "year": 2026, "version": "Advance CVT"},
+            {"id": "kia-sonet-lx", "key": "airConditioning", "value": "Automático", "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Frenos y luces",
+          "detail": "Conserva tambores traseros y no equipa DRL LED; los K3 EX sí tienen discos y DRL LED.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "rearBrakes", "value": "Tambor", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "ledDrl", "value": false, "year": 2027, "version": "Advance CVT"},
+            {"id": "kia-k3-sedan-ex", "key": "rearBrakes", "value": "Disco", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "ledDrl", "value": true, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Sedán largo",
+          "detail": "4.50 m; frente a Magnite, requiere 51 cm adicionales de largo de cajón.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "length", "value": 4.5, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "length", "value": 3.99, "year": 2026, "version": "Advance CVT"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Sistemas de acceso y cámara",
+          "detail": "Revisar funcionamiento real de proximidad, imagen 360° y visibilidad nocturna.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "proximity", "value": true, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "camera360", "value": true, "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Equipaje",
+          "detail": "482 L publicados, sin método especificado; probar volumen útil.",
+          "facts": [
+            {"id": "nissan-versa-advance", "key": "trunk", "value": 482, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "trunkMethod", "value": null, "year": 2027, "version": "Advance CVT"}
+          ]
+        }
+      ],
+      "year": 2027,
+      "version": "Advance CVT"
+    },
+    "nissan-magnite-advance": {
+      "fit": "Prioriza carrocería corta tipo SUV, vista 360° y aire automático; considera combustible.",
+      "advantages": [
+        {
+          "title": "Tamaño urbano",
+          "detail": "3.99 m de largo, 51 cm menos que Versa; altura de 1.57 m.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "length", "value": 3.99, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "height", "value": 1.57, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "length", "value": 4.5, "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Maniobras y acceso",
+          "detail": "Monitor 360°, cámara/sensores traseros, botón de arranque y apertura por proximidad.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "camera360", "value": true, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "reverseCamera", "value": true, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "reverseSensors", "value": true, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "startButton", "value": true, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "proximity", "value": true, "year": 2026, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Comodidad",
+          "detail": "Aire automático, pantalla 8″ y Android Auto/CarPlay inalámbricos.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "airConditioning", "value": "Automático", "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "screenIn", "value": 8, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "wirelessAndroidAuto", "value": true, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "wirelessCarplay", "value": true, "year": 2026, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Equipo y ruedas",
+          "detail": "Rines de aluminio 16″, DRL LED y seis bolsas de aire.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "wheelMaterial", "value": "Aluminio", "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "wheelDiameterIn", "value": 16, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "ledDrl", "value": true, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "airbags", "value": 6, "year": 2026, "version": "Advance CVT"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Combustible premium",
+          "detail": "Manual exige gasolina premium sin plomo, mínimo 91 AKI; Versa usa regular.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "fuel", "value": "Gasolina premium sin plomo (mín. 91 AKI)", "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "fuel", "value": "Gasolina regular", "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Rendimiento y potencia",
+          "detail": "17.70 km/L combinado oficial y 99 hp; Versa Advance publica 18.77 y 118 hp.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "combined", "value": 17.7, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "hp", "value": 99, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "combined", "value": 18.77, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "hp", "value": 118, "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Precio cercano a Versa Advance",
+          "detail": "Solo $2,000 menos según cifras oficiales auditadas; son carrocerías y equipos diferentes.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "price", "value": 408990, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "price", "value": 410990, "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "priceType", "value": "Precio de lista", "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "currency", "value": "MXN", "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "Advance CVT"},
+            {"id": "nissan-versa-advance", "key": "currency", "value": "MXN", "year": 2027, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Frenos traseros de tambor",
+          "detail": "A diferencia de K3 EX y Sonet LX, no equipa discos traseros.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "rearBrakes", "value": "Tambor", "year": 2026, "version": "Advance CVT"},
+            {"id": "kia-k3-sedan-ex", "key": "rearBrakes", "value": "Disco", "year": 2027, "version": "EX TA"},
+            {"id": "kia-sonet-lx", "key": "rearBrakes", "value": "Disco", "year": 2027, "version": "LX IVT"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "ADAS y USB trasero",
+          "detail": "No se confirmó frenado automático de emergencia ni USB trasero para Advance; verificar con ficha exacta.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "aeb", "value": null, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "rearUsb", "value": null, "year": 2026, "version": "Advance CVT"}
+          ]
+        },
+        {
+          "title": "Cajuela y comodidad",
+          "detail": "336 L SAE; no comparar directamente con VDA. Probar acceso y postura.",
+          "facts": [
+            {"id": "nissan-magnite-advance", "key": "trunk", "value": 336, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "trunkMethod", "value": "SAE", "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "height", "value": 1.57, "year": 2026, "version": "Advance CVT"}
+          ]
+        }
+      ],
+      "year": 2026,
+      "version": "Advance CVT"
+    },
+    "kia-k3-sedan-l": {
+      "fit": "Prioriza pagar menos y conservar motor, espacio y conectividad del K3.",
+      "advantages": [
+        {
+          "title": "Ahorro frente a LX",
+          "detail": "El importe de la versión L TA es $37,100 menor que LX en el catálogo auditado.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "price", "value": 335700, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-lx", "key": "price", "value": 372800, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-l", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "currency", "value": "MXN", "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-lx", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "currency", "value": "MXN", "year": 2027, "version": "LX TA"}
+          ]
+        },
+        {
+          "title": "Misma mecánica del sedán EX",
+          "detail": "121 hp y 19.16 km/L combinado publicado, con automática de seis velocidades.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "hp", "value": 121, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "combined", "value": 19.16, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "transmission", "value": "Automática de 6 velocidades", "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-ex", "key": "hp", "value": 121, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "transmission", "value": "Automática de 6 velocidades", "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Cajuela",
+          "detail": "544 L VDA, mismo volumen que LX y EX sedán.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "trunk", "value": 544, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-lx", "key": "trunk", "value": 544, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunk", "value": 544, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Equipamiento esencial",
+          "detail": "Pantalla 8″ con Android Auto/CarPlay inalámbricos, seis bolsas y ESC.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "screenIn", "value": 8, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "wirelessAndroidAuto", "value": true, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "wirelessCarplay", "value": true, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "airbags", "value": 6, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "esc", "value": true, "year": 2027, "version": "L TA"}
+          ]
+        },
+        {
+          "title": "Garantía de fábrica",
+          "detail": "Básica 5 años/100,000 km y tren motriz 7 años/150,000 km, según condiciones.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "warranty", "value": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)", "year": 2027, "version": "L TA"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Estacionamiento básico",
+          "detail": "No trae cámara ni sensores de reversa; tampoco sensores delanteros.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "reverseCamera", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "reverseSensors", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "frontSensors", "value": false, "year": 2027, "version": "L TA"}
+          ]
+        },
+        {
+          "title": "Sin ayudas ADAS de LX",
+          "detail": "Esta versión no trae asistencias de colisión frontal y mantenimiento de carril presentes en LX.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "forwardCollisionAssist", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "laneKeepAssist", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-lx", "key": "forwardCollisionAssist", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "laneKeepAssist", "value": true, "year": 2027, "version": "LX TA"}
+          ]
+        },
+        {
+          "title": "Menos comodidad",
+          "detail": "Sin botón ni llave inteligente; volante sin ajuste de profundidad, sin USB trasero.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "startButton", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "smartKey", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "steeringDepth", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "rearUsb", "value": false, "year": 2027, "version": "L TA"}
+          ]
+        },
+        {
+          "title": "Rines básicos y frenos",
+          "detail": "Acero de 15″; ficha no indica cuatro discos, tambores traseros por referencia secundaria.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "wheelMaterial", "value": "Acero", "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "wheelDiameterIn", "value": 15, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "allWheelDisc", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "rearBrakes", "value": "Tambor", "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "rearBrakesNote", "value": "Tambor (ref.)", "year": 2027, "version": "L TA"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Consumo urbano",
+          "detail": "Kia no publica cifra de ciudad en la ficha citada; no asumir 19.16 km/L en tráfico.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "city", "value": null, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "combined", "value": 19.16, "year": 2027, "version": "L TA"}
+          ]
+        },
+        {
+          "title": "Ergonomía",
+          "detail": "Probar posición del volante, visibilidad al estacionar y apertura de cajuela.",
+          "facts": [
+            {"id": "kia-k3-sedan-l", "key": "steeringDepth", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "reverseCamera", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "trunk", "value": 544, "year": 2027, "version": "L TA"}
+          ]
+        }
+      ],
+      "year": 2027,
+      "version": "L TA"
+    },
+    "kia-k3-sedan-lx": {
+      "fit": "Prioriza asistencia de conducción y cámara, sin pagar por los elementos de comodidad del EX.",
+      "advantages": [
+        {
+          "title": "Asistencias de conducción",
+          "detail": "FCA, mantenimiento y seguimiento de carril, atención del conductor y luces altas automáticas, según ficha.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "forwardCollisionAssist", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "laneKeepAssist", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "laneFollowAssist", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "driverAttention", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "highBeamAssist", "value": true, "year": 2027, "version": "LX TA"}
+          ]
+        },
+        {
+          "title": "Cámara y equipo",
+          "detail": "Cámara de reversa y rines aluminio 15″, dos mejoras frente al L.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "reverseCamera", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "wheelMaterial", "value": "Aluminio", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-l", "key": "reverseCamera", "value": false, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "wheelMaterial", "value": "Acero", "year": 2027, "version": "L TA"}
+          ]
+        },
+        {
+          "title": "Motor y equipaje",
+          "detail": "121 hp, 19.16 km/L combinado y 544 L VDA; conserva lo esencial del EX sedán.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "hp", "value": 121, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "combined", "value": 19.16, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "trunk", "value": 544, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "hp", "value": 121, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunk", "value": 544, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Conectividad y garantía",
+          "detail": "Android Auto/CarPlay inalámbricos; garantía básica 5 años/100,000 km y tren motriz 7 años/150,000 km según condiciones.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "wirelessAndroidAuto", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "wirelessCarplay", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "warranty", "value": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)", "year": 2027, "version": "LX TA"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Aumento frente a L",
+          "detail": "Sube $37,100 en precios auditados sin añadir potencia ni consumo combinado; cambia el equipo.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "price", "value": 372800, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "hp", "value": 121, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "combined", "value": 19.16, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-l", "key": "price", "value": 335700, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "hp", "value": 121, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "combined", "value": 19.16, "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-lx", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "currency", "value": "MXN", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-l", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "L TA"},
+            {"id": "kia-k3-sedan-l", "key": "currency", "value": "MXN", "year": 2027, "version": "L TA"}
+          ]
+        },
+        {
+          "title": "Sin botón ni acceso sin llave",
+          "detail": "No incluye estos elementos, presentes como llave inteligente y botón en EX.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "startButton", "value": false, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "smartKey", "value": false, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "startButton", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "smartKey", "value": true, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Cámara sin sensores",
+          "detail": "No trae sensores delanteros/traseros ni ajuste de volante en profundidad.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "frontSensors", "value": false, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "reverseSensors", "value": false, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "steeringDepth", "value": false, "year": 2027, "version": "LX TA"}
+          ]
+        },
+        {
+          "title": "Frenos y comodidad",
+          "detail": "Sin cuatro discos (tambor trasero por referencia secundaria), aire manual y sin USB trasero.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "allWheelDisc", "value": false, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "rearBrakes", "value": "Tambor", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "rearBrakesNote", "value": "Tambor (ref.)", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "airConditioning", "value": "Manual", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "rearUsb", "value": false, "year": 2027, "version": "LX TA"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Consumo urbano",
+          "detail": "No hay rendimiento de ciudad en la ficha auditada.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "city", "value": null, "year": 2027, "version": "LX TA"}
+          ]
+        },
+        {
+          "title": "Asistencias",
+          "detail": "Probar funcionamiento y alertas de ADAS en la unidad; no inferir alcance de detección de peatones.",
+          "facts": [
+            {"id": "kia-k3-sedan-lx", "key": "adas", "value": true, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "forwardCollisionAssist", "value": true, "year": 2027, "version": "LX TA"}
+          ]
+        }
+      ],
+      "year": 2027,
+      "version": "LX TA"
+    },
+    "kia-k3-sedan-ex": {
+      "fit": "Prioriza el paquete EX con asistencias, botón, luces LED y espacio de sedán.",
+      "advantages": [
+        {
+          "title": "Equipo de comodidad",
+          "detail": "Llave inteligente, encendido por botón y ajuste de profundidad del volante.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "smartKey", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "startButton", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "steeringDepth", "value": true, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Seguridad y luces",
+          "detail": "Cuatro frenos de disco, faros LED, DRL LED y paquete de asistencias FCA/carril/atención.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "allWheelDisc", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "ledHeadlights", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "ledDrl", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "forwardCollisionAssist", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "laneKeepAssist", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "driverAttention", "value": true, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Mecánica y equipaje",
+          "detail": "121 hp, 19.16 km/L combinado y 544 L VDA; mayor volumen VDA que el EX Hatchback (390).",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "hp", "value": 121, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunk", "value": 544, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "trunk", "value": 390, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Tecnología y ruedas",
+          "detail": "Cámara, conexión inalámbrica Android Auto/CarPlay, rines aluminio 16″.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "reverseCamera", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "wirelessAndroidAuto", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "wirelessCarplay", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "wheelMaterial", "value": "Aluminio", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "wheelDiameterIn", "value": 16, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Garantía de fábrica",
+          "detail": "Básica 5 años/100,000 km; tren motriz 7 años/150,000 km según condiciones.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "warranty", "value": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)", "year": 2027, "version": "EX TA"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Precio frente a LX",
+          "detail": "Sube $27,700 en catálogo; no mejora potencia ni consumo combinado.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "price", "value": 400500, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "hp", "value": 121, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "price", "value": 372800, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "hp", "value": 121, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "combined", "value": 19.16, "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "currency", "value": "MXN", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "currency", "value": "MXN", "year": 2027, "version": "LX TA"}
+          ]
+        },
+        {
+          "title": "Estacionamiento",
+          "detail": "Cámara sí, pero sin sensores delanteros ni traseros; mide 4.545 m.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "reverseCamera", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "frontSensors", "value": false, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "reverseSensors", "value": false, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "length", "value": 4.545, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Comodidad interior",
+          "detail": "Aire manual; sin USB trasero ni descansabrazos central según ficha.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "airConditioning", "value": "Manual", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "rearUsb", "value": false, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "centerArmrest", "value": false, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Mayor longitud que EX Hatchback",
+          "detail": "25 cm más largo, por el mismo precio publicado.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "length", "value": 4.545, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "price", "value": 400500, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "length", "value": 4.295, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "price", "value": 400500, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "currency", "value": "MXN", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "currency", "value": "MXN", "year": 2027, "version": "EX TA"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Apertura sin llave",
+          "detail": "Confirmar si abre por manija o por aproximación; el método exacto no está certificado.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "keylessAccessMode", "value": "secondary_method_unknown", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "proximity", "value": null, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Consumo urbano",
+          "detail": "Kia solo documenta combinado; no asumir rendimiento en tráfico.",
+          "facts": [
+            {"id": "kia-k3-sedan-ex", "key": "city", "value": null, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"}
+          ]
+        }
+      ],
+      "year": 2027,
+      "version": "EX TA"
+    },
+    "kia-k3-hatch-ex": {
+      "fit": "Prioriza el equipo EX y una carrocería más corta que el sedán; acepta menos cajuela.",
+      "advantages": [
+        {
+          "title": "Carrocería corta",
+          "detail": "4.295 m, 25 cm menos que K3 Sedán EX, al mismo precio publicado.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "length", "value": 4.295, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "price", "value": 400500, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "length", "value": 4.545, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "price", "value": 400500, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "currency", "value": "MXN", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "currency", "value": "MXN", "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Motor y equipo EX",
+          "detail": "121 hp, automática de seis velocidades, llave inteligente, botón y volante con ajuste de profundidad.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "hp", "value": 121, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "transmission", "value": "Automática de 6 velocidades", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "smartKey", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "startButton", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "steeringDepth", "value": true, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Seguridad y visibilidad",
+          "detail": "Cuatro discos, faros y DRL LED, ayudas de colisión frontal/carril y seis bolsas.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "allWheelDisc", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "ledHeadlights", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "ledDrl", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "forwardCollisionAssist", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "laneKeepAssist", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "airbags", "value": 6, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Conectividad",
+          "detail": "Cámara de reversa, Android Auto/CarPlay inalámbricos, rines aluminio 16″.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "reverseCamera", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "wirelessAndroidAuto", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "wirelessCarplay", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "wheelMaterial", "value": "Aluminio", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "wheelDiameterIn", "value": 16, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Garantía de fábrica",
+          "detail": "Básica 5 años/100,000 km; tren motriz 7 años/150,000 km según condiciones.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "warranty", "value": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)", "year": 2027, "version": "EX TA"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Menos cajuela vs sedán",
+          "detail": "390 L VDA frente a 544 L VDA del EX Sedán: 154 L menos.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "trunk", "value": 390, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunk", "value": 544, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Consumo publicado menor",
+          "detail": "18.46 km/L combinado frente a 19.16 del sedán EX.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "combined", "value": 18.46, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Sin sensores",
+          "detail": "Cámara trasera, pero sin sensores delanteros o traseros de fábrica.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "reverseCamera", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "frontSensors", "value": false, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "reverseSensors", "value": false, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Comodidad interior",
+          "detail": "Aire manual, sin USB trasero ni descansabrazos central según ficha.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "airConditioning", "value": "Manual", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "rearUsb", "value": false, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "centerArmrest", "value": false, "year": 2027, "version": "EX TA"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Acceso y rendimiento urbano",
+          "detail": "Confirmar método de apertura sin llave; no se publica consumo de ciudad.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "keylessAccessMode", "value": "secondary_method_unknown", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "city", "value": null, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Uso real de cajuela",
+          "detail": "Probar acceso con portón y respaldo abatible, sin deducir capacidad con asientos plegados.",
+          "facts": [
+            {"id": "kia-k3-hatch-ex", "key": "trunk", "value": 390, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "rearSplit6040", "value": true, "year": 2027, "version": "EX TA"}
+          ]
+        }
+      ],
+      "year": 2027,
+      "version": "EX TA"
+    },
+    "kia-sonet-lx": {
+      "fit": "Prioriza SUV compacta, aire automático y ayudas de estacionamiento, sin exigir arranque por botón.",
+      "advantages": [
+        {
+          "title": "Carrocería urbana",
+          "detail": "4.110 m de largo y 1.610 m de alto sin rieles; 43.5 cm más corta que K3 Sedán.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "length", "value": 4.11, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "height", "value": 1.61, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-k3-sedan-ex", "key": "length", "value": 4.545, "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Estacionamiento asistido",
+          "detail": "Cámara de reversa y sensores delanteros/traseros documentados.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "reverseCamera", "value": true, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "frontSensors", "value": true, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "reverseSensors", "value": true, "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Comodidad",
+          "detail": "Aire automático, USB trasero y conexión inalámbrica Android Auto/CarPlay.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "airConditioning", "value": "Automático", "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "rearUsb", "value": true, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "wirelessAndroidAuto", "value": true, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "wirelessCarplay", "value": true, "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Ruedas y frenos",
+          "detail": "Aluminio 16″, cuatro discos y seis bolsas de aire.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "wheelMaterial", "value": "Aluminio", "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "wheelDiameterIn", "value": 16, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "allWheelDisc", "value": true, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "airbags", "value": 6, "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Garantía de fábrica",
+          "detail": "Básica 5 años/100,000 km; tren motriz 7 años/150,000 km según condiciones.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "warranty", "value": "Básica: 5 años/100,000 km; tren motriz: 7 años/150,000 km (lo que ocurra primero)", "year": 2027, "version": "LX IVT"}
+          ]
+        }
+      ],
+      "disadvantages": [
+        {
+          "title": "Precio frente al EX",
+          "detail": "Cuesta $11,400 más que K3 EX sedán/hatchback según catálogo; no comparte su paquete ADAS.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "price", "value": 411900, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "adas", "value": false, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-k3-sedan-ex", "key": "price", "value": 400500, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "price", "value": 400500, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "adas", "value": true, "year": 2027, "version": "EX TA"},
+            {"id": "kia-sonet-lx", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "currency", "value": "MXN", "year": 2027, "version": "LX IVT"},
+            {"id": "kia-k3-sedan-ex", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "currency", "value": "MXN", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "priceType", "value": "Precio de lista", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "currency", "value": "MXN", "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Sin llave inteligente",
+          "detail": "No incluye botón, acceso sin llave ni control crucero en LX.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "startButton", "value": false, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "smartKey", "value": false, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "cruiseControl", "value": false, "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Rendimiento y espacio",
+          "detail": "18.03 km/L combinado y 374 L VDA frente a 19.16 y 544 L del K3 Sedán EX.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "combined", "value": 18.03, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "trunk", "value": 374, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "LX IVT"},
+            {"id": "kia-k3-sedan-ex", "key": "combined", "value": 19.16, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunk", "value": 544, "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "trunkMethod", "value": "VDA", "year": 2027, "version": "EX TA"}
+          ]
+        },
+        {
+          "title": "Luces y potencia",
+          "detail": "Faros halógenos, sin DRL LED; 113 hp frente a 121 del EX.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "headlightType", "value": "Halógeno", "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "ledDrl", "value": false, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "hp", "value": 113, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-k3-sedan-ex", "key": "hp", "value": 121, "year": 2027, "version": "EX TA"}
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "title": "Ergonomía y consumo",
+          "detail": "Confirmar ajuste de profundidad del volante; no hay valor urbano publicado.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "steeringDepth", "value": null, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "city", "value": null, "year": 2027, "version": "LX IVT"}
+          ]
+        },
+        {
+          "title": "Altura real",
+          "detail": "Probar posición de manejo y acceso; comprobar accesorios/rieles en la unidad.",
+          "facts": [
+            {"id": "kia-sonet-lx", "key": "height", "value": 1.61, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "heightNote", "value": "1.610 m sin rieles; 1.642 m con rieles, presentados en las versiones superiores. Verificar si la unidad LX lleva accesorios añadidos.", "year": 2027, "version": "LX IVT"}
+          ]
+        }
+      ],
+      "year": 2027,
+      "version": "LX IVT"
+    }
+  }
+}

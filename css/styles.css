@@ -209,3 +209,32 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .vehicle-photo-frame img { display:block; width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; }
 .vehicle-photo-empty { color:var(--muted); font-size:12px; text-align:center; padding:8px; }
 .car .vehicle-photo-caption { position:absolute; bottom:7px; left:8px; max-width:calc(100% - 16px); padding:3px 7px; border-radius:5px; color:var(--ink); background:rgba(255,255,255,.94); font-size:10px; line-height:1.35; }
+
+/* Paso 15: evaluación documental, independiente del comparador y sus filtros. */
+.analysis-context { margin-bottom:20px; font-size:13px; }
+.analysis-group { display:grid; gap:14px; margin-bottom:32px; }
+.analysis-group > h2 { padding-top:8px; }
+.analysis-card { display:grid; gap:16px; scroll-margin-top:16px; }
+.analysis-head { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.analysis-identity .make { font-size:11px; color:var(--muted); font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
+.analysis-identity h3 { font-size:21px; line-height:1.25; margin:3px 0 0; }
+.analysis-metrics { text-align:right; display:grid; gap:2px; }
+.analysis-price { font-size:24px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.analysis-metrics small { color:var(--muted); font-size:12px; }
+.analysis-fit { color:var(--ink); background:var(--bg); border-radius:8px; padding:10px 12px; font-size:14px; }
+.analysis-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.analysis-points h4 { font-size:15px; margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+.analysis-points.advantages h4 { color:var(--success); border-color:var(--accent); }
+.analysis-points.disadvantages h4 { color:var(--danger); border-color:#D7A4AA; }
+.analysis-points ul { margin:0; padding-left:19px; display:grid; gap:10px; }
+.analysis-points li { padding-left:2px; color:var(--ink); }
+.analysis-points li strong { font-size:14px; }
+.analysis-points li p { font-size:13px; line-height:1.5; }
+.analysis-points.checks { border-top:1px solid var(--line); padding-top:12px; }
+.analysis-points.checks h4 { border:0; color:var(--muted); margin-bottom:3px; }
+.analysis-points.checks ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 22px; }
+.analysis-stale { color:var(--danger); }
+@media(max-width:680px) {
+ .analysis-grid,.analysis-points.checks ul { grid-template-columns:1fr; gap:14px; }
+ .analysis-metrics { text-align:left; }
+}

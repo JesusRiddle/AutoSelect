@@ -4,11 +4,12 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 - **Repositorio:** [JesusRiddle/AutoSelect](https://github.com/JesusRiddle/AutoSelect)
 - **Sitio:** [Comparador](https://jesusriddle.github.io/AutoSelect/)
+- **Análisis:** [Pros y contras](https://jesusriddle.github.io/AutoSelect/analisis.html)
 - **Histórico:** [Histórico de precios](https://jesusriddle.github.io/AutoSelect/historico.html)
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **14 de 27 pasos completados (52%). Siguiente: paso 15 — ventajas y desventajas de cada prospecto.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **15 de 27 pasos completados (56%). Siguiente: paso 16 — refinar y auditar precios de contado e histórico.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 - 11 versiones en igualdad de condiciones; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtro por marca, selección persistente, ordenamiento, solo diferencias, CSV.
@@ -36,6 +37,10 @@ Por decisión del usuario, los 11 vehículos forman parte del catálogo sin jera
 
 Se consolidan los controles de marca y ordenamiento en una sola barra, se mantiene el foco de teclado al cambiar de marca y se aclara el número de vehículos seleccionados visibles y de otras marcas. Los enlaces internos permiten ir directamente a la comparativa y volver al catálogo; el histórico facilita navegar al detalle y de regreso. No se agregan filtros, ni se altera la selección persistente, sus reglas, el catálogo o los precios. Véase [Navegación y filtros](docs/navegacion-filtros.md).
 
+### Paso 15 completado: ventajas y desventajas
+
+Página independiente [Pros y contras](analisis.html) para analizar las 11 versiones sin filtros ni ranking. Incluye 114 puntos: ventajas, desventajas y comprobaciones documentales o de agencia, con contexto de uso urbano, comodidad, seguridad, rendimiento, espacio y diferencias de precio por versión. Cada punto enlaza internamente a hechos del catálogo y se marca pendiente de revisar cuando cambian sus datos base. No se modifica la comparativa ni se recotizan vehículos. Véase [Metodología](docs/ventajas-desventajas.md).
+
 ## Plan de trabajo (27 pasos)
 
 | Paso | Objetivo | Estado |
@@ -54,8 +59,8 @@ Se consolidan los controles de marca y ordenamiento en una sola barra, se mantie
 | 12 | Rediseñar tarjetas de vehículos | ✅ Completado |
 | 13 | Refinar tablas comparativas | ✅ Completado |
 | 14 | Mejorar navegación y filtros existentes (sin agregar filtros) | ✅ Completado |
-| **15** | **Ventajas y desventajas de cada prospecto** | ⬜ Siguiente |
-| 16 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ⬜ Pendiente |
+| 15 | Ventajas y desventajas de cada prospecto | ✅ Completado |
+| **16** | **Refinar y auditar precios de contado e histórico (sin financiamiento)** | ⬜ Siguiente |
 | 17 | Análisis costo-beneficio | ⬜ Pendiente |
 | 18 | Costos de combustible y mantenimiento | ⬜ Pendiente |
 | 19 | Sistema de puntuación con criterios acordados | ⬜ Pendiente |
@@ -68,7 +73,7 @@ Se consolidan los controles de marca y ordenamiento en una sola barra, se mantie
 | 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 15.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 16.
 
 ## Catálogo inicial
 
@@ -115,7 +120,8 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/sources.json` | Registro único de enlaces, fuentes y evidencia por ID y característica |
 | `data/price-history.json` | Observaciones fechadas de precios por ID, moneda, modalidad y fuente |
 | `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, archivos provisionales por ID y referencias WebP |
-| `tests/regression.test.cjs` | Nueve pruebas automatizadas de regresión |
+| `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
+| `tests/regression.test.cjs` | Once pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento
@@ -148,6 +154,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Tarjetas de vehículos (12)](docs/tarjetas-vehiculos.md).
 - [Tablas comparativas (13)](docs/tablas-comparativas.md).
 - [Navegación y filtros (14)](docs/navegacion-filtros.md).
+- [Ventajas y desventajas (15)](docs/ventajas-desventajas.md).
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
 
 ### Incertidumbres pendientes
