@@ -260,3 +260,36 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .comparison-table .best { background:#DBF3E2 !important; color:#135B34; font-weight:780; box-shadow:inset 3px 0 #268449; }
 .comparison-legend { font-size:12px; margin:0 0 10px; display:flex; align-items:baseline; gap:7px; }
 .comparison-legend::before { content:""; width:11px; height:11px; flex:none; background:#DBF3E2; border-left:3px solid #268449; }
+
+/* Paso 17: inversión de compra y diferencias verificadas, sin puntuación. */
+.value-section { margin-bottom:30px; }
+.value-section .section-head > a { font-size:13px; font-weight:650; }
+.value-base { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:var(--control-radius); padding:12px 16px; margin-bottom:12px; }
+.value-base > span { color:var(--muted); font-size:13px; font-weight:650; }
+.value-base > strong { font-size:23px; font-variant-numeric:tabular-nums; }
+.value-base > p { font-size:13px; }
+.value-overview table { min-width:650px; }
+.value-overview th,.value-overview td { min-width:105px; max-width:none; font-variant-numeric:tabular-nums; }
+.value-overview tbody th { position:static; min-width:235px; border-left:3px solid var(--line); }
+.value-car-link { color:var(--brand-color,var(--ink)); font-weight:650; text-decoration:underline; text-underline-offset:3px; }
+.value-note { font-size:12px; margin:9px 0 14px; }
+.value-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.value-pair { min-width:0; display:grid; gap:11px; padding:16px; }
+.value-pair h3 { font-size:18px; margin:0; line-height:1.25; }
+.value-pair-prices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.value-pair-price { display:grid; align-content:space-between; gap:5px; padding:11px; background:var(--brand-bg,var(--bg)); border-top:3px solid var(--brand-line,var(--line)); border-radius:6px; }
+.value-pair-price a { font-size:12px; }
+.value-pair-price strong { font-size:19px; font-variant-numeric:tabular-nums; }
+.value-delta { color:var(--ink); font-size:14px; font-weight:700; }
+.value-pair-table table { width:100%; min-width:0; table-layout:fixed; }
+.value-pair-table th,.value-pair-table td { min-width:0; max-width:none; padding:7px 8px; font-size:12px; overflow-wrap:anywhere; }
+.value-pair-table th:first-child { width:39%; }
+.value-pair-table tbody th { position:static; }
+.value-pair-table thead th { white-space:normal; }
+.value-unknown { font-size:12px; color:var(--muted); }
+.value-unknown summary { cursor:pointer; font-weight:650; }
+.value-unknown p { margin-top:6px; }
+@media(max-width:840px) { .value-grid { grid-template-columns:1fr; } }
+@media(max-width:420px) { .value-pair { padding:10px; }.value-pair-price { padding:8px; }.value-pair-price strong { font-size:17px; } }
+.value-difference { display:block; font-size:11px; color:var(--muted); font-weight:650; margin-top:2px; }
+#value-pairs { scroll-margin-top:16px; }

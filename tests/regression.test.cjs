@@ -319,3 +319,45 @@ test("análisis: render completo de once versiones y 114 puntos",async()=>{
  assert.equal(cards.flatMap(c=>c.children[3].children[1].children).length,22);
  for(const c of cards)assert.equal(c.children[1].textContent,data.vehicles[c.id].fit);
 });
+
+const value=require("../js/value.js");
+test("costo-beneficio: precios trazables, base común, nueve contrastes y datos omitidos",()=>{
+ const r=json("sources"),h=json("price-history"),o=value.buildOverview(cars,r,h),pairs=value.pairings(cars,r,h);
+ assert.equal(o.entries.length,11);assert.equal(o.minimum,335700);assert.deepEqual(o.bases.map(e=>e.car.id),["kia-k3-sedan-l"]);
+ assert.equal(o.entries.find(e=>e.car.id==="kia-k3-sedan-ex").extra,64800);
+ assert.equal(o.entries.find(e=>e.car.id==="chevrolet-onix-ls").extra,55600);
+ assert.equal(pairs.length,9);assert.equal(new Set(pairs.flatMap(p=>[p.a.id,p.b.id])).size,11);
+ const get=(a,b)=>pairs.find(p=>p.a.id===a&&p.b.id===b);
+ const lx=get("kia-k3-sedan-l","kia-k3-sedan-lx"),ex=get("kia-k3-sedan-lx","kia-k3-sedan-ex"),versa=get("nissan-versa-sense","nissan-versa-advance"),suv=get("nissan-magnite-advance","kia-sonet-lx");
+ assert.equal(lx.delta,37100);assert.equal(ex.delta,27700);assert.equal(versa.delta,37000);assert.equal(suv.delta,2910);
+ assert.ok(lx.rows.some(x=>x.key==="reverseCamera"&&x.a===false&&x.b===true));
+ assert.ok(ex.rows.some(x=>x.key==="startButton"&&x.a===false&&x.b===true));
+ assert.ok(versa.rows.some(x=>x.key==="rearUsb"&&x.b===true));assert.ok(!versa.rows.some(x=>x.key==="reverseCamera"));
+ assert.ok(!suv.rows.some(x=>x.key==="trunk"));
+ const body=get("kia-k3-sedan-ex","kia-k3-hatch-ex");assert.equal(body.delta,0);assert.ok(body.rows.some(x=>x.key==="trunk"&&x.a===544&&x.b===390));
+ assert.equal(get("chevrolet-aveo-sedan","chevrolet-onix-ls").delta,-4600);
+ assert.equal(get("kia-k3-sedan-lx","nissan-versa-sense").delta,1190);
+ const base=by("kia-k3-sedan-l");
+ for(const c of [{...base,priceType:"Crédito"},{...base,priceType:"Referencia de contado"},{...base,price:base.promoPrice},{...base,price:base.price+1},{...base,year:2028},{...base,currency:"USD"}])assert.equal(value.publishedPrice(c,r,h),null);
+ assert.equal(value.publishedPrice(base,r,{observations:{}}),null);
+ assert.equal(value.buildOverview(cars,{},h).minimum,null);
+ assert.equal(value.buildOverview(cars.map(c=>({...c,priceType:"Crédito"})),r,h).bases.length,0);
+ const dupHistory=structuredClone(h);dupHistory.observations[base.id].push({...dupHistory.observations[base.id][0]});assert.equal(value.publishedPrice(base,r,dupHistory),null);
+ for(const page of ["index.html","historico.html","analisis.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/href="costo-beneficio.html"/);
+});
+test("costo-beneficio: render de 11 vehículos y nueve contrastes; fallo de carga visible",async()=>{
+ const vm=require("node:vm"),map=new Map(),errors=[];
+ const node=tag=>({tag,textContent:"",className:"",children:[],append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},setAttribute(){}});
+ const get=id=>{if(!map.has(id))map.set(id,node("div"));return map.get(id)};
+ let fail=false;
+ const ctx=vm.createContext({document:{getElementById:get,createElement:node},fetch:async url=>({ok:!fail,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)}});
+ const script=fs.readFileSync(path.join(root,"js/value.js"),"utf8");vm.runInContext(script,ctx);
+ await new Promise(r=>setImmediate(r));assert.equal(errors.length,0);
+ const rootNode=get("value-root"),[overview,pairs]=rootNode.children;
+ assert.equal(overview.children[2].children[0].children[1].children.length,11);
+ assert.equal(pairs.children[2].children.length,9);
+ assert.match(pairs.children[2].children[1].children[2].textContent,/−\$4,600/);
+ assert.match(get("value-date").textContent,/27\/12\/2026/);
+ fail=true;const badCtx=vm.createContext({document:{getElementById:get,createElement:node},fetch:async()=>({ok:false}),Intl,console:{error:e=>errors.push(e)}});vm.runInContext(script,badCtx);
+ await new Promise(r=>setImmediate(r));assert.match(rootNode.children[0].textContent,/No se pudo cargar/);assert.equal(errors.length,1);
+});

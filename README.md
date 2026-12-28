@@ -5,11 +5,12 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 - **Repositorio:** [JesusRiddle/AutoSelect](https://github.com/JesusRiddle/AutoSelect)
 - **Sitio:** [Comparador](https://jesusriddle.github.io/AutoSelect/)
 - **Análisis:** [Pros y contras](https://jesusriddle.github.io/AutoSelect/analisis.html)
+- **Costo-beneficio:** [Costo-beneficio](https://jesusriddle.github.io/AutoSelect/costo-beneficio.html)
 - **Histórico:** [Histórico de precios](https://jesusriddle.github.io/AutoSelect/historico.html)
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **16 de 27 pasos completados (59%). Siguiente: paso 17 — análisis costo-beneficio.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **17 de 27 pasos completados (63%). Siguiente: paso 18 — costos de combustible y mantenimiento.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 - 11 versiones en igualdad de condiciones; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtro por marca, selección persistente, ordenamiento, solo diferencias, CSV.
@@ -49,6 +50,10 @@ Reauditoría del 27/12/2026: las 11 versiones coinciden con los importes ya regi
 
 Por solicitud del usuario, las tarjetas seleccionables y cabeceras de la comparativa usan acentos por marca: Chevrolet dorado, Nissan rojo vino y Kia azul. Las ventajas por fila se destacan en verde con texto reforzado, calculadas de nuevo al modificar selección o marca. Se incluyen empates en ventaja, pero no se marca una fila si todos los datos comparables son iguales. Solo se comparan valores documentados y compatibles; criterios sin ventaja objetiva quedan neutrales. Los rines de aluminio y frenos traseros de disco representan preferencias de equipamiento, no superioridad universal. La página de pros y contras se conserva y no se asignan puntos ni ranking general. Véase [criterios de resaltado](docs/tablas-comparativas.md#ajuste-posterior-al-paso-16).
 
+### Paso 17 completado: costo-beneficio
+
+Página [Costo-beneficio](costo-beneficio.html) con las 11 versiones en orden de catálogo, diferencia en MXN frente al menor precio publicado y potencia/rendimiento combinado. Nueve contrastes concretos —versiones de la misma familia, carrocerías y alternativas de precio cercano o rendimiento— muestran qué cambia entre dos opciones, con diferencias de precio, cifras y equipamiento documentado. La base y los contrastes se calculan de los JSON vigentes, no de precios copiados; se excluyen precios sin evidencia e histórico congruentes, datos parciales y métodos incompatibles. No se agregan filtros, ni puntuación, ranking, financiamiento o estimaciones de costos de uso. Véase [metodología](docs/costo-beneficio.md).
+
 ## Plan de trabajo (27 pasos)
 
 | Paso | Objetivo | Estado |
@@ -69,8 +74,8 @@ Por solicitud del usuario, las tarjetas seleccionables y cabeceras de la compara
 | 14 | Mejorar navegación y filtros existentes (sin agregar filtros) | ✅ Completado |
 | 15 | Ventajas y desventajas de cada prospecto | ✅ Completado |
 | 16 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ✅ Completado |
-| **17** | **Análisis costo-beneficio** | ⬜ Siguiente |
-| 18 | Costos de combustible y mantenimiento | ⬜ Pendiente |
+| 17 | Análisis costo-beneficio | ✅ Completado |
+| **18** | **Costos de combustible y mantenimiento** | ⬜ Siguiente |
 | 19 | Sistema de puntuación con criterios acordados | ⬜ Pendiente |
 | 20 | Ranking comparativo | ⬜ Pendiente |
 | 21 | Gestión de favoritos sin excluir vehículos del catálogo | ⬜ Pendiente |
@@ -81,7 +86,7 @@ Por solicitud del usuario, las tarjetas seleccionables y cabeceras de la compara
 | 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 17.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 18.
 
 ## Catálogo inicial
 
@@ -129,7 +134,8 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/price-history.json` | Observaciones fechadas de precios por ID, moneda, modalidad y fuente |
 | `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, archivos provisionales por ID y referencias WebP |
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
-| `tests/regression.test.cjs` | Catorce pruebas automatizadas de regresión |
+| `costo-beneficio.html`, `js/value.js` | Inversión, diferencia frente al precio mínimo y nueve contrastes de versión derivados de evidencia e histórico |
+| `tests/regression.test.cjs` | Dieciséis pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento
@@ -165,6 +171,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Ventajas y desventajas (15)](docs/ventajas-desventajas.md).
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
 - [Auditoría de precios (16)](docs/auditoria-precios.md).
+- [Costo-beneficio (17)](docs/costo-beneficio.md).
 
 ### Incertidumbres pendientes
 
