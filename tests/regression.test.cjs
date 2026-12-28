@@ -62,7 +62,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  const vm=require("node:vm");
  const elements=new Map();
  function node(tag){
-  return {tag,children:[],textContent:"",className:"",checked:false,disabled:false,value:"",setAttribute(){},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},click(){}};
+  return {tag,children:[],textContent:"",className:"",checked:false,disabled:false,value:"",attributes:{},setAttribute(k,v){this.attributes[k]=v},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},click(){}};
  }
  const get=id=>{if(!elements.has(id))elements.set(id,node(id));return elements.get(id)};
  get("sort").value="brand";
@@ -125,14 +125,24 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();csv=await blob.text();
  assert.equal(csv.split("\r\n").length,1+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
- vm.runInContext('state.brand="Kia";render()',ctx);get("none").onclick();
+ const brandButtons=get("brands").children;
+ assert.equal(brandButtons.length,4);
+ assert.equal(brandButtons[0].attributes["aria-pressed"],"true");
+ brandButtons[3].onclick();
+ assert.equal(get("brands").children[3],brandButtons[3]);
+ assert.equal(brandButtons[0].attributes["aria-pressed"],"false");
+ assert.equal(brandButtons[3].attributes["aria-pressed"],"true");
+ assert.equal(get("cars").children.length,5);
+ assert.equal(get("summary").textContent,"5 de 5 visibles seleccionados · 6 en otras marcas");
+ get("none").onclick();
  assert.equal(vm.runInContext("compared().length",ctx),0);assert.equal(get("csv").disabled,true);
  get("cars").children[0].children[0].checked=true;get("cars").children[0].children[0].onchange();
  assert.equal(get("cars").children[0].children.at(-1).textContent,"Seleccionado");
  assert.equal(vm.runInContext("compared().length",ctx),1);assert.equal(get("different").disabled,true);
  assert.equal(vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx),31);
  assert.equal(JSON.parse(saved).length,7);
- vm.runInContext('state.brand="Todas";render()',ctx);
+ brandButtons[0].onclick();
+ assert.equal(get("summary").textContent,"7 de 11 visibles seleccionados");
  assert.equal(vm.runInContext("compared().length",ctx),7);
  assert.ok(stored.has("autoselect-selected-v2"));
  await vm.runInContext("load()",ctx);

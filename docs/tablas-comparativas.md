@@ -15,4 +15,4 @@
 - Nueve pruebas automatizadas de regresión aprobadas: 31 características, 341 valores, filtros, selección y CSV, fuentes y precios, y fotografías. Se verifican las tres líneas de cabecera, la fila final de fuentes por ID y su correspondencia al ordenar y activar Solo diferencias.
 - La auditoría integral de dispositivos sigue reservada para el paso 24.
 
-Siguiente paso: 14 — mejorar navegación y filtros, únicamente por autorización del usuario.
+El paso 14 fue completado posteriormente (véase [Navegación y filtros](navegacion-filtros.md)).

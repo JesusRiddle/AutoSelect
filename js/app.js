@@ -93,7 +93,14 @@ function hasDifference(cars,key){
 function visible(){let cars=state.cars.filter(c=>(state.brand==="Todas"||c.brand===state.brand));const sort=$("sort").value;return cars.sort((a,b)=>sort==="brand"?brands.indexOf(a.brand)-brands.indexOf(b.brand):sort==="price"?(cashPrice(a)??Infinity)-(cashPrice(b)??Infinity):(b[sort]??-Infinity)-(a[sort]??-Infinity));}
 function compared(){return visible().filter(c=>state.selected.has(c.id));}
 function save(){try{localStorage.setItem("autoselect-selected-v2",JSON.stringify([...state.selected]));}catch{}}
-function renderTabs(){const root=$("brands");root.replaceChildren();for(const b of ["Todas",...brands]){const n=el("button","",b);n.type="button";n.setAttribute("aria-pressed",String(b===state.brand));n.onclick=()=>{state.brand=b;render();};root.append(n);}}
+function renderTabs(){
+ const root=$("brands"),options=["Todas",...brands];
+ if(!root.children.length)for(const b of options){
+  const n=el("button","",b);n.type="button";n.onclick=()=>{if(state.brand!==b){state.brand=b;render();}};root.append(n);
+ }
+ // Los botones no se recrean: el foco de teclado permanece en la marca elegida.
+ for(const [i,b] of options.entries())root.children[i].setAttribute("aria-pressed",String(b===state.brand));
+}
 // Las fotografías son independientes de las especificaciones y precios.
 function vehiclePhoto(c){
  const p=state.photos?.vehicles?.[c.id];
@@ -158,7 +165,8 @@ function comparisonSources(cars){
 }
 function renderTable(){
  const cars=compared(),root=$("table"),groups=comparisonGroups(cars);
- root.replaceChildren();$("summary").textContent=cars.length+" vehículos seleccionados visibles";$("different").disabled=cars.length<2;$("csv").disabled=!cars.length||!groups.length;
+ root.replaceChildren();const hidden=state.selected.size-cars.length;
+ $("summary").textContent=cars.length+" de "+visible().length+" visibles seleccionados"+(hidden>0?" · "+hidden+" en otras marcas":"");$("different").disabled=cars.length<2;$("csv").disabled=!cars.length||!groups.length;
  if(!cars.length){root.append(el("div","empty","Selecciona vehículos para comparar."));return;}
  if(!groups.length){root.append(el("div","empty","No hay diferencias confirmadas entre los vehículos seleccionados. Desactiva «Solo diferencias» para ver todas las características."));return;}
  const wrap=el("div","table-wrap");wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Tabla comparativa, desplazamiento horizontal");

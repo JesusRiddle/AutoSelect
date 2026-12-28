@@ -2,7 +2,7 @@
 
 ## Continuidad
 
-Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–13 y ajustes del histórico están completados. El usuario autorizó cerrar el paso 11 con 11 imágenes dummy y proporcionará las fotos definitivas (consultar docs/fotografias.md). El siguiente paso es 14, solo por autorización expresa. Consultar README y docs/tarjetas-vehiculos.md. No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
+Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–14 y ajustes del histórico están completados. El usuario autorizó cerrar el paso 11 con 11 imágenes dummy y proporcionará las fotos definitivas (consultar docs/fotografias.md). El siguiente paso es 15, solo por autorización expresa. Consultar README y docs/navegacion-filtros.md. No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
 
 ## Reglas del proyecto
 
@@ -13,7 +13,7 @@ Lee primero `README.md` y el árbol actual del repositorio. El README es el plan
 - Mantén observaciones auténticas por fecha y modalidad en `data/price-history.json`. Las variaciones requieren dos observaciones comparables; no se recotiza ni automatiza por cuenta propia.
 - Mantén identidad visual existente (azul noche/menta), lenguaje español de México, importes MXN, fechas DD/MM/AAAA en pantalla y YYYY-MM-DD en JSON.
 - Para imágenes, verifica correspondencia con el modelo/año/carrocería y registra su procedencia y autorización; no atribuyas a una versión una imagen ilustrativa sin etiquetarla. No uses imágenes de vehículos que confundan identidades.
-- Las mejoras al diseño no deben eliminar funcionalidad, información esencial o accesibilidad. Prioriza claridad y no agregues contenido ornamental redundante.
+- Las mejoras al diseño no deben eliminar funcionalidad, información esencial o accesibilidad. Prioriza claridad y no agregues contenido ornamental redundante ni nuevos filtros sin autorización del usuario.
 
 ## Verificación y entrega
 

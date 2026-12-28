@@ -8,7 +8,7 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **13 de 27 pasos completados (48%). Siguiente: paso 14 — mejorar navegación y filtros.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **14 de 27 pasos completados (52%). Siguiente: paso 15 — ventajas y desventajas de cada prospecto.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 - 11 versiones en igualdad de condiciones; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtro por marca, selección persistente, ordenamiento, solo diferencias, CSV.
@@ -26,11 +26,15 @@ El paso 12 reorganiza las tarjetas con imagen superior, marca/año, modelo y ver
 
 ### Paso 13 completado: tablas comparativas compactas
 
-Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versión en tres líneas); sus anchos intrínsecos determinan las columnas, con el texto largo del contenido adaptado sin ocultarlo. La última fila «Documentación» conserva los enlaces de cada vehículo, incluida la galería oficial cuando procede; no cuenta como característica ni se exporta al CSV. Se conservan las 31 filas, orden de vehículos, diferencias, modalidades de precio y primera columna fija durante el desplazamiento horizontal. Véase [Tablas comparativas](docs/tablas-comparativas.md). No avanzar al paso 14 sin autorización.
+Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versión en tres líneas); sus anchos intrínsecos determinan las columnas, con el texto largo del contenido adaptado sin ocultarlo. La última fila «Documentación» conserva los enlaces de cada vehículo, incluida la galería oficial cuando procede; no cuenta como característica ni se exporta al CSV. Se conservan las 31 filas, orden de vehículos, diferencias, modalidades de precio y primera columna fija durante el desplazamiento horizontal. Véase [Tablas comparativas](docs/tablas-comparativas.md).
 
 ### Ajuste de catálogo posterior al paso 13
 
 Por decisión del usuario, los 11 vehículos forman parte del catálogo sin jerarquías ni exclusiones. Se retiró el filtro y el atributo de clasificación de los tres JSON. La selección inicial abarca los 11; se usa una nueva clave de almacenamiento para reiniciar una vez la selección anterior y conservar las selecciones posteriores. El paso 21 conserva solo la gestión de favoritos, sin excluir modelos del catálogo. Los precios, fichas, histórico e IDs no cambian.
+
+### Paso 14 completado: navegación y filtros existentes
+
+Se consolidan los controles de marca y ordenamiento en una sola barra, se mantiene el foco de teclado al cambiar de marca y se aclara el número de vehículos seleccionados visibles y de otras marcas. Los enlaces internos permiten ir directamente a la comparativa y volver al catálogo; el histórico facilita navegar al detalle y de regreso. No se agregan filtros, ni se altera la selección persistente, sus reglas, el catálogo o los precios. Véase [Navegación y filtros](docs/navegacion-filtros.md).
 
 ## Plan de trabajo (27 pasos)
 
@@ -49,8 +53,8 @@ Por decisión del usuario, los 11 vehículos forman parte del catálogo sin jera
 | 11 | Incorporar fotografías de los vehículos | ✅ Completado (dummy; fotos definitivas por el usuario) |
 | 12 | Rediseñar tarjetas de vehículos | ✅ Completado |
 | 13 | Refinar tablas comparativas | ✅ Completado |
-| **14** | **Mejorar navegación y filtros** | ⬜ Siguiente |
-| 15 | Ventajas y desventajas de cada prospecto | ⬜ Pendiente |
+| 14 | Mejorar navegación y filtros existentes (sin agregar filtros) | ✅ Completado |
+| **15** | **Ventajas y desventajas de cada prospecto** | ⬜ Siguiente |
 | 16 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ⬜ Pendiente |
 | 17 | Análisis costo-beneficio | ⬜ Pendiente |
 | 18 | Costos de combustible y mantenimiento | ⬜ Pendiente |
@@ -64,7 +68,7 @@ Por decisión del usuario, los 11 vehículos forman parte del catálogo sin jera
 | 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente sigue siendo el 14.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 15.
 
 ## Catálogo inicial
 
@@ -94,6 +98,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - Diferenciar apertura por manija, proximidad automática y encendido por botón; conectividad cableada/inalámbrica; métodos VDA y SAE de medición de cajuela. No inferir equipamiento ni comparar volúmenes con métodos incompatibles como si fueran equivalentes.
 - La página «Fuentes y fechas» fue retirada a petición del usuario. Se conserva `data/sources.json` como respaldo documental y los dos enlaces útiles por columna. `fuentes.html` solo redirige al histórico.
 - El histórico contiene observaciones verificadas, nunca registros inventados. No mezclar modalidad de lista, referencia histórica o contado publicado al calcular variaciones. No iniciar automatizaciones o recotizaciones sin petición del usuario.
+- No agregar filtros sin autorización; mantener marca, ordenamiento, selección y «Solo diferencias».
 - Mantener los 11 IDs originales; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; informar hallazgos o inconsistencias, implementar correcciones y verificar antes de pedir avanzar al siguiente.
 
 ## Archivos y arquitectura
@@ -142,6 +147,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Fotografías (11)](docs/fotografias.md) — rutas de sustitución, créditos y referencias.
 - [Tarjetas de vehículos (12)](docs/tarjetas-vehiculos.md).
 - [Tablas comparativas (13)](docs/tablas-comparativas.md).
+- [Navegación y filtros (14)](docs/navegacion-filtros.md).
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
 
 ### Incertidumbres pendientes

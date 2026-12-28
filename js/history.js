@@ -44,7 +44,7 @@ if(typeof module!=="undefined"&&module.exports){
  function populate(){const old=car.value;car.replaceChildren(el("option","","Todos los vehículos"));car.firstChild.value="";for(const c of lookup()){const op=el("option","",carName(c));op.value=c.id;car.append(op);}car.value=lookup().some(c=>c.id===old)?old:"";}
  function table(cols,cls){const wrap=el("div","table-wrap "+cls);wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",cls==="history-records"?"Registros de precio":"Resumen del histórico");const t=el("table"),h=el("thead"),row=el("tr");for(const s of cols){const th=el("th","",s);th.scope="col";row.append(th);}h.append(row);const body=el("tbody");t.append(h,body);wrap.append(t);return {wrap,body};}
  function appendTextCell(row,text,extra){const td=el("td","",text);if(extra)td.append(el("small","history-meta",extra));row.append(td);return td;}
- function selectCar(c){car.value=c.id;render();detail.scrollIntoView({block:"start",behavior:"instant"});}
+ function selectCar(c){car.value=c.id;render();const heading=$("history-detail-title");heading.focus({preventScroll:true});heading.scrollIntoView({block:"start",behavior:"instant"});}
  function renderSummary(){
   const list=lookup().filter(c=>!car.value||c.id===car.value);summaryRoot.replaceChildren();
   $("history-count").textContent=list.length+" vehículo"+(list.length===1?"":"s");
