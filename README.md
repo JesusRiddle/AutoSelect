@@ -19,11 +19,11 @@ AutoSelect existe para que el usuario y su familia comparen los autos selecciona
 
 ## Estado y punto de continuación
 
-**Actualización:** 28/12/2026. **25 de 27 etapas resueltas (93%).** 24 completadas y una omitida por decisión del usuario. Paso 25 verificado en Chromium.
+**Actualización:** 28/12/2026. **26 de 27 etapas resueltas (96%).** 25 completadas y una omitida por decisión del usuario. [Guía rápida del catálogo](#mantenimiento-del-catálogo).
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El paso 18 se simplificó por petición expresa: se retiró el simulador de costos y los servicios documentados se integraron en las fichas de Pros y contras. La antigua URL solo redirige. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. Los pasos 24 y 25 están verificados. El paso 26 requiere aprobación previa del alcance.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El paso 18 se simplificó por petición expresa: se retiró el simulador de costos y los servicios documentados se integraron en las fichas de Pros y contras. La antigua URL solo redirige. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. Los pasos 24 y 25 están verificados. El paso 26 documenta el catálogo y adapta las pruebas a sus cambios. El paso 27 requiere aprobación previa del alcance.
 
 ### Resumen operativo
 
@@ -102,6 +102,10 @@ El 28/12/2026 se probaron las cuatro páginas descargadas de GitHub Pages (revis
 - Pasaron las 25 pruebas de regresión. Se comprobaron selección, persistencia de favoritos, filtros por marca, ordenamiento, diferencias y conteo de ventajas. Los ocho CSV descargados coincidieron con las filas visibles y sus puntos.
 - Se revisaron las 11 fichas con servicios, la redirección anterior, el desglose de costo-beneficio y los filtros del histórico. Los 15 destinos internos con ancla existen. Las 39 URL externas devolvieron HTTP 200, sin validar de nuevo precios ni vigencia del contenido.
 
+### Paso 26 — Mantenimiento del catálogo
+
+Las 25 pruebas calculan los totales a partir del catálogo. En copias temporales se probó retirar cada una de las 11 versiones por separado, agregar una por marca y cambiar el precio mínimo. Una discrepancia intencional de $1 entre catálogo e histórico hizo fallar la validación. Los datos publicados no cambiaron.
+
 ## Plan de trabajo (27 pasos)
 
 | Paso | Objetivo | Estado |
@@ -131,10 +135,10 @@ El 28/12/2026 se probaron las cuatro páginas descargadas de GitHub Pages (revis
 | 23 | Validación simple de los JSON existentes, sin sobreingeniería | ✅ Completado |
 | **24** | **Adaptación responsive de la tabla principal (móvil, tablet, escritorio)** | ✅ Completado |
 | 25 | Pruebas funcionales y visuales de lo existente | ✅ Completado |
-| 26 | Documentación sencilla para agregar, eliminar y actualizar vehículos | ⬜ Pendiente |
+| 26 | Documentación sencilla para agregar, eliminar y actualizar vehículos | ✅ Completado |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y los pasos 23 a 25 están completos. El 26 requiere aprobación previa.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y los pasos 23 a 26 están completos. El 27 requiere aprobación previa.
 
 ## Catálogo inicial
 
@@ -166,7 +170,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - El histórico contiene observaciones verificadas, nunca registros inventados. No mezclar modalidad de lista, referencia histórica o contado publicado al calcular variaciones. No iniciar automatizaciones o recotizaciones sin petición del usuario.
 - No agregar filtros sin autorización; mantener marca, ordenamiento, selección y «Solo diferencias».
 - Conservar las cuatro páginas públicas: comparador, pros y contras (incluye servicios documentados), costo-beneficio e histórico. Las ventajas por rubro se marcan en verde (empates incluidos cuando hay diferencias documentadas); ningún ganador por campos sin criterio objetivo o datos incompatibles. Mantener la paleta aprobada y el diseño compacto.
-- Mantener los 11 IDs originales; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; pedir aprobación expresa del alcance antes de cada implementación, informar hallazgos, verificar cambios y no avanzar sin autorización.
+- Conservar el ID de cada versión mientras se actualiza; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; pedir aprobación expresa del alcance antes de cada implementación, informar hallazgos, verificar cambios y no avanzar sin autorización.
 
 ## Archivos y arquitectura
 
@@ -194,16 +198,27 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - Selecciona marca, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones. Marca estrellas y usa «Comparar favoritos» para reemplazar la selección por tus favoritos de todas las marcas.
 - En la última fila «Documentación» de cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
 - Para ejecutar localmente: `python -m http.server 8000` y abrir `http://localhost:8000/`. No abrir directamente mediante `file://`.
-- Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, exclusión de créditos, 114 puntos de análisis, nueve contrastes costo-beneficio, paleta y contraste de lectura y fallos de carga.
+- Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen todas las celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, exclusión de créditos, los puntos de análisis, los contrastes activos de costo-beneficio, paleta y contraste de lectura y fallos de carga.
 
-### Actualización de precios y especificaciones
+### Mantenimiento del catálogo
 
-1. Identificar la misma versión, año-modelo y moneda; verificar el campo de precio de contado publicado o lista oficial. No mezclar datos de versiones distintas.
-2. Actualizar los valores y sus fechas en el JSON de marca, y sus registros de evidencia asociados en `data/sources.json`. Diferenciar fecha de evidencia y fecha de acceso; reutilizar identificadores de fuente siempre que corresponda.
-3. Para precio, usar `price` numérico en MXN, `priceType` (`Contado`, `Precio de lista` o `Referencia de contado`) y `priceCheckedAt`. No usar `promo*` para ninguna vista nueva: esos campos solo son antecedentes de auditoría histórica.
-4. Añadir una observación fechada real al ID del vehículo en `data/price-history.json`; no borrar ni reconstruir observaciones previas. Si se vuelve a comprobar el mismo día, actualizar la observación de ese día, preservando los cambios en Git. Si no cambia ningún valor ni la fecha, no duplicar la observación. Revisar cualquier análisis afectado antes de actualizar sus hechos de respaldo.
-5. Los precios y dimensiones no incluyen unidades en el JSON; las unidades se definen en las etiquetas de la comparativa. Una característica nueva requiere su clave en el catálogo y, si debe mostrarse, acuerdo del usuario y actualización de `data/comparison-fields.json`.
-6. Ejecutar pruebas, revisar diff y publicar sin sobrescribir cambios ajenos. GitHub Pages usa `main` y raíz del repositorio. Verificar estado del despliegue y, cuando sea posible, funcionalidad real; no presentar un commit como despliegue confirmado si sigue en espera.
+Para una marca existente, empieza en `data/chevrolet.json`, `data/nissan.json` o `data/kia.json`. Busca la versión por su `id` y actualiza `updatedAt` con la fecha real en formato `YYYY-MM-DD`.
+
+**Agregar.** Copia la estructura de un objeto de `vehicles`, asigna un ID único como `marca-modelo-version` y sustituye los datos por los de la versión verificada. No heredes precios, promociones ni equipo sin confirmar. Usa el mismo ID en estos cinco archivos de `data/`.
+
+| Archivo | Qué registrar |
+|---|---|
+| `sources.json` | En `vehicles`, vincula ficha técnica, precio y evidencia de las 31 características. Reutiliza fuentes existentes y marca lo pendiente. |
+| `price-history.json` | En `observations`, agrega la primera observación real con fecha, importe, moneda, modalidad, ID y URL de la fuente. |
+| `vehicle-photos.json` | En `vehicles`, registra la foto autorizada o usa `pending` con motivo y galería oficial. [Guía de fotos](docs/fotografias.md). |
+| `prospect-analysis.json` | En `vehicles`, incluye el resumen, al menos 4 ventajas, 3 desventajas y 1 comprobación. Verifica cada dato de respaldo en `facts`. |
+| `maintenance.json` | En `vehicles`, enlaza el perfil aplicable. Si faltan tarifas, usa un perfil `pending` con la fuente oficial y sin importes inventados. |
+
+**Eliminar.** Quita el objeto de la marca y su ID de los cinco archivos. Busca también ese ID en los `facts` de otros autos y revisa los textos que lo citan. Retira el perfil de servicio y la imagen local solo si nadie más los usa. El historial anterior queda en Git. Los contrastes de costo-beneficio que pierden un vehículo se ocultan automáticamente.
+
+**Actualizar.** Conserva el ID. Cambia la característica en el archivo de marca y su evidencia en `sources.json`, revisa las fichas que la citan y ajusta los datos derivados, como `range` si cambia el rendimiento. Para precio, usa `price` en MXN sin símbolos, `priceType` con valor `Contado` o `Precio de lista` y `priceCheckedAt`. Sincroniza la fecha y fuente en `sources.json` y añade la observación en `price-history.json`. Si ya existe una del mismo día, corrígela sin duplicarla. Conserva las anteriores.
+
+**Comprobar.** Ejecuta `node --test tests/regression.test.cjs`. Revisa la tabla, Pros y contras y el histórico antes de publicar en `main`. Si una selección guardada oculta el auto nuevo, elige «Todas» y «Seleccionar visibles». Verifica el despliegue en GitHub Pages.
 
 ## Documentación
 
