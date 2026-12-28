@@ -90,8 +90,11 @@ function hasDifference(cars,key){
  if(key==="rearBrakes")return new Set(cars.filter(c=>!c.rearBrakesNote).map(c=>c.rearBrakes).filter(v=>!missing(v))).size>1;
  return new Set(cars.map(c=>comparisonValue(c,key)).filter(v=>!missing(v))).size>1;
 }
-function visible(){let cars=state.cars.filter(c=>(state.brand==="Todas"||c.brand===state.brand));const sort=$("sort").value;return cars.sort((a,b)=>sort==="brand"?brands.indexOf(a.brand)-brands.indexOf(b.brand):sort==="price"?(cashPrice(a)??Infinity)-(cashPrice(b)??Infinity):(b[sort]??-Infinity)-(a[sort]??-Infinity));}
-function compared(){return visible().filter(c=>state.selected.has(c.id));}
+function visible(){let cars=state.cars.filter(c=>(state.brand==="Todas"||c.brand===state.brand));const sort=$("sort").value;return cars.sort((a,b)=>["brand","ranking"].includes(sort)?brands.indexOf(a.brand)-brands.indexOf(b.brand):sort==="price"?(cashPrice(a)??Infinity)-(cashPrice(b)??Infinity):(b[sort]??-Infinity)-(a[sort]??-Infinity));}
+function compared(){
+ const cars=visible().filter(c=>state.selected.has(c.id));
+ return $("sort").value==="ranking"?rankByPoints(cars,comparisonGroups(cars),state.sources):cars;
+}
 function save(){try{localStorage.setItem("autoselect-selected-v2",JSON.stringify([...state.selected]));}catch{}}
 function renderTabs(){
  const root=$("brands"),options=["Todas",...brands];
@@ -140,7 +143,7 @@ function renderCars(){
   label.append(checkbox,renderVehiclePhoto(c),content,selectText);root.append(label);
  }
 }
-// Ventajas por rubro, no puntuación agregada. Se excluyen datos no documentados.
+// Ventajas por rubro. Se excluyen datos no documentados.
 const binaryAdvantages=new Set(["startButton","reverseCamera","reverseSensors","steeringControls","steeringHeight","steeringDepth","centerArmrest","rearUsb","powerMirrors","ledDrl","tpms","esc"]);
 function advantageValue(c,key){
  if(binaryAdvantages.has(key))return typeof c[key]==="boolean"?Number(c[key]):null;
@@ -177,6 +180,17 @@ function advantagePoints(cars,groups,registry){
  const counts=new Map(cars.map(c=>[c.id,0]));
  for(const [,rows] of groups)for(const [key] of rows)for(const id of bestCells(cars,key,registry).keys())counts.set(id,counts.get(id)+1);
  return cars.map(c=>counts.get(c.id));
+}
+function rankByPoints(cars,groups,registry){
+ const points=advantagePoints(cars,groups,registry);
+ return cars.map((car,i)=>({car,points:points[i]})).sort((a,b)=>(b.points??-1)-(a.points??-1)).map(x=>x.car);
+}
+function scoreText(points,index,ranking){
+ const value=points[index];
+ if(value===null)return "—";
+ if(!ranking||points.length<2||!points.some(n=>n>0))return String(value);
+ // Ranking de competición: 1, 1, 3. El empate no se rompe con otro criterio.
+ return value+" · "+(1+points.findIndex(n=>n===value))+".º";
 }
 function comparisonGroups(cars){return state.fields.map(([group,fields])=>[group,fields.filter(([key])=>cars.length<2||!$("different").checked||hasDifference(cars,key))]).filter(([,rows])=>rows.length);}
 function vehicleSourceLink(c,kind,text){const rec=state.sources?.vehicles?.[c.id],id=kind==="technical"?rec?.technicalSourceId:rec?.priceSourceId,s=state.sources?.sources?.[id];if(!s||typeof s.url!=="string"||!/^https:\/\//i.test(s.url))return null;const link=el("a","column-link",text);link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",text+" de "+c.brand+" "+c.model+" "+c.version+" "+c.year);return link;}
@@ -228,12 +242,13 @@ function renderTable(){
    tbody.append(tr);
   }
  }
- const score=el("tr","score-row"),scoreLabel=el("th","","Puntos (ventajas verdes)");scoreLabel.scope="row";scoreLabel.title="Un punto por celda verde; empates cuentan. No es una evaluación ponderada.";score.append(scoreLabel);
- for(const points of advantagePoints(cars,groups,state.sources))score.append(el("td",points===null?"missing":"",points===null?"—":String(points)));
+ const ranking=$("sort").value==="ranking",score=el("tr","score-row"),scoreLabel=el("th","",ranking?"Puntos · puesto":"Puntos (ventajas verdes)");scoreLabel.scope="row";scoreLabel.title="Un punto por celda verde; empates cuentan. En modo ranking, el puesto se indica junto a los puntos. No es una evaluación ponderada.";score.append(scoreLabel);
+  const points=advantagePoints(cars,groups,state.sources);
+ for(const [i,value] of points.entries())score.append(el("td",value===null?"missing":"",scoreText(points,i,ranking)));
  tbody.append(score);
  table.append(tbody,comparisonSources(cars));wrap.append(table);root.append(wrap);
 }
 function render(){renderTabs();renderCars();renderTable();}
-function exportCsv(){const cars=compared(),groups=comparisonGroups(cars);if(!cars.length||!groups.length)return;const rows=[["Categoría","Característica",...cars.map(c=>c.brand+" "+c.model+" "+c.version+" "+c.year)]];for(const [group,fields] of groups){for(const [key,label,fmt] of fields){rows.push([group,label,...cars.map(c=>cellText(c,key,fmt))]);}}rows.push(["Resumen","Puntos (ventajas verdes)",...advantagePoints(cars,groups,state.sources).map(n=>n===null?"—":n)]);const quote=v=>{let s=String(v);if(/^\s*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const csv="\uFEFF"+rows.map(r=>r.map(quote).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=el("a");a.href=url;a.download="autoselect-comparativa.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportCsv(){const cars=compared(),groups=comparisonGroups(cars);if(!cars.length||!groups.length)return;const rows=[["Categoría","Característica",...cars.map(c=>c.brand+" "+c.model+" "+c.version+" "+c.year)]];for(const [group,fields] of groups){for(const [key,label,fmt] of fields){rows.push([group,label,...cars.map(c=>cellText(c,key,fmt))]);}}const points=advantagePoints(cars,groups,state.sources);rows.push(["Resumen",$("sort").value==="ranking"?"Puntos · puesto":"Puntos (ventajas verdes)",...points.map((_,i)=>scoreText(points,i,$("sort").value==="ranking"))]);const quote=v=>{let s=String(v);if(/^\s*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const csv="\uFEFF"+rows.map(r=>r.map(quote).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=el("a");a.href=url;a.download="autoselect-comparativa.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function load(){try{const read=name=>fetch("data/"+name+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(name);return r.json();});const [fields,registry,photos,...datasets]=await Promise.all([read("comparison-fields"),read("sources").catch(()=>null),read("vehicle-photos").catch(()=>null),...brands.map(b=>read(b.toLowerCase()))]);state.sources=registry?.schemaVersion===1?registry:null;state.photos=photos?.schemaVersion===1?photos:null;if(!Array.isArray(fields)||datasets.some((d,i)=>d.schemaVersion!==2||!Array.isArray(d.vehicles)||d.vehicles.some(c=>c.brand!==brands[i]||typeof c.id!=="string"||!c.id)))throw new Error("Datos incompatibles");state.fields=fields;state.cars=datasets.flatMap(d=>d.vehicles);const ids=new Set(state.cars.map(c=>c.id));if(ids.size!==state.cars.length)throw new Error("IDs duplicados");state.selected=new Set(state.cars.map(c=>c.id));try{const saved=JSON.parse(localStorage.getItem("autoselect-selected-v2"));if(Array.isArray(saved)&&saved.every(id=>typeof id==="string"))state.selected=new Set(saved.filter(id=>ids.has(id)));}catch{}const dates=datasets.map(d=>d.updatedAt).filter(d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort(),formatDate=d=>d.split("-").reverse().join("/");$("date").textContent=dates.length===datasets.length?"Datos: "+formatDate(dates[0])+(dates[0]!==dates.at(-1)?" – "+formatDate(dates.at(-1)):""):"Fecha de datos pendiente";state.loading=false;for(const id of ["all","none","sort"])$(id).disabled=false;render();}catch(e){$("csv").disabled=true;$("different").disabled=true;$("table").replaceChildren(el("div","empty","No se pudieron cargar o validar los datos. Recarga la página; si persiste, revisa los JSON del repositorio. No abras el HTML directamente."));console.error(e);}}
 $("sort").onchange=render;$("different").onchange=renderTable;$("all").onclick=()=>{visible().forEach(c=>state.selected.add(c.id));save();render();};$("none").onclick=()=>{visible().forEach(c=>state.selected.delete(c.id));save();render();};$("csv").onclick=exportCsv;load();

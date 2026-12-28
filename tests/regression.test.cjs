@@ -9,7 +9,7 @@ const datasets = brands.map(json);
 const cars = datasets.flatMap(d=>d.vehicles);
 const fields = json("comparison-fields").flatMap(([,r])=>r);
 const source = fs.readFileSync(path.join(root,"js/app.js"),"utf8");
-const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestCells,advantagePoints};")({});
+const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestCells,advantagePoints,rankByPoints,scoreText};")({});
 const by = id=>cars.find(c=>c.id===id);
 test("catálogo: 11 versiones, 31 filas, IDs únicos",()=>{
  assert.equal(cars.length,11);assert.ok(cars.every(c=>!("finalist" in c)));
@@ -126,9 +126,9 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
    assert.ok(links.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
   }
   assert.equal(body.children.filter(n=>!["group","score-row"].includes(n.className)).length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
-  const score=body.children.at(-1);assert.equal(score.className,"score-row");assert.equal(score.children[0].textContent,"Puntos (ventajas verdes)");
+  const score=body.children.at(-1);assert.equal(score.className,"score-row");assert.equal(score.children[0].textContent,get("sort").value==="ranking"?"Puntos · puesto":"Puntos (ventajas verdes)");
   assert.equal(score.children.length,comparedCars.length+1);
-  for(const [i] of comparedCars.entries())assert.equal(Number(score.children[i+1].textContent),body.children.filter(tr=>tr.className!=="group"&&tr.className!=="score-row"&&tr.children[i+1]?.className.includes("best")).length);
+  for(const [i] of comparedCars.entries())assert.equal(Number(score.children[i+1].textContent.split(" · ")[0]),body.children.filter(tr=>tr.className!=="group"&&tr.className!=="score-row"&&tr.children[i+1]?.className.includes("best")).length);
 
  };
  checkTable(cars);
@@ -146,7 +146,18 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.deepEqual(winningCells("Precio (MXN)",[...cars].sort((a,b)=>a.price-b.price)),["kia-k3-sedan-l"]);
  get("csv").onclick();let csv=await blob.text();
  assert.equal(csv.split("\r\n").length,33);assert.match(csv,/\$384,600/);assert.doesNotMatch(csv,/lista oficial|contado publicado/i);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);assert.match(csv,/Puntos \(ventajas verdes\)/);
+ get("sort").value="ranking";get("sort").onchange();
+ const ranked=fn.rankByPoints(cars,json("comparison-fields"),json("sources"));
+ checkTable(ranked);
+ assert.deepEqual(Array.from(vm.runInContext("compared().map(c=>c.id)",ctx)),ranked.map(c=>c.id));
+ const rankRow=getTable().children[1].children.at(-1).children.slice(1);
+ assert.deepEqual(rankRow.slice(0,4).map(td=>td.textContent),["10 · 1.º","10 · 1.º","10 · 1.º","9 · 4.º"]);
+ assert.deepEqual(get("cars").children.map(card=>card.children[0].attributes["aria-label"]),cars.map(c=>"Comparar "+c.brand+" "+c.model+" "+c.version));
+ get("csv").onclick();csv=await blob.text();assert.match(csv,/10 · 1\.º/);
  get("different").checked=true;get("different").onchange();
+ checkTable(Array.from(vm.runInContext("compared()",ctx)));
+ get("sort").value="price";get("sort").onchange();
+get("different").checked=true;get("different").onchange();
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();csv=await blob.text();
  assert.equal(csv.split("\r\n").length,2+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
@@ -445,4 +456,18 @@ test("puntuación: una ventaja verde = un punto, empates, selección y catálogo
  const tied=[{...two[0],price:100},{...two[1],price:100},{...added,price:200}];
  assert.deepEqual(fn.advantagePoints(tied,[["Precio",[["cashPrice"]]]],extended),[1,1,0]);
  assert.deepEqual(fn.advantagePoints(tied.slice(0,2),[["Precio",[["cashPrice"]]]],extended),[0,0]);
+});
+
+test("ranking: orden por ventajas, empates sin desempate arbitrario y sin fuentes",()=>{
+ const all=json("comparison-fields"),r=json("sources"),ordered=fn.rankByPoints(cars,all,r),points=fn.advantagePoints(ordered,all,r);
+ assert.deepEqual(points,[...points].sort((a,b)=>b-a));
+ assert.deepEqual(ordered.filter((c,i)=>points[i]===10).map(c=>c.id),["nissan-versa-advance","nissan-magnite-advance","kia-k3-sedan-ex"]);
+ assert.deepEqual(points.slice(0,4).map((_,i)=>fn.scoreText(points,i,true)),["10 · 1.º","10 · 1.º","10 · 1.º","9 · 4.º"]);
+ assert.equal(fn.scoreText([0,0],0,true),"0");assert.equal(fn.scoreText([0],0,true),"0");assert.equal(fn.scoreText([null,null],0,true),"—");
+ assert.equal(fn.scoreText([10,10,9,0],3,true),"0 · 4.º");assert.equal(fn.scoreText([10,10],1,false),"10");
+ assert.deepEqual(fn.rankByPoints(cars,all,null),cars);
+ assert.deepEqual(fn.rankByPoints([],all,r),[]);
+ const pair=[by("nissan-versa-sense"),by("nissan-versa-advance")],changed=fn.rankByPoints(pair,all,r);
+ assert.ok(fn.advantagePoints(changed,all,r)[0]>=fn.advantagePoints(changed,all,r)[1]);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/value="ranking">Ranking \(comparativa\)/);
 });

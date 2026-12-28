@@ -16,15 +16,15 @@ AutoSelect existe para que el usuario y su familia comparen los autos selecciona
 - No crear más páginas, controles, configuraciones, filtros ni cálculos por iniciativa propia. Si una función no mejora la decisión directamente, omitirla o plantear su eliminación antes de implementarla.
 - Preferir cambios pequeños, datos en un solo lugar y cálculos derivados del catálogo. Incorporar o quitar un vehículo debe requerir editar lo mínimo indispensable, sin listas fijas de IDs ni duplicaciones nuevas. Las pruebas deben admitir cambios del catálogo cuando proceda.
 - Antes de ampliar una etapa del plan, verificar si puede resolverse en la tabla existente o si conviene simplificarla/descartarla con el usuario. No cambiar lo ya publicado sin autorización.
-- Paso 19: una sola fila de puntos (un punto por ventaja verde), sin página ni configurador. No avanzar al paso 20 sin autorización.
+- Pasos 19–20: una sola fila de puntos (un punto por ventaja verde) y ranking opcional en el ordenamiento existente; sin página ni configurador.
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **19 de 27 pasos completados (70%). Siguiente: paso 20 — ranking comparativo (requiere autorización).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **20 de 27 pasos completados (74%). Siguiente: paso 21 — gestión de favoritos (requiere autorización).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–19 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **21 pruebas de regresión aprobadas**. El paso 19 fue acordado: contar las ventajas verdes en una sola fila; el siguiente paso autorizable es el 20, sin crear páginas adicionales y solo si aporta valor.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–20 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **22 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el siguiente paso autorizable es el 21, sin crear páginas adicionales y solo si aporta valor.
 
 ### Resumen operativo
 
@@ -76,7 +76,11 @@ Vista [Costos de uso](costos-uso.html) con escenario editable ilustrativo (12,00
 
 ### Paso 19 completado: puntuación simple
 
-El usuario acordó una sola fila «Puntos (ventajas verdes)» debajo de las 31 características y antes de Documentación. Cada celda verde vale un punto, incluidos los empates; las filas sin ventaja comparativa no suman. Se reutiliza la lógica existente y se recalcula con los autos visibles seleccionados y las filas mostradas; el CSV incluye la misma fila. Sin ponderación, ranking, nueva página ni datos duplicados. Véase [regla de puntuación](docs/tablas-comparativas.md#paso-19--puntuación-simple).
+El usuario acordó una sola fila «Puntos (ventajas verdes)» debajo de las 31 características y antes de Documentación. Cada celda verde vale un punto, incluidos los empates; las filas sin ventaja comparativa no suman. Se reutiliza la lógica existente y se recalcula con los autos visibles seleccionados y las filas mostradas; el CSV incluye la misma fila. Sin ponderación, nueva página ni datos duplicados; el ranking opcional se añadió en el paso 20. Véase [regla de puntuación](docs/tablas-comparativas.md#paso-19--puntuación-simple).
+
+### Paso 20 completado: ranking comparativo simple
+
+En el control existente «Ordenar» se añade «Ranking (comparativa)». Ordena únicamente las columnas seleccionadas por puntos de mayor a menor, con empate de puesto (1, 1, 3). La misma fila cambia a «Puntos · puesto»; el CSV refleja ese orden y resultado. Las tarjetas conservan el orden por marca en ese modo, para que modificar la selección sea sencillo. No se asignan puestos si no hay ventajas documentadas o solo hay un vehículo. Sin nueva página, fila adicional ni ponderaciones. Véase [regla de ranking](docs/tablas-comparativas.md#paso-20--ranking-simple).
 
 ## Plan de trabajo (27 pasos)
 
@@ -101,8 +105,8 @@ El usuario acordó una sola fila «Puntos (ventajas verdes)» debajo de las 31 c
 | 17 | Análisis costo-beneficio | ✅ Completado |
 | 18 | Costos de combustible y mantenimiento | ✅ Completado |
 | 19 | Sistema de puntuación con criterios acordados | ✅ Completado |
-| **20** | **Ranking comparativo** | ⬜ Siguiente |
-| 21 | Gestión de favoritos sin excluir vehículos del catálogo | ⬜ Pendiente |
+| 20 | Ranking comparativo | ✅ Completado |
+| **21** | **Gestión de favoritos sin excluir vehículos del catálogo** | ⬜ Siguiente |
 | 22 | Ficha individual de cada vehículo | ⬜ Pendiente |
 | 23 | Validación formal de los JSON | ⬜ Pendiente |
 | 24 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
@@ -110,7 +114,7 @@ El usuario acordó una sola fila «Puntos (ventajas verdes)» debajo de las 31 c
 | 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 20.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 21.
 
 ## Catálogo inicial
 
@@ -161,7 +165,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
 | `costo-beneficio.html`, `js/value.js` | Inversión, diferencia frente al precio mínimo y nueve contrastes de versión derivados de evidencia e histórico |
 | `costos-uso.html`, `js/costs.js`, `data/maintenance.json` | Escenario editable, combustible y tarifas trazables de mantenimiento básico |
-| `tests/regression.test.cjs` | Veintiuna pruebas automatizadas de regresión |
+| `tests/regression.test.cjs` | Veintidós pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento
@@ -202,4 +206,4 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 
 ### Incertidumbres pendientes
 
-Consultar cotizaciones finales con distribuidores; verificar atributos y métodos de medición pendientes sin convertir referencias parciales en hechos. La revisión técnica por campo se apoya en auditorías previas; no todos los valores constituyen una inspección física ni se volvieron a comprobar exhaustivamente en el paso 09. El diseño básico móvil existe, pero las pruebas responsive completas, validación formal y auditoría v1.0 siguen pendientes en el plan. La puntuación es un recuento simple de ventajas visibles, no una evaluación ponderada ni ranking.
+Consultar cotizaciones finales con distribuidores; verificar atributos y métodos de medición pendientes sin convertir referencias parciales en hechos. La revisión técnica por campo se apoya en auditorías previas; no todos los valores constituyen una inspección física ni se volvieron a comprobar exhaustivamente en el paso 09. El diseño básico móvil existe, pero las pruebas responsive completas, validación formal y auditoría v1.0 siguen pendientes en el plan. La puntuación y el ranking opcional reflejan únicamente las ventajas visibles; no son una evaluación ponderada ni una recomendación absoluta.
