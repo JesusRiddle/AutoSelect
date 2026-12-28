@@ -19,11 +19,11 @@ AutoSelect existe para que el usuario y su familia comparen los autos selecciona
 
 ## Estado y punto de continuación
 
-**Actualización:** 28/12/2026. **26 de 27 etapas resueltas (96%).** 25 completadas y una omitida por decisión del usuario. [Guía rápida del catálogo](#mantenimiento-del-catálogo).
+**Actualización:** 28/12/2026. **27 de 28 etapas resueltas (96%).** 26 completadas y una omitida por decisión del usuario. [Guía rápida del catálogo](#mantenimiento-del-catálogo).
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El paso 18 se simplificó por petición expresa: se retiró el simulador de costos y los servicios documentados se integraron en las fichas de Pros y contras. La antigua URL solo redirige. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. Los pasos 24 y 25 están verificados. El paso 26 documenta el catálogo y adapta las pruebas a sus cambios. El paso 27 requiere aprobación previa del alcance.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El paso 18 se simplificó por petición expresa: se retiró el simulador de costos y los servicios documentados se integraron en las fichas de Pros y contras. La antigua URL solo redirige. La batería vigente consta de **26 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. Los pasos 24 y 25 están verificados. El paso 26 documenta el catálogo y adapta las pruebas a sus cambios. Paso 27 completado. El paso 28 aprobado simplifica el README.
 
 ### Resumen operativo
 
@@ -106,7 +106,11 @@ El 28/12/2026 se probaron las cuatro páginas descargadas de GitHub Pages (revis
 
 Las 25 pruebas calculan los totales a partir del catálogo. En copias temporales se probó retirar cada una de las 11 versiones por separado, agregar una por marca y cambiar el precio mínimo. Una discrepancia intencional de $1 entre catálogo e histórico hizo fallar la validación. Los datos publicados no cambiaron.
 
-## Plan de trabajo (27 pasos)
+### Paso 27 — AutoSelect v1.0
+
+[Auditoría de las 341 celdas](docs/fuentes-y-fechas.md). Pasaron las 26 pruebas automatizadas y las comprobaciones de las cuatro páginas en Chromium con cinco anchos emulados. Los ocho CSV coincidieron con la tabla.
+
+## Plan de trabajo (28 pasos)
 
 | Paso | Objetivo | Estado |
 |---:|---|---|
@@ -136,9 +140,10 @@ Las 25 pruebas calculan los totales a partir del catálogo. En copias temporales
 | **24** | **Adaptación responsive de la tabla principal (móvil, tablet, escritorio)** | ✅ Completado |
 | 25 | Pruebas funcionales y visuales de lo existente | ✅ Completado |
 | 26 | Documentación sencilla para agregar, eliminar y actualizar vehículos | ✅ Completado |
-| 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
+| 27 | Auditoría integral y publicación de v1.0 | ✅ Completado |
+| 28 | Simplificar el README | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y los pasos 23 a 26 están completos. El 27 requiere aprobación previa.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se añadió el paso 28 con autorización del usuario.
 
 ## Catálogo inicial
 
@@ -190,7 +195,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `costo-beneficio.html`, `js/value.js` | Inversión, diferencia frente al precio mínimo y nueve contrastes de versión derivados de evidencia e histórico |
 | `data/maintenance.json` | Perfiles y tarifas de servicios documentados, mostrados en Pros y contras |
 | `costos-uso.html` | Redirección de la antigua página de costos a Pros y contras |
-| `tests/regression.test.cjs` | Veinticinco pruebas automatizadas de regresión |
+| `tests/regression.test.cjs` | Veintiséis pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento
@@ -242,4 +247,4 @@ Para una marca existente, empieza en `data/chevrolet.json`, `data/nissan.json` o
 
 ### Incertidumbres pendientes
 
-Consultar cotizaciones finales con distribuidores; verificar atributos y métodos de medición pendientes sin convertir referencias parciales en hechos. La revisión técnica por campo se apoya en auditorías previas; no todos los valores constituyen una inspección física ni se volvieron a comprobar exhaustivamente en el paso 09. La validación simple de JSON está completada; queda pendiente la auditoría v1.0. La puntuación y el ranking opcional reflejan únicamente las ventajas visibles; no son una evaluación ponderada ni una recomendación absoluta.
+Consultar cotizaciones finales con distribuidores; verificar atributos y métodos de medición pendientes sin convertir referencias parciales en hechos. La revisión técnica por campo se apoya en auditorías previas; no todos los valores constituyen una inspección física ni se volvieron a comprobar exhaustivamente en el paso 09. La validación simple de JSON está completada; la auditoría de v1.0 está documentada. La puntuación y el ranking opcional reflejan únicamente las ventajas visibles; no son una evaluación ponderada ni una recomendación absoluta.

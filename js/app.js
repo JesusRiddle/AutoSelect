@@ -65,13 +65,6 @@ function cellTooltip(c,key){
  return "";
 }
 // Los estados desconocidos y no aplicables no constituyen diferencias de equipamiento.
-function comparisonValue(c,key){
- const v=valueFor(c,key);
- if(missing(v)||v===NOT_APPLICABLE)return null;
- if(key==="keylessAccessMode"&&["automatic_no_handle_unknown","secondary_method_unknown"].includes(v))return null;
- if(key==="phoneIntegration"&&typeof v==="string"&&(v.includes("pendiente")||v.includes("—")))return null;
- return v;
-}
 function hasDifference(cars,key){
  if(key==="engine"){
   const sizes=new Set(cars.map(c=>c.engineDisplacementL).filter(v=>!missing(v)));
@@ -88,7 +81,7 @@ function hasDifference(cars,key){
  }
  if(key==="trunk")return ["VDA","SAE"].some(m=>new Set(cars.filter(c=>c.trunkMethod===m&&typeof c.trunk==="number").map(c=>c.trunk)).size>1);
  if(key==="rearBrakes")return new Set(cars.filter(c=>!c.rearBrakesNote).map(c=>c.rearBrakes).filter(v=>!missing(v))).size>1;
- return new Set(cars.map(c=>comparisonValue(c,key)).filter(v=>!missing(v))).size>1;
+ return new Set(cars.map(c=>valueFor(c,key)).filter(v=>!missing(v)&&v!==NOT_APPLICABLE)).size>1;
 }
 function visible(){let cars=state.cars.filter(c=>(state.brand==="Todas"||c.brand===state.brand));const sort=$("sort").value;return cars.sort((a,b)=>["brand","ranking"].includes(sort)?brands.indexOf(a.brand)-brands.indexOf(b.brand):sort==="price"?(cashPrice(a)??Infinity)-(cashPrice(b)??Infinity):(b[sort]??-Infinity)-(a[sort]??-Infinity));}
 function compared(){

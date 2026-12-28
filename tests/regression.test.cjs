@@ -102,6 +102,27 @@ test("esquema, rangos y todas las celdas",()=>{
   for(const [key,,format] of fields)assert.equal(typeof fn.cellText(c,key,format),"string");
  }
 });
+test("evidencia: revisar cada celda y excluir del puntaje las no documentadas",()=>{
+ const registry=json("sources");
+ for(const [key,,format] of fields){
+  const winners=fn.bestCells(cars,key,registry);
+  for(const c of cars){
+   const field=registry.vehicles[c.id].fields[key],at=c.id+" / "+key;
+   const text=fn.cellText(c,key,format);
+   if(field.status==="documentado"){
+    assert.ok(field.sourceIds.some(id=>{
+     const source=registry.sources[id];
+     return source?.type==="manufacturer"&&source.access==="retrieved";
+    }),at);
+    assert.ok(text&&text!=="—"&&text!=="No aplica",at);
+   }else{
+    assert.ok(!winners.has(c.id),at);
+    if(field.status==="pendiente")assert.equal(text,"—",at);
+    if(field.status==="no_aplica")assert.equal(text,"No aplica",at);
+   }
+  }
+ }
+});
 test("precio: no acreditar referencia histórica ni financiación como contado",()=>{
  const hb={...examples[0],price:384600},sense={...examples[1],priceType:"Precio de lista",price:373990};
  assert.equal(fn.cellText(hb,"cashPrice","cash"),"$384,600");

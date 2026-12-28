@@ -2,11 +2,17 @@
 
 **Revisión:** 27/12/2026. Mercado mexicano; 11 versiones. Se preservan las 31 características y los importes. No se incorporan precios sujetos a financiamiento.
 
-## Registro y resultados
+## Auditoría v1.0 del 28/12/2026
+
+El registro incluye 53 referencias contando mantenimiento. La comprobación HTTP obtuvo 48 respuestas 200 y cinco 403 (cuatro fichas secundarias de AutoCava y la referencia histórica de Mercado Libre). La disponibilidad de una URL no confirma la vigencia de un precio. Se conservaron las fechas originales y las limitaciones de las fuentes.
+
+Se cotejaron las 341 celdas con el registro de evidencia. Hay 290 documentadas, 23 parciales, 16 pendientes, 8 no aplicables y 4 secundarias. Solo las documentadas pueden sumar puntos. La fila de descansabrazos no distingue entre asientos delanteros y traseros.
+
+## Registro original del paso 09
 
 - `data/sources.json`: registro central de 37 referencias (34 recuperadas; 3 no recuperadas) y 341 registros de evidencia por característica/versión.
-- `fuentes.html`: consulta por marca y versión con enlaces directos a ficha, precio y detalles desplegables de evidencia. No añade filas ni avisos a la comparativa.
-- Todas las 11 versiones disponen de ficha técnica oficial y precio publicado por fabricante cotejado. Se conservan las referencias secundarias y los registros históricos, sin equipararlos con documentación oficial.
+- La antigua página `fuentes.html` redirige al histórico. Los enlaces a ficha técnica y precio están al pie de cada columna del comparador.
+- Las 11 versiones disponen de ficha técnica oficial y precio publicado por fabricante cotejado. Se conservan las referencias secundarias y los registros históricos, sin equipararlos con documentación oficial.
 - Se consultaron de nuevo las fichas y páginas de precio. La atribución técnica por atributo se basa en los informes de auditoría 05–08, no en una nueva revisión exhaustiva de todas las celdas. Para Chevrolet, se recuperaron las matrices de contado de los Aveo dentro de la página oficial mediante el navegador.
 
 ## Precios cotejados (MXN)
