@@ -301,27 +301,11 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .value-difference { display:block; font-size:11px; color:var(--muted); font-weight:650; margin-top:2px; }
 #value-pairs { scroll-margin-top:16px; }
 
-/* Paso 18: escenario de uso y tabla de costos */
-.costs-controls { padding:16px; margin-bottom:16px; }
-.costs-controls h2 { font-size:18px; margin:0; }
-.cost-form { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) auto; align-items:end; gap:12px; }
-.cost-form label { display:grid; gap:5px; font-size:13px; font-weight:650; }
-.cost-form input { width:100%; height:auto; min-width:0; border:1px solid var(--line); border-radius:var(--control-radius); background:var(--surface); color:var(--ink); font:inherit; padding:9px 10px; }
-.cost-form button { min-height:39px; background:var(--nav); color:var(--nav-text); }
-.cost-status { font-size:13px; font-weight:650; margin-bottom:12px; }
-.costs-table table { min-width:880px; }
-.costs-table th,.costs-table td { min-width:102px; max-width:none; }
-.costs-table tbody th { position:sticky; min-width:205px; border-left:3px solid var(--brand-header,var(--line)); background:var(--brand-bg,var(--surface)); }
-.costs-table tbody th small,.costs-table td small { display:block; font-size:11px; color:var(--muted); margin-top:4px; font-weight:450; }
-.costs-table td { text-align:right; }
-.costs-table td:last-child { font-weight:650; }
-.cost-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
-.cost-detail { padding:14px; border-top:3px solid var(--brand-header,var(--line)); min-width:0; }
-.cost-detail summary { cursor:pointer; font-weight:650; color:var(--brand-color,var(--ink)); }
-.cost-detail p { font-size:13px; margin:9px 0; }
-.cost-detail ul { padding-left:20px; margin:8px 0; font-size:13px; }
-.cost-detail a { color:var(--accent); }
-@media(max-width:850px) { .cost-form { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:550px) { .cost-detail-grid { grid-template-columns:1fr; } .costs-table tbody th { position:static; } }
+/* Servicios documentados, integrados en las fichas de Pros y contras. */
+.analysis-services { border-top:1px solid var(--line); padding-top:12px; min-width:0; font-size:13px; }
+.analysis-services summary { cursor:pointer; font-size:15px; font-weight:650; color:var(--accent); }
+.analysis-services p { margin:8px 0; }
+.analysis-services ul { padding-left:20px; margin:8px 0; }
+.analysis-service-note { font-size:12px; }
 
 .comparison-table .score-row th,.comparison-table .score-row td { background:#E7EEF5; font-weight:750; border-top:2px solid var(--line); }

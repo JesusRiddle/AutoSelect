@@ -6,12 +6,11 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 - **Sitio:** [Comparador](https://jesusriddle.github.io/AutoSelect/)
 - **Análisis:** [Pros y contras](https://jesusriddle.github.io/AutoSelect/analisis.html)
 - **Costo-beneficio:** [Costo-beneficio](https://jesusriddle.github.io/AutoSelect/costo-beneficio.html)
-- **Costos de uso:** [Combustible y mantenimiento](https://jesusriddle.github.io/AutoSelect/costos-uso.html)
 - **Histórico:** [Histórico de precios](https://jesusriddle.github.io/AutoSelect/historico.html)
 
 ## Principio rector: KEEP IT SIMPLE
 
-AutoSelect existe para que el usuario y su familia comparen los autos seleccionados **de un solo vistazo**, en una tabla compacta y fácil de entender, y decidan cuál les conviene. La tabla comparativa principal es el único objetivo del proyecto; las vistas secundarias existentes se conservan, sin ampliarlas ni eliminarlas. No crear nuevas páginas, secciones ni comparativas.
+AutoSelect existe para que el usuario y su familia comparen los autos seleccionados **de un solo vistazo**, en una tabla compacta y fácil de entender, y decidan cuál les conviene. La tabla comparativa principal es el único objetivo del proyecto; las vistas secundarias restantes se conservan, salvo ajustes expresamente autorizados. No crear nuevas páginas, secciones ni comparativas.
 
 - No crear más páginas, controles, configuraciones, filtros ni cálculos por iniciativa propia. Si una función no mejora la decisión directamente, omitirla o plantear su eliminación antes de implementarla.
 - Preferir cambios pequeños, datos en un solo lugar y cálculos derivados del catálogo. Incorporar o quitar un vehículo debe requerir editar lo mínimo indispensable, sin listas fijas de IDs ni duplicaciones nuevas. Las pruebas deben admitir cambios del catálogo cuando proceda.
@@ -20,11 +19,11 @@ AutoSelect existe para que el usuario y su familia comparen los autos selecciona
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **23 de 27 etapas resueltas (85%): 22 completadas y una omitida por decisión del usuario. Paso 24 — adaptación responsive de la tabla principal: alcance aprobado, cambios implementados; pendiente comprobación visual en móvil y tablet.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 28/12/2026. **23 de 27 etapas resueltas (85%): 22 completadas y una omitida por decisión del usuario. Paso 24 — adaptación responsive de la tabla principal: alcance aprobado, cambios implementados; pendiente comprobación visual en móvil y tablet.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. El paso 24 fue aprobado e implementado. Pendiente comprobación visual en móvil y tablet; no avanzar al 25 hasta cerrarla y obtener aprobación de su alcance.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El paso 18 se simplificó por petición expresa: se retiró el simulador de costos y los servicios documentados se integraron en las fichas de Pros y contras. La antigua URL solo redirige. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. El paso 24 fue aprobado e implementado. Pendiente comprobación visual en móvil y tablet; no avanzar al 25 hasta cerrarla y obtener aprobación de su alcance.
 
 ### Resumen operativo
 
@@ -70,9 +69,9 @@ Por solicitud del usuario, las tarjetas seleccionables y cabeceras de la compara
 
 Página [Costo-beneficio](costo-beneficio.html) con las 11 versiones en orden de catálogo, diferencia en MXN frente al menor precio publicado y potencia/rendimiento combinado. Nueve contrastes concretos —versiones de la misma familia, carrocerías y alternativas de precio cercano o rendimiento— muestran qué cambia entre dos opciones, con diferencias de precio, cifras y equipamiento documentado. La base y los contrastes se calculan de los JSON vigentes, no de precios copiados; se excluyen precios sin evidencia e histórico congruentes, datos parciales y métodos incompatibles. No se agregan filtros, ni puntuación, ranking, financiamiento o estimaciones de costos de uso. Véase [metodología](docs/costo-beneficio.md).
 
-### Paso 18 completado: costos de combustible y mantenimiento
+### Paso 18 completado: servicios documentados de mantenimiento
 
-Vista [Costos de uso](costos-uso.html) con escenario editable ilustrativo (12,000 km/año, $24/L base, $26/L premium, tres años), cálculo para 11 versiones y detalle de tarifas de mantenimiento. Premium para Magnite por especificación del catálogo. Tarifas Nissan por modelo/año y Kia por modelo/motor (confirmar versión); Aveo HB tiene un subtotal parcial y Aveo Sedán/Onix quedan por cotizar. No se mezclan importes incompletos con totales, ni se adivina consumo real o tarifa de agencia. Véase [metodología y fuentes](docs/costos-uso.md).
+Por decisión del usuario, se retiró el simulador de combustible y mantenimiento y se trasladaron los siete perfiles de servicios documentados a las 11 fichas de [Pros y contras](analisis.html), como un detalle desplegable por vehículo. Se conservan las tarifas oficiales, intervalos, notas y enlaces de origen sin duplicar los datos. Aveo HB tiene cobertura parcial; Aveo Sedán y Onix quedan por cotizar; Nissan y Kia conservan las limitaciones por modelo/año o motor. La antigua URL redirige a Pros y contras. Véase [fuentes de mantenimiento](docs/costos-uso.md).
 
 ### Paso 19 completado: puntuación simple
 
@@ -117,7 +116,7 @@ Cambios mínimos limitados a la tabla del comparador: la primera columna fija se
 | 15 | Ventajas y desventajas de cada prospecto | ✅ Completado |
 | 16 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ✅ Completado |
 | 17 | Análisis costo-beneficio | ✅ Completado |
-| 18 | Costos de combustible y mantenimiento | ✅ Completado |
+| 18 | Servicios documentados de mantenimiento (simulador retirado por decisión del usuario) | ✅ Completado |
 | 19 | Sistema de puntuación con criterios acordados | ✅ Completado |
 | 20 | Ranking comparativo | ✅ Completado |
 | 21 | Gestión de favoritos sin excluir vehículos del catálogo | ✅ Completado |
@@ -159,7 +158,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - La página «Fuentes y fechas» fue retirada a petición del usuario. Se conserva `data/sources.json` como respaldo documental y los dos enlaces útiles por columna. `fuentes.html` solo redirige al histórico.
 - El histórico contiene observaciones verificadas, nunca registros inventados. No mezclar modalidad de lista, referencia histórica o contado publicado al calcular variaciones. No iniciar automatizaciones o recotizaciones sin petición del usuario.
 - No agregar filtros sin autorización; mantener marca, ordenamiento, selección y «Solo diferencias».
-- Conservar las cinco páginas públicas: comparador, pros y contras, costo-beneficio, costos de uso e histórico. Las ventajas por rubro se marcan en verde (empates incluidos cuando hay diferencias documentadas); ningún ganador por campos sin criterio objetivo o datos incompatibles. Mantener la paleta aprobada y el diseño compacto.
+- Conservar las cuatro páginas públicas: comparador, pros y contras (incluye servicios documentados), costo-beneficio e histórico. Las ventajas por rubro se marcan en verde (empates incluidos cuando hay diferencias documentadas); ningún ganador por campos sin criterio objetivo o datos incompatibles. Mantener la paleta aprobada y el diseño compacto.
 - Mantener los 11 IDs originales; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; pedir aprobación expresa del alcance antes de cada implementación, informar hallazgos, verificar cambios y no avanzar sin autorización.
 
 ## Archivos y arquitectura
@@ -178,7 +177,8 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, archivos provisionales por ID y referencias WebP |
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
 | `costo-beneficio.html`, `js/value.js` | Inversión, diferencia frente al precio mínimo y nueve contrastes de versión derivados de evidencia e histórico |
-| `costos-uso.html`, `js/costs.js`, `data/maintenance.json` | Escenario editable, combustible y tarifas trazables de mantenimiento básico |
+| `data/maintenance.json` | Perfiles y tarifas de servicios documentados, mostrados en Pros y contras |
+| `costos-uso.html` | Redirección de la antigua página de costos a Pros y contras |
 | `tests/regression.test.cjs` | Veinticinco pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
@@ -216,7 +216,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
 - [Auditoría de precios (16)](docs/auditoria-precios.md).
 - [Costo-beneficio (17)](docs/costo-beneficio.md).
-- [Costos de combustible y mantenimiento (18)](docs/costos-uso.md).
+- [Servicios documentados de mantenimiento (18)](docs/costos-uso.md).
 
 ### Incertidumbres pendientes
 

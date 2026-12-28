@@ -415,7 +415,21 @@ test("análisis: render completo de once versiones y 114 puntos",async()=>{
  assert.equal(cards.length,11);
  assert.equal(cards.flatMap(c=>c.children[2].children.flatMap(s=>s.children[1].children)).length,92);
  assert.equal(cards.flatMap(c=>c.children[3].children[1].children).length,22);
- for(const c of cards)assert.equal(c.children[1].textContent,data.vehicles[c.id].fit);
+ const m=json("maintenance"),r=json("sources");
+ for(const c of cards){
+  assert.equal(c.children[1].textContent,data.vehicles[c.id].fit);
+  const detail=c.children[4],profile=m.profiles[m.vehicles[c.id].profileId];
+  assert.equal(detail.tag,"details");assert.equal(detail.children[0].textContent,"Servicios documentados");
+  assert.equal(detail.children[1].textContent,profile.note);
+  const rows=detail.children.find(n=>n.tag==="ul")?.children??[];
+  assert.equal(rows.length,profile.services.length);
+  for(const [i,service] of profile.services.entries()){
+   assert.equal(rows[i].children[0].href,r.sources[service.sourceId].url);
+   assert.equal(rows[i].children[0].textContent,new Intl.NumberFormat("es-MX").format(service.km)+" km");
+   assert.equal(rows[i].children[1].textContent," — "+(service.included?"Incluido (sin cargo adicional)":new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(service.amount)));
+  }
+  if(!rows.length)assert.ok(detail.children.some(n=>n.children.some(a=>a.textContent==="Programa oficial"&&a.href===r.sources[profile.sourceIds[0]].url)));
+ }
 });
 
 const value=require("../js/value.js");
@@ -474,57 +488,43 @@ test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=
   assert.ok(contrast(read("color"),bg)>=4.5);
  }
  assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
- for(const page of ["analisis.html","historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
+ for(const page of ["historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
+ assert.match(fs.readFileSync(path.join(root,"analisis.html"),"utf8"),/styles\.css\?v=24\.1/);
  assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=24\.0/);
 });
 
-const costs=require("../js/costs.js");
-test("costos de uso: 11 versiones, fuente de rendimiento y precio de premium separado",()=>{
- const r=json("sources"),m=json("maintenance"),s=costs.DEFAULTS,rows=costs.buildCosts(cars,r,m,s);
- assert.equal(rows.length,11);assert.deepEqual(rows.map(e=>e.car.id),cars.map(c=>c.id));
- for(const e of rows){assert.equal(e.fuel.liters,s.annualKm/e.car.combined);assert.equal(e.fuel.total,e.fuel.annual*s.years);assert.equal(e.fuel.monthly,e.fuel.annual/12);}
- const mag=rows.find(e=>e.car.id==="nissan-magnite-advance");
- assert.equal(mag.fuel.price,26);assert.equal(rows.filter(e=>e.fuel.premium).length,1);
- const onix=rows.find(e=>e.car.id==="chevrolet-onix-ls");assert.equal(Math.round(onix.fuel.annual),12361);
- assert.equal(costs.fuelCost({...onix.car,combined:0},r,s),null);assert.equal(costs.fuelCost({...onix.car,year:2028},r,s),null);
- const stale=structuredClone(r);stale.vehicles[onix.car.id].fields.combined.status="parcial";assert.equal(costs.fuelCost(onix.car,stale,s),null);
- const alt=costs.buildCosts(cars,r,m,{...s,basePrice:30,premiumPrice:35,annualKm:6000,years:2});
- assert.equal(alt.find(e=>e.car.id===mag.car.id).fuel.price,35);assert.equal(alt[0].fuel.total,6000/cars[0].combined*30*2);
- for(const bad of [{annualKm:0},{annualKm:NaN},{basePrice:-1},{premiumPrice:Infinity},{years:1.5},{years:11}])assert.throws(()=>costs.buildCosts(cars,r,m,{...s,...bad}),/inválido/);
-});
-test("mantenimiento: cobertura por año, motor y caja; vencimiento por tiempo o distancia, ausencia y cero explícito",()=>{
- const r=json("sources"),m=json("maintenance"),s=costs.DEFAULTS,rows=costs.buildCosts(cars,r,m,s),get=id=>rows.find(e=>e.car.id===id);
+test("servicios documentados: siete perfiles y once fichas, tarifas y fuentes preservadas",()=>{
+ const m=json("maintenance"),r=json("sources"),get=id=>analysisHelpers.serviceProfile(by(id),m,r);
  assert.deepEqual(Object.keys(m.vehicles),cars.map(c=>c.id));
- for(const p of Object.values(m.profiles))for(const id of p.sourceIds)assert.equal(r.sources[id].role,"official-maintenance");
- const hb=get("chevrolet-aveo-hb");assert.equal(hb.service.entries[0].amount,0);assert.equal(hb.service.entries[0].included,true);assert.equal(hb.service.subtotal,9787);assert.equal(hb.total,null);
- for(const id of ["chevrolet-aveo-sedan","chevrolet-onix-ls"]){assert.equal(get(id).service.status,"pending");assert.equal(get(id).total,null);}
- assert.equal(get("nissan-versa-sense").service.total,20420);assert.equal(get("nissan-versa-advance").service.total,20420);assert.equal(get("nissan-magnite-advance").service.total,17360);
- assert.equal(get("kia-k3-sedan-l").service.total,20327);assert.equal(get("kia-k3-hatch-ex").service.total,20327);assert.equal(get("kia-sonet-lx").service.total,20702);
- const versa=by("nissan-versa-sense"),kia=by("kia-sonet-lx");
- assert.equal(costs.maintenance(versa,m,r,{...s,annualKm:1000,years:1}).count,2);
- assert.equal(costs.maintenance(versa,m,r,{...s,annualKm:30000,years:1}).count,3);
- const longer=costs.maintenance(versa,m,r,{...s,years:4});assert.equal(longer.total,null);assert.equal(longer.count,8);assert.equal(longer.entries.length,6);
- assert.equal(costs.maintenance(kia,m,r,{...s,annualKm:40000,years:5}).total,null);
- assert.equal(costs.maintenance({...versa,year:2028},m,r,s),null);assert.equal(costs.maintenance({...versa,transmission:"Manual"},m,r,s),null);
- const corrupt=structuredClone(m);corrupt.profiles.versa.services[0].amount=0;assert.equal(costs.maintenance(versa,corrupt,r,s),null);
- const empty=structuredClone(m);empty.profiles.versa.services.splice(1,1);assert.equal(costs.maintenance(versa,empty,r,s).total,null);
+ assert.equal(Object.keys(m.profiles).length,7);
+ for(const c of cars)assert.equal(analysisHelpers.serviceProfile(c,m,r),m.profiles[m.vehicles[c.id].profileId]);
+ assert.equal(get("chevrolet-aveo-hb").services[0].amount,0);
+ assert.equal(get("chevrolet-aveo-hb").services[0].included,true);
+ assert.equal(get("chevrolet-aveo-hb").kind,"partial");
+ for(const id of ["chevrolet-aveo-sedan","chevrolet-onix-ls"])assert.equal(get(id).kind,"pending");
+ assert.equal(get("nissan-versa-sense"),get("nissan-versa-advance"));
+ assert.equal(get("kia-k3-sedan-l"),get("kia-k3-hatch-ex"));
+ assert.equal(get("kia-sonet-lx").services.length,15);
 });
-test("costos: navegación, cálculo interactivo, once filas, siete perfiles y fallo de carga",async()=>{
- const vm=require("node:vm"),map=new Map(),errors=[],handlers={};
- const node=tag=>({tag,textContent:"",className:"",children:[],append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},setAttribute(){},addEventListener(type,fn){handlers[type]=fn}});
+test("servicios documentados: versión, datos ausentes y fuentes no verificadas",()=>{
+ const m=json("maintenance"),r=json("sources"),versa=by("nissan-versa-sense"),get=(c,data=m,registry=r)=>analysisHelpers.serviceProfile(c,data,registry);
+ assert.equal(get({...versa,year:2028}),null);assert.equal(get({...versa,transmission:"Manual"}),null);assert.equal(get({...versa,id:"nuevo"}),null);
+ assert.equal(get(versa,null),null);assert.equal(get(versa,m,null),null);
+ const invalid=structuredClone(m);invalid.profiles.versa.services[0].amount=0;assert.equal(get(versa,invalid),null);
+ const stale=structuredClone(r);stale.sources[m.profiles.versa.sourceIds[0]].access="not_retrieved";assert.equal(get(versa,m,stale),null);
+});
+test("servicios documentados: navegación retirada y fallo opcional sin perder el análisis",async()=>{
+ for(const page of ["index.html","historico.html","analisis.html","costo-beneficio.html"])assert.doesNotMatch(fs.readFileSync(path.join(root,page),"utf8"),/href="costos-uso.html"/);
+ const redirect=fs.readFileSync(path.join(root,"costos-uso.html"),"utf8");assert.match(redirect,/url=analisis.html/);assert.doesNotMatch(redirect,/cost-form|cost-root|costs.js/);
+ assert.equal(fs.existsSync(path.join(root,"js/costs.js")),false);
+ const vm=require("node:vm"),map=new Map(),errors=[];
+ const node=tag=>({tag,textContent:"",className:"",children:[],append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},setAttribute(){}});
  const get=id=>{if(!map.has(id))map.set(id,node(id));return map.get(id)};
- const script=fs.readFileSync(path.join(root,"js/costs.js"),"utf8"),doc={getElementById:get,createElement:node};
- vm.runInNewContext(script,{document:doc,fetch:async url=>({ok:true,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)}});
+ vm.runInNewContext(fs.readFileSync(path.join(root,"js/analysis.js"),"utf8"),{document:{getElementById:get,createElement:node},fetch:async url=>({ok:!url.includes("maintenance"),json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)}});
  await new Promise(r=>setImmediate(r));assert.equal(errors.length,0);
- const nodeRoot=get("cost-root");assert.equal(nodeRoot.children[0].children[0].children[0].children[1].children.length,11);assert.equal(nodeRoot.children[1].children[1].children.length,7);
- assert.match(get("cost-status").textContent,/36,000 km/);
- for(const [k,v] of Object.entries({"annual-km":10000,"base-price":25,"premium-price":27,years:2}))get(k).valueAsNumber=v;
- handlers.submit({preventDefault(){}});assert.match(get("cost-status").textContent,/20,000 km/);assert.match(get("cost-status").textContent,/27\.00/);
- for(const page of ["index.html","analisis.html","historico.html","costo-beneficio.html","costos-uso.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/href="costos-uso.html"/);
- vm.runInNewContext(script,{document:doc,fetch:async()=>({ok:false}),Intl,console:{error:e=>errors.push(e)}});
- await new Promise(r=>setImmediate(r));assert.match(nodeRoot.children[0].textContent,/No se pudo cargar/);assert.equal(errors.length,1);
+ const cards=get("analysis").children.filter(n=>n.className==="analysis-group").flatMap(g=>g.children.slice(1));
+ assert.equal(cards.length,11);assert.ok(cards.every(c=>c.children[4].children[1].textContent.includes("no disponible")));
 });
-
 
 test("puntuación: una ventaja verde = un punto, empates, selección y catálogo dinámico",()=>{
  const r=json("sources");
