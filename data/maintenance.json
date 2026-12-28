@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "market": "MX",
+  "currency": "MXN",
+  "checkedAt": "2026-12-27",
+  "profiles": {
+    "aveo-hb": {
+      "kind": "partial",
+      "intervalKm": null,
+      "intervalMonths": null,
+      "services": [
+        {
+          "km": 6000,
+          "amount": 0,
+          "sourceId": "gm-aveo-hb-service",
+          "included": true
+        },
+        {
+          "km": 12000,
+          "amount": 3219,
+          "sourceId": "gm-aveo-hb-service"
+        },
+        {
+          "km": 24000,
+          "amount": 2779,
+          "sourceId": "gm-aveo-hb-service"
+        },
+        {
+          "km": 36000,
+          "amount": 3789,
+          "sourceId": "gm-aveo-hb-service"
+        },
+        {
+          "km": 48000,
+          "amount": 2779,
+          "sourceId": "gm-aveo-hb-service"
+        },
+        {
+          "km": 60000,
+          "amount": 4849,
+          "sourceId": "gm-aveo-hb-service"
+        }
+      ],
+      "note": "Tarifas básicas desde; 6 mil km/6 meses incluido (aceite y filtro). Los demás importes son hitos publicados; confirmar calendario y cobertura restante. No es un presupuesto completo.",
+      "sourceIds": [
+        "gm-aveo-hb-service"
+      ]
+    },
+    "aveo-sedan": {
+      "kind": "pending",
+      "intervalKm": 12000,
+      "intervalMonths": 12,
+      "services": [],
+      "note": "Primer servicio a 6 mil km o 6 meses; siguientes cada 12 mil km o 12 meses en uso normal. No se verificó tarifa para esta carrocería.",
+      "sourceIds": [
+        "gm-aveo-sedan-service-manual"
+      ]
+    },
+    "onix": {
+      "kind": "pending",
+      "intervalKm": 6000,
+      "intervalMonths": 6,
+      "services": [],
+      "note": "Aceite y filtro cada 6 mil km o 6 meses; otros trabajos a intervalos distintos. No se verificó tarifa oficial del 1.0 turbo automático.",
+      "sourceIds": [
+        "gm-onix-service-manual"
+      ]
+    },
+    "versa": {
+      "kind": "reference",
+      "intervalKm": 10000,
+      "intervalMonths": 6,
+      "services": [
+        {
+          "km": 10000,
+          "amount": 2735,
+          "sourceId": "nissan-versa-service-10000"
+        },
+        {
+          "km": 20000,
+          "amount": 3695,
+          "sourceId": "nissan-versa-service-20000"
+        },
+        {
+          "km": 30000,
+          "amount": 2735,
+          "sourceId": "nissan-versa-service-30000"
+        },
+        {
+          "km": 40000,
+          "amount": 4825,
+          "sourceId": "nissan-versa-service-40000"
+        },
+        {
+          "km": 50000,
+          "amount": 2735,
+          "sourceId": "nissan-versa-service-50000"
+        },
+        {
+          "km": 60000,
+          "amount": 3695,
+          "sourceId": "nissan-versa-service-60000"
+        }
+      ],
+      "note": "Tarifa sugerida por modelo, año y gasolina; no identifica CVT/versión. Precios verificados hasta 60 mil km; cotizar servicios posteriores y adicionales.",
+      "sourceIds": [
+        "nissan-versa-service-10000",
+        "nissan-versa-service-20000",
+        "nissan-versa-service-30000",
+        "nissan-versa-service-40000",
+        "nissan-versa-service-50000",
+        "nissan-versa-service-60000"
+      ]
+    },
+    "magnite": {
+      "kind": "reference",
+      "intervalKm": 10000,
+      "intervalMonths": 6,
+      "services": [
+        {
+          "km": 10000,
+          "amount": 2670,
+          "sourceId": "nissan-magnite-service-10000"
+        },
+        {
+          "km": 20000,
+          "amount": 2830,
+          "sourceId": "nissan-magnite-service-20000"
+        },
+        {
+          "km": 30000,
+          "amount": 2670,
+          "sourceId": "nissan-magnite-service-30000"
+        },
+        {
+          "km": 40000,
+          "amount": 3690,
+          "sourceId": "nissan-magnite-service-40000"
+        },
+        {
+          "km": 50000,
+          "amount": 2670,
+          "sourceId": "nissan-magnite-service-50000"
+        },
+        {
+          "km": 60000,
+          "amount": 2830,
+          "sourceId": "nissan-magnite-service-60000"
+        }
+      ],
+      "note": "Tarifa sugerida por modelo, año y gasolina; no identifica CVT/versión. Precios verificados hasta 60 mil km; cotizar servicios posteriores y adicionales.",
+      "sourceIds": [
+        "nissan-magnite-service-10000",
+        "nissan-magnite-service-20000",
+        "nissan-magnite-service-30000",
+        "nissan-magnite-service-40000",
+        "nissan-magnite-service-50000",
+        "nissan-magnite-service-60000"
+      ]
+    },
+    "k3": {
+      "kind": "reference",
+      "intervalKm": 10000,
+      "intervalMonths": 6,
+      "services": [
+        {
+          "km": 10000,
+          "amount": 2474,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 20000,
+          "amount": 3275,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 30000,
+          "amount": 2474,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 40000,
+          "amount": 4495,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 50000,
+          "amount": 2823,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 60000,
+          "amount": 4786,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 70000,
+          "amount": 2474,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 80000,
+          "amount": 6308,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 90000,
+          "amount": 3275,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 100000,
+          "amount": 4495,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 110000,
+          "amount": 2474,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 120000,
+          "amount": 5875,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 130000,
+          "amount": 2474,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 140000,
+          "amount": 3275,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 150000,
+          "amount": 2823,
+          "sourceId": "kia-service-sept-2026"
+        }
+      ],
+      "note": "Manteleta vigente desde 01/09/2026 por modelo y motor; incluye IVA, mano de obra y refacciones originales del servicio básico. No distingue año-modelo/versión: confirmar aplicación 2027.",
+      "sourceIds": [
+        "kia-service-sept-2026"
+      ]
+    },
+    "sonet": {
+      "kind": "reference",
+      "intervalKm": 10000,
+      "intervalMonths": 6,
+      "services": [
+        {
+          "km": 10000,
+          "amount": 2522,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 20000,
+          "amount": 3323,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 30000,
+          "amount": 2522,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 40000,
+          "amount": 4732,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 50000,
+          "amount": 2871,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 60000,
+          "amount": 4732,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 70000,
+          "amount": 2522,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 80000,
+          "amount": 6356,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 90000,
+          "amount": 3323,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 100000,
+          "amount": 7041,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 110000,
+          "amount": 2522,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 120000,
+          "amount": 5734,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 130000,
+          "amount": 2522,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 140000,
+          "amount": 3323,
+          "sourceId": "kia-service-sept-2026"
+        },
+        {
+          "km": 150000,
+          "amount": 2871,
+          "sourceId": "kia-service-sept-2026"
+        }
+      ],
+      "note": "Manteleta vigente desde 01/09/2026 por modelo y motor; incluye IVA, mano de obra y refacciones originales del servicio básico. No distingue año-modelo/versión: confirmar aplicación 2027.",
+      "sourceIds": [
+        "kia-service-sept-2026"
+      ]
+    }
+  },
+  "vehicles": {
+    "chevrolet-aveo-hb": {
+      "year": 2026,
+      "version": "LT Plus automático",
+      "engineDisplacementL": 1.5,
+      "transmission": "CVT",
+      "fuel": "Gasolina (mín. 92 RON)",
+      "fuelScenario": "base",
+      "profileId": "aveo-hb"
+    },
+    "chevrolet-aveo-sedan": {
+      "year": 2026,
+      "version": "LT Plus automático",
+      "engineDisplacementL": 1.5,
+      "transmission": "CVT",
+      "fuel": "Gasolina (mín. 92 RON)",
+      "fuelScenario": "base",
+      "profileId": "aveo-sedan"
+    },
+    "chevrolet-onix-ls": {
+      "year": 2026,
+      "version": "LS automático",
+      "engineDisplacementL": 1,
+      "transmission": "Automática de 6 velocidades",
+      "fuel": "Gasolina sin plomo (mín. 92 RON)",
+      "fuelScenario": "base",
+      "profileId": "onix"
+    },
+    "nissan-versa-sense": {
+      "year": 2027,
+      "version": "Sense CVT",
+      "engineDisplacementL": 1.6,
+      "transmission": "CVT",
+      "fuel": "Gasolina regular",
+      "fuelScenario": "base",
+      "profileId": "versa"
+    },
+    "nissan-versa-advance": {
+      "year": 2027,
+      "version": "Advance CVT",
+      "engineDisplacementL": 1.6,
+      "transmission": "CVT",
+      "fuel": "Gasolina regular",
+      "fuelScenario": "base",
+      "profileId": "versa"
+    },
+    "nissan-magnite-advance": {
+      "year": 2026,
+      "version": "Advance CVT",
+      "engineDisplacementL": 1,
+      "transmission": "CVT",
+      "fuel": "Gasolina premium sin plomo (mín. 91 AKI)",
+      "fuelScenario": "premium",
+      "profileId": "magnite"
+    },
+    "kia-k3-sedan-l": {
+      "year": 2027,
+      "version": "L TA",
+      "engineDisplacementL": 1.6,
+      "transmission": "Automática de 6 velocidades",
+      "fuel": null,
+      "fuelScenario": "base",
+      "profileId": "k3"
+    },
+    "kia-k3-sedan-lx": {
+      "year": 2027,
+      "version": "LX TA",
+      "engineDisplacementL": 1.6,
+      "transmission": "Automática de 6 velocidades",
+      "fuel": null,
+      "fuelScenario": "base",
+      "profileId": "k3"
+    },
+    "kia-k3-sedan-ex": {
+      "year": 2027,
+      "version": "EX TA",
+      "engineDisplacementL": 1.6,
+      "transmission": "Automática de 6 velocidades",
+      "fuel": null,
+      "fuelScenario": "base",
+      "profileId": "k3"
+    },
+    "kia-k3-hatch-ex": {
+      "year": 2027,
+      "version": "EX TA",
+      "engineDisplacementL": 1.6,
+      "transmission": "Automática de 6 velocidades",
+      "fuel": null,
+      "fuelScenario": "base",
+      "profileId": "k3"
+    },
+    "kia-sonet-lx": {
+      "year": 2027,
+      "version": "LX IVT",
+      "engineDisplacementL": 1.5,
+      "transmission": "IVT (tipo CVT)",
+      "fuel": null,
+      "fuelScenario": "base",
+      "profileId": "sonet"
+    }
+  }
+}

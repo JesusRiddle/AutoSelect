@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-MX">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Costos de uso | AutoSelect</title><meta name="description" content="Simulación de combustible y mantenimiento programado en México."><meta name="theme-color" content="#102238"><link rel="icon" type="image/png" href="assets/mark.png"><link rel="stylesheet" href="css/styles.css?v=18.0"><script defer src="js/costs.js?v=18.0"></script></head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="./" aria-label="AutoSelect inicio"><img class="mark" src="assets/mark.png" width="38" height="38" alt=""><span class="wordmark">Auto<span>Select</span></span></a><nav class="nav-links" aria-label="Navegación principal"><a href="./">Comparador</a><a href="analisis.html">Pros y contras</a><a href="costo-beneficio.html">Costo-beneficio</a><a href="costos-uso.html" aria-current="page">Costos de uso</a><a href="historico.html">Histórico de precios</a><a href="https://github.com/JesusRiddle/AutoSelect" class="nav-repo">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>Costos de combustible y mantenimiento</h1><p>Compara los 11 vehículos bajo el mismo escenario de uso.</p></div></section>
+<section class="panel costs-controls" aria-labelledby="scenario-title">
+<h2 id="scenario-title">Escenario de uso</h2>
+<p class="value-note">Valores iniciales ilustrativos, no precios actuales de gasolinera. Ajusta los parámetros a tu caso.</p>
+<form id="cost-form" class="cost-form">
+<label for="annual-km">Kilómetros al año<input id="annual-km" type="number" min="1" max="100000" step="1" value="12000" required></label>
+<label for="base-price">Gasolina base (MXN/L)<input id="base-price" type="number" min="0.01" max="100" step="0.01" value="24" required></label>
+<label for="premium-price">Premium (MXN/L)<input id="premium-price" type="number" min="0.01" max="100" step="0.01" value="26" required></label>
+<label for="years">Horizonte (años)<input id="years" type="number" min="1" max="10" step="1" value="3" required></label>
+<button type="submit" class="primary">Calcular</button>
+</form>
+<p class="value-note">Premium se aplica al Magnite según el catálogo; para los demás se usa el precio base como supuesto. Confirma el octanaje requerido en el manual (especialmente Chevrolet y Kia).</p>
+</section>
+<p id="cost-status" role="status" class="cost-status"></p>
+<div id="cost-root"><p class="empty">Cargando costos…</p></div>
+<noscript><p class="notice">Activa JavaScript para consultar los costos.</p></noscript>
+</main>
+<footer class="wrap">AutoSelect · México · <a href="./#compare-title">Comparativa completa</a> · <a href="https://github.com/JesusRiddle/AutoSelect/blob/main/docs/costos-uso.md">Metodología</a></footer>
+</body></html>

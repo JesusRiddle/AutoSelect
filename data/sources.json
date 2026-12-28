@@ -317,6 +317,150 @@
       "access": "retrieved",
       "method": "browser-embedded",
       "note": "Columna Precio de Contado, LT Plus: 395900 MXN. La tabla incrustada fue visible en el navegador."
+    },
+    "gm-aveo-hb-service": {
+      "title": "Chevrolet Aveo HB 2026 automático — servicios básicos",
+      "url": "https://www.chevrolet.com.mx/autos/2026-aveo-hb/maintenance",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precios desde; primer cambio de aceite y filtro incluido a 6 meses o 6 mil km."
+    },
+    "gm-aveo-sedan-service-manual": {
+      "title": "Chevrolet Aveo Sedán 2026 — programa del propietario",
+      "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-aveo-sedan/mov/02-pdf/2026-aveo-nb-manual-de-propietario.pdf#page=149",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Págs. 147–148; sin tarifas."
+    },
+    "gm-onix-service-manual": {
+      "title": "Chevrolet Onix 2026 — programa del propietario",
+      "url": "https://www.chevrolet.com.mx/content/dam/chevrolet/na/mx/es/index/cars/2026-onix/mov/02-pdf/Manual-de-Propietario-2026.pdf#page=190",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Aceite y filtro a 6 mil km o 6 meses; sin tarifas."
+    },
+    "kia-service-sept-2026": {
+      "title": "Kia México — manteleta de precios septiembre 2026",
+      "url": "https://www.kia.com/content/dam/kwcms/mx/es/pdf/service/Manteleta_de_Precios_General_Sept.pdf",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Vigencia desde 01/09/2026; mantenimiento básico con IVA, mano de obra y refacciones originales; tarifa por modelo y motor, sin año-modelo K3/Sonet explícito."
+    },
+    "nissan-versa-service-10000": {
+      "title": "Nissan Versa 2027 gasolina — servicio 10,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20versa/2027/Gasolina/10000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-versa-service-20000": {
+      "title": "Nissan Versa 2027 gasolina — servicio 20,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20versa/2027/Gasolina/20000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-versa-service-30000": {
+      "title": "Nissan Versa 2027 gasolina — servicio 30,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20versa/2027/Gasolina/30000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-versa-service-40000": {
+      "title": "Nissan Versa 2027 gasolina — servicio 40,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20versa/2027/Gasolina/40000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-versa-service-50000": {
+      "title": "Nissan Versa 2027 gasolina — servicio 50,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20versa/2027/Gasolina/50000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-versa-service-60000": {
+      "title": "Nissan Versa 2027 gasolina — servicio 60,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20versa/2027/Gasolina/60000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-magnite-service-10000": {
+      "title": "Nissan Magnite 2026 gasolina — servicio 10,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20magnite/2026/Gasolina/10000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-magnite-service-20000": {
+      "title": "Nissan Magnite 2026 gasolina — servicio 20,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20magnite/2026/Gasolina/20000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-magnite-service-30000": {
+      "title": "Nissan Magnite 2026 gasolina — servicio 30,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20magnite/2026/Gasolina/30000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-magnite-service-40000": {
+      "title": "Nissan Magnite 2026 gasolina — servicio 40,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20magnite/2026/Gasolina/40000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-magnite-service-50000": {
+      "title": "Nissan Magnite 2026 gasolina — servicio 50,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20magnite/2026/Gasolina/50000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "nissan-magnite-service-60000": {
+      "title": "Nissan Magnite 2026 gasolina — servicio 60,000 km",
+      "url": "https://www.nissan.com.mx/duenos-nissan/cuida-tu-nissan/servicios-de-mantenimiento/recomendaciones.html/nissan%20magnite/2026/Gasolina/60000.html",
+      "type": "manufacturer",
+      "role": "official-maintenance",
+      "checkedAt": "2026-12-27",
+      "access": "retrieved",
+      "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
     }
   },
   "vehicles": {
