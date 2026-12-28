@@ -20,11 +20,11 @@ AutoSelect existe para que el usuario y su familia comparen los autos selecciona
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **22 de 27 etapas resueltas (81%): 21 completadas y una omitida por decisión del usuario. Siguiente: paso 23 — validación de JSON (requiere aprobación previa del alcance).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **23 de 27 etapas resueltas (85%): 22 completadas y una omitida por decisión del usuario. Siguiente: paso 24 — adaptación responsive de la tabla principal (requiere aprobación previa del alcance).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **23 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El siguiente paso es el 23; primero presentar su alcance y esperar aprobación.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. El siguiente paso es el 24; primero presentar su alcance y esperar aprobación.
 
 ### Resumen operativo
 
@@ -86,6 +86,12 @@ En el control existente «Ordenar» se añade «Ranking (comparativa)». Ordena 
 
 Estrella en cada tarjeta, independiente de la casilla de comparación. «Comparar favoritos» selecciona exclusivamente los favoritos de todas las marcas (activa «Todas»); si no hay favoritos, está deshabilitado. Las estrellas se guardan por ID en el navegador, sin sincronización entre dispositivos; los autos retirados del catálogo se ignoran y los nuevos pueden marcarse sin modificar código. No hay nuevas páginas, filtros ni datos de catálogo. Véase [Tarjetas](docs/tarjetas-vehiculos.md#paso-21--favoritos).
 
+### Paso 23 completado: validación de JSON
+
+Dos pruebas adicionales en la batería existente: los 10 JSON son legibles; grupos, claves y formatos de filas son válidos; los catálogos tienen identidad, tipos, fechas, monedas e IDs únicos correctos. Se verifican casos inválidos y se admiten valores pendientes (`null` u omitidos), así como catálogos de distinto tamaño. Sin dependencias, nuevos esquemas, cambios de datos ni cambios al sitio.
+
+Para validar los JSON tras editar un auto, ejecutar `node --test --test-name-pattern="^JSON:" tests/regression.test.cjs`. La batería completa (`node --test tests/regression.test.cjs`) también conserva auditorías y regresiones de los 11 prospectos actuales; al modificar el catálogo, ajustar las expectativas específicas y mantener la trazabilidad de las vistas existentes. Las pruebas comprueban estructura y coherencia, no sustituyen la verificación de fuentes oficiales.
+
 ## Plan de trabajo (27 pasos)
 
 | Paso | Objetivo | Estado |
@@ -112,13 +118,13 @@ Estrella en cada tarjeta, independiente de la casilla de comparación. «Compara
 | 20 | Ranking comparativo | ✅ Completado |
 | 21 | Gestión de favoritos sin excluir vehículos del catálogo | ✅ Completado |
 | 22 | Ficha individual de cada vehículo | ⏭️ Omitido por decisión del usuario |
-| **23** | **Validación simple de los JSON existentes, sin sobreingeniería** | ⬜ Siguiente (requiere aprobación) |
-| 24 | Adaptación responsive de la tabla principal (móvil, tablet, escritorio) | ⬜ Pendiente |
+| 23 | Validación simple de los JSON existentes, sin sobreingeniería | ✅ Completado |
+| **24** | **Adaptación responsive de la tabla principal (móvil, tablet, escritorio)** | ⬜ Siguiente (requiere aprobación) |
 | 25 | Pruebas funcionales y visuales de lo existente | ⬜ Pendiente |
 | 26 | Documentación sencilla para agregar, eliminar y actualizar vehículos | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y la siguiente es la 23, pendiente de aprobación de alcance.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y la siguiente es la 24, pendiente de aprobación de alcance.
 
 ## Catálogo inicial
 
@@ -169,7 +175,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
 | `costo-beneficio.html`, `js/value.js` | Inversión, diferencia frente al precio mínimo y nueve contrastes de versión derivados de evidencia e histórico |
 | `costos-uso.html`, `js/costs.js`, `data/maintenance.json` | Escenario editable, combustible y tarifas trazables de mantenimiento básico |
-| `tests/regression.test.cjs` | Veintitrés pruebas automatizadas de regresión |
+| `tests/regression.test.cjs` | Veinticinco pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento

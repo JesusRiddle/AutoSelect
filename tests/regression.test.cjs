@@ -11,6 +11,64 @@ const fields = json("comparison-fields").flatMap(([,r])=>r);
 const source = fs.readFileSync(path.join(root,"js/app.js"),"utf8");
 const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestCells,advantagePoints,rankByPoints,scoreText,restoreFavorites};")({});
 const by = id=>cars.find(c=>c.id===id);
+
+// Validación del catálogo editable, independiente de cuántos vehículos contiene.
+// Un atributo pendiente puede omitirse o ser null; un dato conocido conserva su tipo.
+function validateCatalog(data,brand,ids=new Set()){
+ const nonempty=v=>typeof v==="string"&&v.trim().length>0;
+ const date=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&new Date(v).toJSON()?.slice(0,10)===v;
+ assert.equal(data.schemaVersion,2,brand+" schemaVersion");
+ assert.equal(data.market,"MX",brand+" market");
+ assert.ok(date(data.updatedAt),brand+" updatedAt");
+ assert.ok(Array.isArray(data.vehicles),brand+" vehicles");
+ for(const c of data.vehicles){
+  const at=brand+" / "+c?.id;
+  assert.ok(c&&typeof c==="object"&&!Array.isArray(c),at);
+  assert.match(c.id,/^[a-z0-9]+(?:-[a-z0-9]+)*$/,at+" id");
+  assert.ok(!ids.has(c.id),at+" ID duplicado");ids.add(c.id);
+  assert.equal(c.brand,brand,at+" brand");
+  for(const k of ["model","version","body"])assert.ok(nonempty(c[k]),at+" "+k);
+  assert.ok(Number.isInteger(c.year)&&c.year>0,at+" year");
+  assert.equal(c.currency,"MXN",at+" currency");
+  if(c.price!=null){assert.ok(Number.isFinite(c.price)&&c.price>0,at+" price");assert.ok(["Contado","Precio de lista","Referencia de contado"].includes(c.priceType),at+" priceType");assert.ok(date(c.priceCheckedAt),at+" priceCheckedAt");}
+  for(const k of ["engineDisplacementL","hp","torque","city","combined","length","height","trunk","screenIn","wheelDiameterIn"])if(c[k]!=null)assert.ok(Number.isFinite(c[k])&&c[k]>0,at+" "+k);
+  for(const k of ["cylinders","airbags"])if(c[k]!=null)assert.ok(Number.isInteger(c[k])&&c[k]>=0,at+" "+k);
+  for(const k of ["startButton","proximity","entryKeyless","reverseCamera","reverseSensors","hasTouchscreen","androidAuto","carplay","wirelessAndroidAuto","wirelessCarplay","steeringControls","steeringHeight","steeringDepth","centerArmrest","rearUsb","powerMirrors","ledDrl","onstar","tpms","esc"])if(c[k]!=null)assert.equal(typeof c[k],"boolean",at+" "+k);
+  for(const k of ["engineAspiration","transmission","airConditioning","wheelMaterial","rearBrakes"])if(c[k]!=null)assert.ok(nonempty(c[k]),at+" "+k);
+  if(c.keylessAccessMode!=null)assert.ok(["automatic","handle","none","automatic_no_handle_unknown","secondary_method_unknown"].includes(c.keylessAccessMode),at+" keylessAccessMode");
+  if(c.trunkMethod!=null)assert.ok(["VDA","SAE"].includes(c.trunkMethod),at+" trunkMethod");
+ }
+}
+test("JSON: archivos legibles, grupos, filas y formatos válidos",()=>{
+ for(const file of fs.readdirSync(path.join(root,"data")).filter(f=>f.endsWith(".json")))assert.doesNotThrow(()=>json(file.slice(0,-5)),file);
+ const formats=new Set(["money","integer","decimal1","decimal2","meters","cash","engine","keyless","screen","connectivity","wheels","brandFeature","trunk"]);
+ for(const name of ["fields","comparison-fields"]){
+  const groups=json(name),keys=new Set(),titles=new Set();
+  for(const [title,rows] of groups){
+   assert.ok(typeof title==="string"&&title.trim()&&!titles.has(title),name+" grupo");titles.add(title);
+   assert.ok(Array.isArray(rows)&&rows.length,name+" "+title);
+   for(const row of rows){
+    assert.ok(Array.isArray(row)&&[2,3].includes(row.length),name+" fila");
+    const [key,label,format]=row;
+    assert.ok(typeof key==="string"&&key.trim()&&!keys.has(key),name+" clave "+key);keys.add(key);
+    assert.ok(typeof label==="string"&&label.trim(),name+" "+key+" etiqueta");
+    assert.ok(format===undefined||formats.has(format),name+" "+key+" formato");
+   }
+  }
+ }
+});
+test("JSON: catálogo editable, tipos y casos inválidos con diagnóstico",()=>{
+ const ids=new Set();
+ for(const [i,data] of datasets.entries())validateCatalog(data,["Chevrolet","Nissan","Kia"][i],ids);
+ const sample=structuredClone(datasets[0]),car=sample.vehicles[0];
+ const single=(changes)=>({...sample,vehicles:[{...car,...changes}]});
+ for(const [changes,field] of [[{id:""},/id/],[{brand:"Kia"},/brand/],[{model:" "},/model/],[{year:"2026"},/year/],[{price:"384600"},/price/],[{startButton:"false"},/startButton/],[{combined:0},/combined/],[{priceCheckedAt:"2026-02-30"},/priceCheckedAt/],[{trunkMethod:"desconocido"},/trunkMethod/]])assert.throws(()=>validateCatalog(single(changes),"Chevrolet"),field);
+ assert.throws(()=>validateCatalog({...sample,vehicles:[car,car]},"Chevrolet"),/ID duplicado/);
+ assert.doesNotThrow(()=>validateCatalog(single({startButton:null,combined:null,trunkMethod:null}),"Chevrolet"));
+ assert.doesNotThrow(()=>validateCatalog({...sample,vehicles:[]},"Chevrolet"));
+ assert.doesNotThrow(()=>validateCatalog({...sample,vehicles:[car,{...car,id:"auto-nuevo"}]},"Chevrolet"));
+});
+
 test("catálogo: 11 versiones, 31 filas, IDs únicos",()=>{
  assert.equal(cars.length,11);assert.ok(cars.every(c=>!("finalist" in c)));
  assert.doesNotMatch(fs.readFileSync(path.join(root,"index.html"),"utf8"),/finalist/i);
