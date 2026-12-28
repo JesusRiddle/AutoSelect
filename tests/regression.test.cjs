@@ -563,7 +563,7 @@ test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=
  assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
  for(const page of ["historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
  assert.match(fs.readFileSync(path.join(root,"analisis.html"),"utf8"),/styles\.css\?v=24\.1/);
- assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=1\.0\.2/);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=1\.0\.3/);
 });
 
 test("servicios documentados: perfiles y fichas, tarifas y fuentes preservadas",()=>{
