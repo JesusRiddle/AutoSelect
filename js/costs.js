@@ -43,7 +43,7 @@ if(typeof document!=="undefined"){
  function createTable(rows){
   const wrap=el("div","table-wrap costs-table");wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Comparación de costos de uso");
   const table=el("table"),head=el("thead"),header=el("tr"),body=el("tbody");
-  for(const h of ["Vehículo","Combinado (km/L)","Litros/año","Gasolina/mes","Gasolina/año","Gasolina período","Servicio básico período","Suma estimada período"]){const th=el("th","",h);th.scope="col";header.append(th);}
+  for(const h of ["Vehículo","Combinado (km/L)","Litros/año","Gasolina mensual","Gasolina anual","Gasolina período","Servicio básico período","Suma estimada período"]){const th=el("th","",h);th.scope="col";header.append(th);}
   head.append(header);table.append(head,body);wrap.append(table);
   for(const {car,fuel,service,total} of rows){
    const tr=el("tr"),th=el("th");th.scope="row";th.setAttribute("data-brand",car.brand.toLowerCase());

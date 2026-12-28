@@ -15,7 +15,7 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–18 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. La batería vigente consta de **20 pruebas de regresión aprobadas**. El siguiente paso autorizable es el 19, sistema de puntuación con criterios previamente acordados; no iniciarlo hasta recibir instrucción expresa.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–18 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **20 pruebas de regresión aprobadas**. El siguiente paso autorizable es el 19, sistema de puntuación con criterios previamente acordados; no iniciarlo hasta recibir instrucción expresa.
 
 ### Resumen operativo
 
