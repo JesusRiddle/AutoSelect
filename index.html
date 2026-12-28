@@ -11,6 +11,14 @@
 <div class="selection-head"><h2 id="vehicles-title" tabindex="-1">Vehículos <span id="count" class="count"></span></h2><div><button id="all" type="button" disabled>Seleccionar visibles</button><button id="none" type="button" class="quiet" disabled>Limpiar visibles</button><button id="favorites" type="button" disabled>Comparar favoritos</button><a class="section-link" href="#compare-title">Ir a comparativa</a></div></div>
 <div id="cars" class="cars" aria-label="Seleccionar vehículos"></div>
 </section>
+<div id="photo-modal" class="photo-modal" hidden aria-hidden="true">
+<div class="photo-modal-backdrop" data-close-photo></div>
+<section class="photo-modal-dialog" role="dialog" aria-modal="true" aria-label="Fotografía del vehículo">
+<button class="photo-modal-close" type="button" aria-label="Cerrar fotografía">×</button>
+<img class="photo-modal-image" alt="">
+<p class="photo-modal-caption"></p>
+</section>
+</div>
 <section class="comparison" aria-labelledby="compare-title">
 <div class="section-head"><div><h2 id="compare-title" tabindex="-1">Comparativa</h2><p id="summary" role="status"></p></div><div class="tools"><a class="section-link" href="#vehicles-title">Volver a vehículos</a><label><input type="checkbox" id="different" disabled> Solo diferencias</label><button id="csv" type="button" disabled>Exportar CSV</button></div></div>
 <p class="comparison-legend">Verde: ventaja entre datos documentados y comparables; empates incluidos. Cajuela: por método de medición. Sin ganador si todos empatan.</p>

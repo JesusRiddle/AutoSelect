@@ -213,6 +213,16 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .vehicle-photo-frame img { display:block; width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; }
 .vehicle-photo-empty { color:var(--muted); font-size:12px; text-align:center; padding:8px; }
 .car .vehicle-photo-caption { position:absolute; bottom:3px; left:6px; max-width:calc(100% - 16px); padding:1px 5px; border-radius:5px; color:var(--ink); background:rgba(255,255,255,.94); font-size:10px; line-height:1.35; }
+.vehicle-photo-frame img[role="button"] { cursor:zoom-in; }
+.vehicle-photo-frame img[role="button"]:focus-visible { outline:3px solid var(--focus); outline-offset:-3px; }
+.photo-modal[hidden] { display:none; }
+.photo-modal { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:24px; }
+.photo-modal-backdrop { position:absolute; inset:0; background:rgba(5,13,24,.86); }
+.photo-modal-dialog { position:relative; display:grid; justify-items:center; gap:10px; width:min(100%,1100px); max-height:100%; padding:18px; border-radius:14px; background:var(--surface); box-shadow:0 18px 60px #0008; }
+.photo-modal-image { display:block; max-width:100%; max-height:calc(100vh - 120px); object-fit:contain; }
+.photo-modal-caption { text-align:center; font-size:13px; }
+.photo-modal-close { position:absolute; top:8px; right:8px; z-index:1; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:var(--nav); color:white; font-size:28px; line-height:1; }
+.photo-modal-open { overflow:hidden; }
 
 /* Paso 15: evaluación documental, independiente del comparador y sus filtros. */
 .analysis-context { margin-bottom:20px; font-size:13px; }

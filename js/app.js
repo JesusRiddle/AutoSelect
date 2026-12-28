@@ -101,11 +101,23 @@ function renderVehiclePhoto(c){
  const caption=el("small","vehicle-photo-caption",p?(p.status==="illustrative"?"Ilustrativa · ":"")+p.caption:"Foto pendiente");
  function fallback(message){frame.replaceChildren(el("span","vehicle-photo-empty",message));caption.textContent=message==="Foto pendiente"?"Sin fotografía autorizada":"Foto no disponible";}
  if(p){
-  const img=el("img");img.alt=p.alt;img.width=p.width;img.height=p.height;img.loading="lazy";img.decoding="async";
+  const img=el("img");img.alt=p.alt;img.width=p.width;img.height=p.height;img.loading="lazy";img.decoding="async";img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Ampliar foto: "+p.alt);
+  const open=()=>openPhoto(img,p.caption);img.onclick=open;img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}};
   img.onerror=()=>fallback("Foto no disponible");img.src=p.path;frame.append(img);
  }else fallback("Foto pendiente");
  block.append(frame,caption);return block;
 }
+function openPhoto(source,caption){
+ const modal=$("photo-modal"),image=modal.querySelector(".photo-modal-image");
+ image.src=source.src;image.alt=source.alt;modal.querySelector(".photo-modal-caption").textContent=caption;
+ modal.hidden=false;modal.setAttribute("aria-hidden","false");document.body.classList.add("photo-modal-open");modal.querySelector(".photo-modal-close").focus();
+}
+function closePhoto(){
+ const modal=$("photo-modal");if(modal.hidden)return;
+ modal.hidden=true;modal.setAttribute("aria-hidden","true");modal.querySelector(".photo-modal-image").removeAttribute("src");document.body.classList.remove("photo-modal-open");
+}
+$("photo-modal").addEventListener("click",event=>{if(event.target.closest("[data-close-photo],.photo-modal-close"))closePhoto();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closePhoto();});
 function renderCars(){
  const list=visible(),root=$("cars");root.replaceChildren();$("count").textContent="("+list.length+")";
  for(const c of list){
