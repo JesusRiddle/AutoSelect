@@ -183,6 +183,7 @@ function highlightFavorites(){
 function comparisonHeader(c){
  const th=el("th","compare-vehicle");th.scope="col";th.setAttribute("data-vehicle",c.id);th.setAttribute("data-brand",c.brand.toLowerCase());
  th.append(el("span","compare-brand",c.brand+" · "+c.year),el("strong","compare-model",c.model),el("span","compare-version",c.version));
+ if(state.favorites.has(c.id)){const star=el("span","favorite-indicator","★");star.setAttribute("aria-label","Favorito");th.append(star);}
  return th;
 }
 function comparisonSources(cars){

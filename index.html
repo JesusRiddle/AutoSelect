@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es-MX">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoSelect | Comparador de autos</title><meta name="description" content="Comparativas de precios, motor, equipamiento y seguridad de automóviles en México."><meta name="theme-color" content="#102238"><link rel="icon" type="image/png" href="assets/mark.png"><link rel="stylesheet" href="css/styles.css?v=1.0.4"><script defer src="js/app.js?v=1.0.4"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoSelect | Comparador de autos</title><meta name="description" content="Comparativas de precios, motor, equipamiento y seguridad de automóviles en México."><meta name="theme-color" content="#102238"><link rel="icon" type="image/png" href="assets/mark.png"><link rel="stylesheet" href="css/styles.css?v=1.0.3"><script defer src="js/app.js?v=1.0.2"></script></head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand" href="./" aria-label="AutoSelect inicio"><img class="mark" src="assets/mark.png" width="38" height="38" alt=""><span class="wordmark">Auto<span>Select</span></span></a><nav class="nav-links" aria-label="Navegación principal"><a href="./" aria-current="page">Comparador</a><a href="analisis.html">Pros y contras</a><a href="costo-beneficio.html">Costo-beneficio</a><a href="historico.html">Histórico de precios</a><a href="https://github.com/JesusRiddle/AutoSelect" class="nav-repo">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
 <main class="wrap">
@@ -12,8 +12,8 @@
 <div id="cars" class="cars" aria-label="Seleccionar vehículos"></div>
 </section>
 <section class="comparison" aria-labelledby="compare-title">
-<div class="section-head"><div><h2 id="compare-title" tabindex="-1">Comparativa</h2><p id="summary" role="status"></p></div></div>
-<p class="comparison-legend">Verde: ventaja entre datos comparables; los empates también cuentan.</p>
+<div class="section-head"><div><h2 id="compare-title" tabindex="-1">Comparativa</h2><p id="summary" role="status"></p></div><div class="tools"><a class="section-link" href="#vehicles-title">Volver a vehículos</a><label><input type="checkbox" id="different" disabled> Solo diferencias</label><button id="csv" type="button" disabled>Exportar CSV</button></div></div>
+<p class="comparison-legend">Verde: ventaja entre datos documentados y comparables; empates incluidos. Cajuela: por método de medición. Sin ganador si todos empatan.</p>
 <div id="table" aria-live="polite"><p class="empty">Cargando comparativa…</p></div>
 </section>
 <noscript><p class="notice">Activa JavaScript para cargar los catálogos y comparar vehículos.</p></noscript></main><footer class="wrap">AutoSelect · México · <a href="https://github.com/JesusRiddle/AutoSelect/tree/main/data">Datos editables</a> · <a href="https://github.com/JesusRiddle/AutoSelect/blob/main/docs/fotografias.md">Créditos y fotografías oficiales</a></footer>

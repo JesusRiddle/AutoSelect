@@ -295,11 +295,17 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 
 .comparison-table .score-row th,.comparison-table .score-row td { background:#E7EEF5; font-weight:750; border-top:2px solid var(--line); }
 
-/* El marco no cambia el ancho ni sustituye la ventaja verde. */
 .comparison-table [data-favorite] {
-  --gold:#D69A1C;
-  box-shadow:inset 3px 0 var(--gold),inset -3px 0 var(--gold),var(--edge,inset 0 0 transparent);
+  background-color:#FFF8E8 !important;
 }
-.comparison-table thead [data-favorite] { --gold:#FFD05A; --edge:inset 0 3px var(--gold); }
-.comparison-table tfoot [data-favorite] { --edge:inset 0 -3px var(--gold); }
-.comparison-table .best[data-favorite] { --edge:inset 6px 0 #268449; }
+.comparison-table .best[data-favorite] {
+  background-color:#DBF3E2 !important;
+}
+.favorite-indicator {
+  display:inline-block;
+  margin-left:5px;
+  color:#FFD05A;
+  font-size:1.1em;
+  line-height:1;
+  vertical-align:baseline;
+}
