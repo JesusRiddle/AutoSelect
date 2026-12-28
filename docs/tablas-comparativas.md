@@ -13,7 +13,7 @@
 ## Pruebas
 
 - Nueve pruebas automatizadas de regresión aprobadas: 31 características, 341 valores, filtros, selección y CSV, fuentes y precios, y fotografías. Se verifican las tres líneas de cabecera, la fila final de fuentes por ID y su correspondencia al ordenar y activar Solo diferencias.
-- La auditoría integral de dispositivos sigue reservada para el paso 24.
+- La verificación de la tabla en distintos anchos se documenta en el paso 24.
 
 El paso 14 fue completado posteriormente (véase [Navegación y filtros](navegacion-filtros.md)).
 
@@ -46,4 +46,4 @@ La opción «Ranking (comparativa)» del selector existente ordena las columnas 
 - Primera columna fija de 164 px en escritorio y adaptable entre 106 y 132 px en pantallas de hasta 680 px, para no desperdiciar espacio en la lectura de vehículos.
 - Las cabeceras de vehículos pueden envolver texto en móvil; no se oculta ni trunca información. Los títulos de grupo se mantienen anclados a la izquierda de la tabla al desplazarla horizontalmente.
 - El desplazamiento sigue contenido en la tabla; se conservan las 31 características, el resumen, los enlaces y los controles existentes. No se modifican los datos ni las vistas secundarias.
-- Las 25 pruebas de regresión pasan; la estructura de las filas de grupo queda cubierta. Comprobación visual en móvil/tablet pendiente (no disponible emulación de tamaño en el navegador remoto; Chromium local no pudo iniciarse).
+- Las 25 pruebas de regresión pasan; la estructura de las filas de grupo queda cubierta. Se comprobó en Chromium a 320, 390, 768, 1024 y 1366 px, al inicio y al final del desplazamiento horizontal. La página no desborda y la primera columna permanece fija. Se ajustó el espacio lateral de los datos para evitar partir «velocidades» en tablet.

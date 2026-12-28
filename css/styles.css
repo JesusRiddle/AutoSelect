@@ -159,6 +159,7 @@ footer a { color: var(--accent); }
 .comparison-table thead .first,.comparison-table tbody th:not([colspan]),.comparison-table tfoot th { width:164px; min-width:164px; max-width:164px; }
 .comparison-table thead th { vertical-align:top; padding-block:12px; }
 .comparison-table .compare-vehicle { min-width:87px; }
+.comparison-table tbody td { padding-inline:7px; }
 .compare-vehicle > span,.compare-vehicle > strong { display:block; white-space:nowrap; }
 .compare-brand { color:var(--mint); font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.055em; }
 .compare-model { color:var(--nav-text); font-size:14px; font-weight:750; line-height:1.35; margin-block:2px; }

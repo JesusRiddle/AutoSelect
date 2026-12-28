@@ -19,11 +19,11 @@ AutoSelect existe para que el usuario y su familia comparen los autos selecciona
 
 ## Estado y punto de continuación
 
-**Actualización:** 28/12/2026. **23 de 27 etapas resueltas (85%): 22 completadas y una omitida por decisión del usuario. Paso 24 — adaptación responsive de la tabla principal: alcance aprobado, cambios implementados; pendiente comprobación visual en móvil y tablet.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 28/12/2026. **24 de 27 etapas resueltas (89%).** 23 completadas y una omitida por decisión del usuario. Paso 24 verificado en Chromium con tamaños de móvil, tablet y escritorio.
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El paso 18 se simplificó por petición expresa: se retiró el simulador de costos y los servicios documentados se integraron en las fichas de Pros y contras. La antigua URL solo redirige. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. El paso 24 fue aprobado e implementado. Pendiente comprobación visual en móvil y tablet; no avanzar al 25 hasta cerrarla y obtener aprobación de su alcance.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El paso 18 se simplificó por petición expresa: se retiró el simulador de costos y los servicios documentados se integraron en las fichas de Pros y contras. La antigua URL solo redirige. La batería vigente consta de **25 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El paso 23 añade validaciones simples de JSON a las pruebas existentes, sin dependencias ni cambios visuales. El paso 24 está verificado. El paso 25 requiere aprobación previa del alcance.
 
 ### Resumen operativo
 
@@ -91,9 +91,9 @@ Dos pruebas adicionales en la batería existente: los 10 JSON son legibles; grup
 
 Para validar los JSON tras editar un auto, ejecutar `node --test --test-name-pattern="^JSON:" tests/regression.test.cjs`. La batería completa (`node --test tests/regression.test.cjs`) también conserva auditorías y regresiones de los 11 prospectos actuales; al modificar el catálogo, ajustar las expectativas específicas y mantener la trazabilidad de las vistas existentes. Las pruebas comprueban estructura y coherencia, no sustituyen la verificación de fuentes oficiales.
 
-### Paso 24 en verificación: tabla responsive
+### Paso 24 completado: tabla responsive
 
-Cambios mínimos limitados a la tabla del comparador: la primera columna fija se adapta al ancho de pantalla (106–132 px en móvil); las cabeceras de vehículos pueden envolver textos largos en móvil y los nombres de grupos permanecen fijos al desplazarse horizontalmente. Se conservan las 31 características, enlaces, controles, colores y todos los datos. Sin nuevas vistas ni filtros. Las 25 pruebas de regresión pasan, incluida la estructura de grupos. Pendiente comprobación visual en móvil y tablet, pues el navegador local no pudo iniciarse y el navegador remoto no permitió emular esos tamaños. No dar por cerrado el paso hasta verificarlo. Véase [Tablas comparativas](docs/tablas-comparativas.md#paso-24--responsive).
+Cambios mínimos limitados a la tabla del comparador: la primera columna fija se adapta al ancho de pantalla (106–132 px en móvil); las cabeceras de vehículos pueden envolver textos largos en móvil y los nombres de grupos permanecen fijos al desplazarse horizontalmente. Se conservan las 31 características, enlaces, controles, colores y todos los datos. Sin nuevas vistas ni filtros. Las 25 pruebas de regresión pasan, incluida la estructura de grupos. Se verificó la tabla en Chromium a 320, 390, 768, 1024 y 1366 px. Véase [Tablas comparativas](docs/tablas-comparativas.md#paso-24--responsive).
 
 ## Plan de trabajo (27 pasos)
 
@@ -122,12 +122,12 @@ Cambios mínimos limitados a la tabla del comparador: la primera columna fija se
 | 21 | Gestión de favoritos sin excluir vehículos del catálogo | ✅ Completado |
 | 22 | Ficha individual de cada vehículo | ⏭️ Omitido por decisión del usuario |
 | 23 | Validación simple de los JSON existentes, sin sobreingeniería | ✅ Completado |
-| **24** | **Adaptación responsive de la tabla principal (móvil, tablet, escritorio)** | 🟡 Implementado; pendiente verificación visual móvil/tablet |
+| **24** | **Adaptación responsive de la tabla principal (móvil, tablet, escritorio)** | ✅ Completado |
 | 25 | Pruebas funcionales y visuales de lo existente | ⬜ Pendiente |
 | 26 | Documentación sencilla para agregar, eliminar y actualizar vehículos | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y la 24 está en verificación; el 25 requiere aprobación previa.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y la 24 está completa; el 25 requiere aprobación previa.
 
 ## Catálogo inicial
 
@@ -220,4 +220,4 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 
 ### Incertidumbres pendientes
 
-Consultar cotizaciones finales con distribuidores; verificar atributos y métodos de medición pendientes sin convertir referencias parciales en hechos. La revisión técnica por campo se apoya en auditorías previas; no todos los valores constituyen una inspección física ni se volvieron a comprobar exhaustivamente en el paso 09. La validación simple de JSON está completada; la comprobación visual responsive en móvil/tablet y la auditoría v1.0 siguen pendientes. La puntuación y el ranking opcional reflejan únicamente las ventajas visibles; no son una evaluación ponderada ni una recomendación absoluta.
+Consultar cotizaciones finales con distribuidores; verificar atributos y métodos de medición pendientes sin convertir referencias parciales en hechos. La revisión técnica por campo se apoya en auditorías previas; no todos los valores constituyen una inspección física ni se volvieron a comprobar exhaustivamente en el paso 09. La validación simple de JSON está completada; quedan pendientes las pruebas generales y la auditoría v1.0. La puntuación y el ranking opcional reflejan únicamente las ventajas visibles; no son una evaluación ponderada ni una recomendación absoluta.
