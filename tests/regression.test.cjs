@@ -178,6 +178,56 @@ test("histórico: variaciones y cambios de modalidad sin falsas comparaciones",(
  assert.equal(hp.validObservation({...o,priceType:"Crédito"}),false);assert.equal(hp.validObservation({...o,currency:"USD"}),false);assert.equal(hp.validObservation({...o,date:"2027-02-30"}),false);assert.throws(()=>hp.summarize([o,{...o,amount:1}]));
 });
 
+test("histórico: base y última variación independientes, referencias no verificadas y fuentes",()=>{
+ const r=json("sources"),h=json("price-history");
+ assert.deepEqual(Object.keys(h.observations).sort(),cars.map(c=>c.id).sort());
+ for(const c of cars){
+  const v=r.vehicles[c.id],s=hp.summarize(h.observations[c.id]),source=r.sources[v.priceSourceId];
+  assert.equal(v.year,c.year);assert.equal(s.latest.sourceId,v.priceSourceId);
+  assert.equal(s.latest.sourceUrl,source.url);assert.equal(v.priceCheckedAt,c.priceCheckedAt);
+  assert.ok(v.fields.cashPrice.sourceIds.includes(s.latest.sourceId));
+  assert.equal(v.fields.cashPrice.evidenceDate,c.priceCheckedAt);
+  assert.ok((c.priceType==="Contado"?["official-price"]:["official-list-price","official-spec-price"]).includes(source.role));
+ }
+ const a={...h.observations["chevrolet-aveo-hb"][0],amount:400000},
+ b={...a,date:"2027-01-10",amount:420000},c={...b,date:"2027-02-10",amount:410000};
+ const s=hp.summarize([c,a,b]);
+ assert.equal(s.difference,10000);assert.equal(s.percent,2.5);
+ assert.equal(s.lastDifference,-10000);assert.equal(s.lastPercent,-10000/420000*100);
+ assert.match(hp.variation(s).text,/↑/);assert.match(hp.variation(s,"last").text,/↓/);
+ assert.equal(hp.summarize([a,b,{...c,amount:b.amount}]).lastDifference,0);
+ assert.equal(hp.summarize([a]).lastDifference,null);
+ const ref=hp.summarize([a,b].map(o=>({...o,priceType:"Referencia de contado"})));
+ assert.equal(ref.difference,null);assert.equal(ref.lastDifference,null);assert.equal(ref.comparable,false);
+ const reset=hp.summarize([a,{...b,priceType:"Precio de lista"},c]);
+ assert.equal(reset.lastDifference,null);assert.equal(reset.difference,null);assert.equal(reset.series.length,1);
+ for(const bad of [{amount:NaN},{amount:0},{amount:1.5},{sourceId:" "},{sourceUrl:"https://"},{sourceUrl:"https://user:pass@example.com"},{sourceUrl:"javascript:alert(1)"}])assert.equal(hp.validObservation({...a,...bad}),false);
+});
+
+test("histórico: resumen, selección, detalle y cambios con DOM simulado",async()=>{
+ const vm=require("node:vm"),elements=new Map(),errors=[];
+ function node(tag){
+  return {tag,children:[],textContent:"",value:"",attributes:{},setAttribute(k,v){this.attributes[k]=v},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},get firstChild(){return this.children[0]},focus(){},scrollIntoView(){},getContext(){return null}};
+ }
+ const get=id=>{if(!elements.has(id))elements.set(id,node(id));return elements.get(id)};
+ get("history-brand").value="Todas";
+ const data=json("price-history"),id=cars[0].id,a=data.observations[id][0];
+ // Datos ficticios únicamente en memoria de prueba.
+ data.observations[id].push({...a,date:"2027-01-10",amount:a.amount+20000},{...a,date:"2027-02-10",amount:a.amount+10000});
+ const ctx=vm.createContext({document:{getElementById:get,createElement:node},fetch:async url=>({ok:true,json:async()=>url.includes("price-history")?data:json(url.split("/").at(-1).replace(".json",""))}),Intl,URL,console:{error:e=>errors.push(e)}});
+ vm.runInContext(fs.readFileSync(path.join(root,"js/history.js"),"utf8"),ctx);
+ await new Promise(r=>setImmediate(r));
+ assert.equal(errors.length,0);assert.equal(get("history-count").textContent,"11 vehículos");
+ const rows=()=>get("history-summary").children[0].children[0].children[1].children;
+ assert.equal(rows().length,11);assert.match(rows()[0].children[3].textContent,/↑/);assert.match(rows()[0].children[3].children[0].textContent,/↓/);
+ rows()[0].children[0].children[0].onclick();
+ const card=get("history-detail").children[0],metrics=card.children.find(n=>n.className==="history-metrics");
+ assert.equal(metrics.children.length,3);assert.match(metrics.children[1].children[1].textContent,/↑/);assert.match(metrics.children[2].children[1].textContent,/↓/);
+ assert.equal(card.children.at(-1).children[0].children[1].children.length,3);
+ get("history-brand").value="Kia";get("history-brand").onchange();assert.equal(rows().length,5);
+ assert.equal(get("history-car").value,"");
+});
+
 
 test("fotografías: cobertura, rutas individuales, alcance y formato local",()=>{
  const registry=json("vehicle-photos"),assetPaths=new Set();

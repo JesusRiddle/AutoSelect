@@ -190,6 +190,11 @@ footer a { color: var(--accent); }
 .history-neutral { color:var(--muted); }
 small.history-up { display:block; font-size:11px; margin-top:5px; }
 .history-detail-card { display:grid; gap:12px; min-width:0; }
+.history-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:0; }
+.history-metric { min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:var(--control-radius); padding:12px; }
+.history-metric dt { color:var(--muted); font-size:12px; font-weight:600; }
+.history-metric dd { margin:3px 0 0; font-weight:700; font-size:17px; font-variant-numeric:tabular-nums; }
+.history-metric dd.history-meta { font-size:12px; font-weight:400; }
 .history-detail-card h3 { font-size:18px; margin:0; }
 .history-chart { width:100%; height:260px; display:block; }
 .history-records table { min-width:560px; }

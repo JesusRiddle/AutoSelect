@@ -9,7 +9,7 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **15 de 27 pasos completados (56%). Siguiente: paso 16 — refinar y auditar precios de contado e histórico.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **16 de 27 pasos completados (59%). Siguiente: paso 17 — análisis costo-beneficio.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 - 11 versiones en igualdad de condiciones; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtro por marca, selección persistente, ordenamiento, solo diferencias, CSV.
@@ -41,6 +41,10 @@ Se consolidan los controles de marca y ordenamiento en una sola barra, se mantie
 
 Página independiente [Pros y contras](analisis.html) para analizar las 11 versiones sin filtros ni ranking. Incluye 114 puntos: ventajas, desventajas y comprobaciones documentales o de agencia, con contexto de uso urbano, comodidad, seguridad, rendimiento, espacio y diferencias de precio por versión. Cada punto enlaza internamente a hechos del catálogo y se marca pendiente de revisar cuando cambian sus datos base. No se modifica la comparativa ni se recotizan vehículos. Véase [Metodología](docs/ventajas-desventajas.md).
 
+### Paso 16 completado: precios e histórico
+
+Reauditoría del 27/12/2026: las 11 versiones coinciden con los importes ya registrados (tres de contado Chevrolet y ocho de lista Nissan/Kia); se comprobaron las tablas oficiales por año, versión y modalidad, incluidas las tablas Chevrolet incrustadas. No se cambia ningún importe ni se añade una observación artificial del mismo día. El histórico distingue la variación acumulada del tramo comparable y el último cambio, muestra ambos en el detalle con sus fechas y evita calcular variaciones para referencias históricas sin verificación. Se endurece la validación de importes, fechas, URLs e IDs sin incorporar filtros ni promociones. Véase [Auditoría de precios (16)](docs/auditoria-precios.md).
+
 ## Plan de trabajo (27 pasos)
 
 | Paso | Objetivo | Estado |
@@ -60,8 +64,8 @@ Página independiente [Pros y contras](analisis.html) para analizar las 11 versi
 | 13 | Refinar tablas comparativas | ✅ Completado |
 | 14 | Mejorar navegación y filtros existentes (sin agregar filtros) | ✅ Completado |
 | 15 | Ventajas y desventajas de cada prospecto | ✅ Completado |
-| **16** | **Refinar y auditar precios de contado e histórico (sin financiamiento)** | ⬜ Siguiente |
-| 17 | Análisis costo-beneficio | ⬜ Pendiente |
+| 16 | Refinar y auditar precios de contado e histórico (sin financiamiento) | ✅ Completado |
+| **17** | **Análisis costo-beneficio** | ⬜ Siguiente |
 | 18 | Costos de combustible y mantenimiento | ⬜ Pendiente |
 | 19 | Sistema de puntuación con criterios acordados | ⬜ Pendiente |
 | 20 | Ranking comparativo | ⬜ Pendiente |
@@ -73,7 +77,7 @@ Página independiente [Pros y contras](analisis.html) para analizar las 11 versi
 | 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 16.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 17.
 
 ## Catálogo inicial
 
@@ -121,7 +125,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `data/price-history.json` | Observaciones fechadas de precios por ID, moneda, modalidad y fuente |
 | `data/vehicle-photos.json`, `assets/vehicles/` | Registro de fotografías, archivos provisionales por ID y referencias WebP |
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
-| `tests/regression.test.cjs` | Once pruebas automatizadas de regresión |
+| `tests/regression.test.cjs` | Trece pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento
@@ -136,7 +140,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 1. Identificar la misma versión, año-modelo y moneda; verificar el campo de precio de contado publicado o lista oficial. No mezclar datos de versiones distintas.
 2. Actualizar los valores y sus fechas en el JSON de marca, y sus registros de evidencia asociados en `data/sources.json`. Diferenciar fecha de evidencia y fecha de acceso; reutilizar identificadores de fuente siempre que corresponda.
 3. Para precio, usar `price` numérico en MXN, `priceType` (`Contado`, `Precio de lista` o `Referencia de contado`) y `priceCheckedAt`. No usar `promo*` para ninguna vista nueva: esos campos solo son antecedentes de auditoría histórica.
-4. Añadir una observación fechada real al ID del vehículo en `data/price-history.json`; no borrar ni reconstruir observaciones previas. Si se vuelve a comprobar el mismo día, actualizar la observación de ese día, preservando los cambios en Git.
+4. Añadir una observación fechada real al ID del vehículo en `data/price-history.json`; no borrar ni reconstruir observaciones previas. Si se vuelve a comprobar el mismo día, actualizar la observación de ese día, preservando los cambios en Git. Si no cambia ningún valor ni la fecha, no duplicar la observación. Revisar cualquier análisis afectado antes de actualizar sus hechos de respaldo.
 5. Los precios y dimensiones no incluyen unidades en el JSON; las unidades se definen en las etiquetas de la comparativa. Una característica nueva requiere su clave en el catálogo y, si debe mostrarse, acuerdo del usuario y actualización de `data/comparison-fields.json`.
 6. Ejecutar pruebas, revisar diff y publicar sin sobrescribir cambios ajenos. GitHub Pages usa `main` y raíz del repositorio. Verificar estado del despliegue y, cuando sea posible, funcionalidad real; no presentar un commit como despliegue confirmado si sigue en espera.
 
@@ -156,6 +160,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - [Navegación y filtros (14)](docs/navegacion-filtros.md).
 - [Ventajas y desventajas (15)](docs/ventajas-desventajas.md).
 - [Histórico de precios y mantenimiento](docs/historico-precios.md).
+- [Auditoría de precios (16)](docs/auditoria-precios.md).
 
 ### Incertidumbres pendientes
 
