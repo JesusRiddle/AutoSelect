@@ -71,6 +71,9 @@ input { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; 
 .selection-head > div { display: flex; gap: 5px; flex-wrap: wrap; }
 .count { font-size: 13px; color: var(--muted); font-weight: 500; }
 .cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.car-slot { position:relative; display:grid; min-width:0; }
+.favorite-star { position:absolute; top:11px; left:11px; z-index:1; width:38px; height:38px; padding:0; font-size:25px; line-height:1; background:#fff; color:#475569; }
+.favorite-star[aria-pressed="true"] { color:#8A5500; background:#FFF5D6; border-color:#C58A25; }
 .car { position:relative; display:flex; flex-direction:column; min-width:0; padding:0; border:1px solid var(--line); border-radius:14px; background:var(--surface); cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:border-color .18s,box-shadow .18s; }
 .car:hover { border-color:var(--accent); box-shadow:0 5px 18px rgba(16,34,56,.09); }
 .car:has(input:checked) { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }

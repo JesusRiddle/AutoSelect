@@ -20,16 +20,16 @@ AutoSelect existe para que el usuario y su familia comparen los autos selecciona
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **20 de 27 pasos completados (74%). Siguiente: paso 21 — gestión de favoritos (requiere autorización).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **21 de 27 pasos completados (78%). Siguiente: paso 22 — ficha individual de cada vehículo (requiere autorización).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–20 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **22 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el siguiente paso autorizable es el 21, sin crear páginas adicionales y solo si aporta valor.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **23 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El siguiente paso autorizable es el 22, sujeto a KEEP IT SIMPLE.
 
 ### Resumen operativo
 
 - 11 versiones en igualdad de condiciones; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
-- Comparador funcional, filtro por marca, selección persistente, ordenamiento, solo diferencias, CSV.
+- Comparador funcional, filtro por marca, selección persistente, favoritos locales, ordenamiento, solo diferencias, CSV.
 - Enlaces a ficha técnica y fuente del precio en la última fila de documentación de cada columna. Cabeceras compactas por marca/año, modelo y versión.
 - Identidad visual azul noche/menta, fondos claros, monograma original y favicon; paleta definitiva aprobada: Chevrolet azul turquesa (#087D9C), Nissan coral (#BB513B), Kia violeta (#7053A2). Verde reservado a ventajas por rubro.
 - Histórico de precios por marca/vehículo, con gráfica, variación en MXN y porcentaje, fechas, fuente y modalidad. Línea base: **11 observaciones reales del 27/12/2026**; aún no hay una segunda observación comparable. No se actualiza automáticamente.
@@ -48,7 +48,7 @@ Las cabeceras replican la jerarquía de las tarjetas (marca/año, modelo, versi�
 
 ### Ajuste de catálogo posterior al paso 13
 
-Por decisión del usuario, los 11 vehículos forman parte del catálogo sin jerarquías ni exclusiones. Se retiró el filtro y el atributo de clasificación de los tres JSON. La selección inicial abarca los 11; se usa una nueva clave de almacenamiento para reiniciar una vez la selección anterior y conservar las selecciones posteriores. El paso 21 conserva solo la gestión de favoritos, sin excluir modelos del catálogo. Los precios, fichas, histórico e IDs no cambian.
+Por decisión del usuario, los 11 vehículos forman parte del catálogo sin jerarquías ni exclusiones. Se retiró el filtro y el atributo de clasificación de los tres JSON. La selección inicial abarca los 11; se usa una nueva clave de almacenamiento para reiniciar una vez la selección anterior y conservar las selecciones posteriores. El paso 21 añadió únicamente la gestión de favoritos, sin excluir modelos del catálogo. Los precios, fichas, histórico e IDs no cambian.
 
 ### Paso 14 completado: navegación y filtros existentes
 
@@ -82,6 +82,10 @@ El usuario acordó una sola fila «Puntos (ventajas verdes)» debajo de las 31 c
 
 En el control existente «Ordenar» se añade «Ranking (comparativa)». Ordena únicamente las columnas seleccionadas por puntos de mayor a menor, con empate de puesto (1, 1, 3). La misma fila cambia a «Puntos · puesto»; el CSV refleja ese orden y resultado. Las tarjetas conservan el orden por marca en ese modo, para que modificar la selección sea sencillo. No se asignan puestos si no hay ventajas documentadas o solo hay un vehículo. Sin nueva página, fila adicional ni ponderaciones. Véase [regla de ranking](docs/tablas-comparativas.md#paso-20--ranking-simple).
 
+### Paso 21 completado: favoritos
+
+Estrella en cada tarjeta, independiente de la casilla de comparación. «Comparar favoritos» selecciona exclusivamente los favoritos de todas las marcas (activa «Todas»); si no hay favoritos, está deshabilitado. Las estrellas se guardan por ID en el navegador, sin sincronización entre dispositivos; los autos retirados del catálogo se ignoran y los nuevos pueden marcarse sin modificar código. No hay nuevas páginas, filtros ni datos de catálogo. Véase [Tarjetas](docs/tarjetas-vehiculos.md#paso-21--favoritos).
+
 ## Plan de trabajo (27 pasos)
 
 | Paso | Objetivo | Estado |
@@ -106,15 +110,15 @@ En el control existente «Ordenar» se añade «Ranking (comparativa)». Ordena 
 | 18 | Costos de combustible y mantenimiento | ✅ Completado |
 | 19 | Sistema de puntuación con criterios acordados | ✅ Completado |
 | 20 | Ranking comparativo | ✅ Completado |
-| **21** | **Gestión de favoritos sin excluir vehículos del catálogo** | ⬜ Siguiente |
-| 22 | Ficha individual de cada vehículo | ⬜ Pendiente |
+| 21 | Gestión de favoritos sin excluir vehículos del catálogo | ✅ Completado |
+| **22** | **Ficha individual de cada vehículo** | ⬜ Siguiente |
 | 23 | Validación formal de los JSON | ⬜ Pendiente |
 | 24 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
 | 25 | Pruebas integrales funcionales y visuales | ⬜ Pendiente |
 | 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 21.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 22.
 
 ## Catálogo inicial
 
@@ -165,12 +169,12 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 | `analisis.html`, `js/analysis.js`, `data/prospect-analysis.json` | Ventajas, desventajas, comprobaciones y datos de respaldo por ID de vehículo |
 | `costo-beneficio.html`, `js/value.js` | Inversión, diferencia frente al precio mínimo y nueve contrastes de versión derivados de evidencia e histórico |
 | `costos-uso.html`, `js/costs.js`, `data/maintenance.json` | Escenario editable, combustible y tarifas trazables de mantenimiento básico |
-| `tests/regression.test.cjs` | Veintidós pruebas automatizadas de regresión |
+| `tests/regression.test.cjs` | Veintitrés pruebas automatizadas de regresión |
 | `docs/` | Informes de recuperación, auditorías, homologación, fuentes, identidad e histórico |
 
 ## Uso y mantenimiento
 
-- Selecciona marca, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones.
+- Selecciona marca, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones. Marca estrellas y usa «Comparar favoritos» para reemplazar la selección por tus favoritos de todas las marcas.
 - En la última fila «Documentación» de cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
 - Para ejecutar localmente: `python -m http.server 8000` y abrir `http://localhost:8000/`. No abrir directamente mediante `file://`.
 - Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, exclusión de créditos, 114 puntos de análisis, nueve contrastes costo-beneficio, paleta y contraste de lectura y fallos de carga.

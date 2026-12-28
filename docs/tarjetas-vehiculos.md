@@ -17,3 +17,11 @@
 - La comprobación de escritorio verifica el componente; la auditoría responsive integral corresponde al paso 24.
 
 Siguiente: paso 13, refinamiento de las tablas, previa autorización.
+
+## Paso 21 — favoritos
+
+- La estrella es un botón independiente de la etiqueta de selección; marcarla o desmarcarla no cambia la comparativa ni el ranking.
+- «Comparar favoritos» sustituye la selección por todos los favoritos, activa la marca «Todas» y conserva las tarjetas del catálogo. Deshabilitado cuando no hay favoritos.
+- Se persisten únicamente IDs en `localStorage` (`autoselect-favorites`), separados de la selección. Se descartan duplicados e IDs que ya no existen; si el almacenamiento falla, se puede usar la función durante la sesión.
+- El estado se indica con estrella llena/vacía y `aria-pressed`; no se usa verde (reservado para ventajas). Sin nuevos filtros, páginas ni archivos de datos.
+- Pruebas: inclusión/exclusión, persistencia, independencia, comparación entre marcas y datos almacenados inválidos.
