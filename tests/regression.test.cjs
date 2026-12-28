@@ -171,9 +171,16 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  const vm=require("node:vm");
  const elements=new Map();
  function node(tag){
-  return {tag,children:[],textContent:"",className:"",checked:false,disabled:false,value:"",attributes:{},setAttribute(k,v){this.attributes[k]=v},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},click(){}};
+  return {tag,children:[],textContent:"",className:"",checked:false,disabled:false,value:"",attributes:{},setAttribute(k,v){this.attributes[k]=v},toggleAttribute(k,on){if(on)this.attributes[k]="";else delete this.attributes[k]},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},click(){}};
  }
  const get=id=>{if(!elements.has(id))elements.set(id,node(id));return elements.get(id)};
+ get("table").querySelector=()=>{
+  const table=get("table").children[0]?.children[0];
+  if(!table)return null;
+  const rows=table.children.flatMap(section=>section.children.map(row=>({cells:row.children})));
+  rows[0].cells.forEach((cell,i)=>{cell.cellIndex=i;cell.dataset={vehicle:cell.attributes["data-vehicle"]};});
+  return {rows,tHead:{rows}};
+ };
  get("sort").value="brand";
  let blob,saved;const errors=[];const stored=new Map([["autoselect-selected-v1",JSON.stringify(cars.slice(0,-1).map(c=>c.id))]]);
  const ctx=vm.createContext({document:{getElementById:get,createElement:node},localStorage:{getItem:key=>stored.get(key)??null,setItem:(key,s)=>{stored.set(key,s);saved=s}},fetch:async url=>({ok:true,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)},Blob,URL:{createObjectURL:b=>{blob=b;return "blob:mock"},revokeObjectURL(){}},setTimeout:()=>{}});
@@ -290,14 +297,25 @@ get("different").checked=true;get("different").onchange();
  // Favoritos independientes de la selección, persistentes y recuperables entre marcas.
  assert.equal(get("favorites").disabled,true);
  assert.equal(stars()[0].attributes["aria-pressed"],"false");
+ const checkGold=ids=>{
+  const {rows}=get("table").querySelector();
+  for(const {cells} of rows){
+   if(cells.length===1)continue;
+   for(const [i,cell] of cells.entries())assert.equal("data-favorite" in cell.attributes,ids.includes(rows[0].cells[i].dataset.vehicle));
+  }
+ };
+ checkGold([]);
  const before=vm.runInContext("compared().length",ctx);
  stars()[0].onclick();stars().at(-1).onclick();
+ checkGold([cars[0].id,cars.at(-1).id]);
  assert.equal(stars()[0].attributes["aria-pressed"],"true");
  assert.equal(vm.runInContext("compared().length",ctx),before);
  assert.equal(get("favorites").disabled,false);
  assert.deepEqual(JSON.parse(stored.get("autoselect-favorites")),[cars[0].id,cars.at(-1).id]);
  await vm.runInContext("load()",ctx);
  assert.equal(stars()[0].textContent,"★");
+ get("sort").value="price";get("sort").onchange();
+ checkGold([cars[0].id,cars.at(-1).id]);
  brandButtons[filterIndex+1].onclick();
  get("favorites").onclick();
  assert.equal(brandButtons[0].attributes["aria-pressed"],"true");
@@ -307,6 +325,7 @@ get("different").checked=true;get("different").onchange();
  stars().filter(s=>s.attributes["aria-pressed"]==="true").forEach(s=>s.onclick());
  assert.equal(get("favorites").disabled,true);
  assert.equal(vm.runInContext("compared().length",ctx),2);
+ checkGold([]);
  assert.deepEqual(JSON.parse(stored.get("autoselect-favorites")),[]);
 });
 
@@ -542,7 +561,7 @@ test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=
  assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
  for(const page of ["historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
  assert.match(fs.readFileSync(path.join(root,"analisis.html"),"utf8"),/styles\.css\?v=24\.1/);
- assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=24\.0/);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=1\.0\.1/);
 });
 
 test("servicios documentados: perfiles y fichas, tarifas y fuentes preservadas",()=>{

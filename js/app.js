@@ -97,7 +97,7 @@ function favoriteStar(c){
  const button=el("button","favorite-star");button.type="button";
  button.setAttribute("aria-label","Favorito: "+c.brand+" "+c.model+" "+c.version);
  const update=()=>{const active=state.favorites.has(c.id);button.textContent=active?"★":"☆";button.setAttribute("aria-pressed",String(active));button.title=active?"Quitar de favoritos":"Añadir a favoritos";};
- button.onclick=()=>{state.favorites.has(c.id)?state.favorites.delete(c.id):state.favorites.add(c.id);try{localStorage.setItem("autoselect-favorites",JSON.stringify([...state.favorites]));}catch{}update();updateFavoriteButton();};
+ button.onclick=()=>{state.favorites.has(c.id)?state.favorites.delete(c.id):state.favorites.add(c.id);try{localStorage.setItem("autoselect-favorites",JSON.stringify([...state.favorites]));}catch{}update();updateFavoriteButton();highlightFavorites();};
  update();return button;
 }
 function renderTabs(){
@@ -198,8 +198,17 @@ function scoreText(points,index,ranking){
 }
 function comparisonGroups(cars){return state.fields.map(([group,fields])=>[group,fields.filter(([key])=>cars.length<2||!$("different").checked||hasDifference(cars,key))]).filter(([,rows])=>rows.length);}
 function vehicleSourceLink(c,kind,text){const rec=state.sources?.vehicles?.[c.id],id=kind==="technical"?rec?.technicalSourceId:rec?.priceSourceId,s=state.sources?.sources?.[id];if(!s||typeof s.url!=="string"||!/^https:\/\//i.test(s.url))return null;const link=el("a","column-link",text);link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",text+" de "+c.brand+" "+c.model+" "+c.version+" "+c.year);return link;}
+function highlightFavorites(){
+ const table=$("table").querySelector(".comparison-table");
+ if(!table)return;
+ for(const header of table.tHead.rows[0].cells){
+  if(!header.dataset.vehicle)continue;
+  const active=state.favorites.has(header.dataset.vehicle);
+  for(const row of table.rows)row.cells[header.cellIndex]?.toggleAttribute("data-favorite",active);
+ }
+}
 function comparisonHeader(c){
- const th=el("th","compare-vehicle");th.scope="col";th.setAttribute("data-brand",c.brand.toLowerCase());
+ const th=el("th","compare-vehicle");th.scope="col";th.setAttribute("data-vehicle",c.id);th.setAttribute("data-brand",c.brand.toLowerCase());
  th.append(el("span","compare-brand",c.brand+" · "+c.year),el("strong","compare-model",c.model),el("span","compare-version",c.version));
  return th;
 }
@@ -250,7 +259,7 @@ function renderTable(){
   const points=advantagePoints(cars,groups,state.sources);
  for(const [i,value] of points.entries())score.append(el("td",value===null?"missing":"",scoreText(points,i,ranking)));
  tbody.append(score);
- table.append(tbody,comparisonSources(cars));wrap.append(table);root.append(wrap);
+ table.append(tbody,comparisonSources(cars));wrap.append(table);root.append(wrap);highlightFavorites();
 }
 function render(){renderTabs();renderCars();renderTable();updateFavoriteButton();}
 function exportCsv(){const cars=compared(),groups=comparisonGroups(cars);if(!cars.length||!groups.length)return;const rows=[["Categoría","Característica",...cars.map(c=>c.brand+" "+c.model+" "+c.version+" "+c.year)]];for(const [group,fields] of groups){for(const [key,label,fmt] of fields){rows.push([group,label,...cars.map(c=>cellText(c,key,fmt))]);}}const points=advantagePoints(cars,groups,state.sources);rows.push(["Resumen",$("sort").value==="ranking"?"Puntos · puesto":"Puntos (ventajas verdes)",...points.map((_,i)=>scoreText(points,i,$("sort").value==="ranking"))]);const quote=v=>{let s=String(v);if(/^\s*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const csv="\uFEFF"+rows.map(r=>r.map(quote).join(",")).join("\r\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=el("a");a.href=url;a.download="autoselect-comparativa.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}

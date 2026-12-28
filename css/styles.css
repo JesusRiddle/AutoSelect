@@ -310,3 +310,12 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .analysis-service-note { font-size:12px; }
 
 .comparison-table .score-row th,.comparison-table .score-row td { background:#E7EEF5; font-weight:750; border-top:2px solid var(--line); }
+
+/* El marco no cambia el ancho ni sustituye la ventaja verde. */
+.comparison-table [data-favorite] {
+  --gold:#D69A1C;
+  box-shadow:inset 3px 0 var(--gold),inset -3px 0 var(--gold),var(--edge,inset 0 0 transparent);
+}
+.comparison-table thead [data-favorite] { --gold:#FFD05A; --edge:inset 0 3px var(--gold); }
+.comparison-table tfoot [data-favorite] { --edge:inset 0 -3px var(--gold); }
+.comparison-table .best[data-favorite] { --edge:inset 6px 0 #268449; }
