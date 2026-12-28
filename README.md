@@ -1,6 +1,6 @@
 # AutoSelect
 
-[**Abrir el comparador**](https://jesusriddle.github.io/AutoSelect/) · v1.0.1
+[**Abrir el comparador**](https://jesusriddle.github.io/AutoSelect/) · v1.0.2
 
 Compara autos nuevos en México en una sola tabla. Los precios de contado o de lista oficial se muestran en MXN. La estrella marca tu favorito y resalta su columna en dorado. Cada celda verde suma un punto. Un guion indica un dato pendiente.
 

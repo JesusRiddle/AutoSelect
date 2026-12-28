@@ -70,29 +70,25 @@ input { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; 
 .selection-head h2 { font-size: 18px; }
 .selection-head > div { display: flex; gap: 5px; flex-wrap: wrap; }
 .count { font-size: 13px; color: var(--muted); font-weight: 500; }
-.cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:12px; }
 .car-slot { position:relative; display:grid; min-width:0; }
-.favorite-star { position:absolute; top:11px; left:11px; z-index:1; width:38px; height:38px; padding:0; font-size:25px; line-height:1; background:#fff; color:#475569; }
-.favorite-star[aria-pressed="true"] { color:#8A5500; background:#FFF5D6; border-color:#C58A25; }
-.car { position:relative; display:flex; flex-direction:column; min-width:0; padding:0; border:1px solid var(--line); border-radius:14px; background:var(--surface); cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:border-color .18s,box-shadow .18s; }
-.car:hover { border-color:var(--accent); box-shadow:0 5px 18px rgba(16,34,56,.09); }
-.car:has(input:checked) { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-.car:focus-within { outline:3px solid var(--focus); outline-offset:3px; }
-.car input { position:absolute; right:13px; top:13px; width:22px; height:22px; margin:0; z-index:1; cursor:pointer; }
-.car-content { display:flex; flex-direction:column; flex:1; gap:12px; padding:14px 16px 12px; }
-.car-identity { display:flex; flex-direction:column; gap:3px; }
-.car .make { color:var(--muted); font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
-.car-model { font-size:20px; line-height:1.2; letter-spacing:-.025em; }
-.car .version { color:var(--muted); font-size:13px; }
+.favorite-star { position:absolute; top:6px; left:6px; z-index:1; width:34px; height:34px; padding:0; font-size:23px; line-height:1; border:0; border-radius:50%; background:#ffffffed; color:#475569; }
+.favorite-star:hover { background:#fff; color:#946000; }
+.favorite-star[aria-pressed="true"] { color:#8A5500; background:#FFF5D6; }
+.car { position:relative; display:flex; flex-direction:column; min-width:0; border-radius:13px; background:var(--surface); box-shadow:0 1px 3px #10223812,0 3px 12px #1022380a; cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:box-shadow .18s; }
+.car:hover { box-shadow:0 3px 14px #10223824; }
+.car:has(input:focus-visible) { outline:3px solid var(--focus); outline-offset:2px; }
+.car input { position:absolute; right:12px; top:12px; width:20px; height:20px; margin:0; z-index:1; cursor:pointer; accent-color:var(--brand-color); }
+.car-content { display:flex; flex-direction:column; flex:1; gap:6px; padding:10px 13px 12px; line-height:1.25; }
+.car:has(input:checked) .car-content { background:linear-gradient(150deg,var(--brand-bg),var(--surface) 75%); }
+.car-identity { display:flex; flex-direction:column; gap:2px; }
+.car .make { color:var(--brand-color); font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
+.car-model { font-size:17px; line-height:1.18; letter-spacing:-.025em; }
+.car .version { color:var(--muted); font-size:12px; }
 .car-pricing { display:flex; flex-direction:column; gap:2px; margin-top:auto; }
-.car .price { font-size:25px; font-weight:800; letter-spacing:-.045em; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums; }
+.car .price { font-size:21px; font-weight:800; letter-spacing:-.035em; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums; }
 .car small { color:var(--muted); font-size:11px; }
-.car-metrics { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:10px; border-top:1px solid var(--line); }
-.car-metric { display:flex; flex-direction:column; min-width:0; gap:2px; }
-.car-metric + .car-metric { border-left:1px solid var(--line); padding-left:10px; }
-.car-metric-value { font-weight:700; font-size:14px; font-variant-numeric:tabular-nums; }
-.car-selection-text { display:block; text-align:center; font-size:13px; font-weight:700; padding:10px 12px; border-top:1px solid var(--line); background:var(--bg); color:var(--muted); }
-.car:has(input:checked) .car-selection-text { color:var(--accent-dark); background:var(--pale); border-top-color:var(--accent); }
+
 .comparison { padding: 32px 0; }
 .section-head { margin-bottom: 15px; }
 .section-head p { margin-top: 3px; font-size: 13px; }
@@ -129,12 +125,10 @@ footer a { color: var(--accent); }
   .tabs { gap: 5px; }
   .tabs button { padding: 7px 11px; }
   .cars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .car-content { padding:10px; gap:10px; }
-  .car-model { font-size:17px; }
-  .car .price { font-size:21px; }
-  .car-metrics { gap:5px; }
-  .car-metric + .car-metric { padding-left:5px; }
-  .car-metric-value { font-size:12px; }
+  .car-content { padding:9px 10px 10px; gap:5px; }
+  .car-model { font-size:16px; }
+  .car .price { font-size:19px; }
+
   .selection-head button { font-size: 12px; padding: 6px 8px; }
   thead .first, tbody th { min-width: 148px; max-width: 148px; }
   th, td { min-width: 135px; padding: 9px 10px; }
@@ -144,7 +138,7 @@ footer a { color: var(--accent); }
 }
 @media (max-width: 360px) {
   .wrap { padding-inline: 10px; }
-  .cars { grid-template-columns: 1fr; }
+  .car-content { padding-inline:8px; }
   .tabs button { padding-inline: 9px; }
   .nav-links a { padding-inline: 7px; }
 }
@@ -218,10 +212,10 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 
 /* Paso 12: espacio visual estable, incluso al cargar o sustituir fotografías. */
 .vehicle-photo { position:relative; display:block; min-width:0; background:#edf3f6; }
-.vehicle-photo-frame { display:grid; place-items:center; aspect-ratio:16/10; width:100%; overflow:hidden; }
+.vehicle-photo-frame { display:grid; place-items:center; height:clamp(96px, 10vw, 120px); width:100%; overflow:hidden; }
 .vehicle-photo-frame img { display:block; width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; }
 .vehicle-photo-empty { color:var(--muted); font-size:12px; text-align:center; padding:8px; }
-.car .vehicle-photo-caption { position:absolute; bottom:7px; left:8px; max-width:calc(100% - 16px); padding:3px 7px; border-radius:5px; color:var(--ink); background:rgba(255,255,255,.94); font-size:10px; line-height:1.35; }
+.car .vehicle-photo-caption { position:absolute; bottom:3px; left:6px; max-width:calc(100% - 16px); padding:1px 5px; border-radius:5px; color:var(--ink); background:rgba(255,255,255,.94); font-size:10px; line-height:1.35; }
 
 /* Paso 15: evaluación documental, independiente del comparador y sus filtros. */
 .analysis-context { margin-bottom:20px; font-size:13px; }
@@ -256,13 +250,6 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 [data-brand="chevrolet"] { --brand-color:#076781; --brand-bg:#E0F2F8; --brand-line:#70B8CE; --brand-header:#087D9C; --brand-light:#FFFFFF; }
 [data-brand="nissan"] { --brand-color:#A23F2D; --brand-bg:#FCE9E2; --brand-line:#DA927E; --brand-header:#BB513B; --brand-light:#FFFFFF; }
 [data-brand="kia"] { --brand-color:#63438E; --brand-bg:#EEE8F9; --brand-line:#B19BCD; --brand-header:#7053A2; --brand-light:#FFFFFF; }
-.car[data-brand] { border-top:4px solid var(--brand-line); }
-.car[data-brand] input { accent-color:var(--brand-color); }
-.car[data-brand] .make { color:var(--brand-color); }
-.car[data-brand] .car-content { background:linear-gradient(180deg,var(--brand-bg),var(--surface) 62%); }
-.car[data-brand]:hover { border-color:var(--brand-color); }
-.car[data-brand]:has(input:checked) { border-color:var(--brand-color); box-shadow:0 0 0 1px var(--brand-color); }
-.car[data-brand]:has(input:checked) .car-selection-text { color:var(--brand-color); background:var(--brand-bg); border-top-color:var(--brand-line); }
 .comparison-table th.compare-vehicle[data-brand] { background:var(--brand-header); border-color:var(--brand-line); }
 .compare-vehicle[data-brand] .compare-brand,.compare-vehicle[data-brand] .compare-version { color:var(--brand-light); }
 .comparison-table .best { background:#DBF3E2 !important; color:#135B34; font-weight:780; box-shadow:inset 3px 0 #268449; }

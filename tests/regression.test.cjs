@@ -198,12 +198,14 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
   assert.equal(content.children[0].children[1].textContent,c.model);assert.equal(content.children[0].children[2].textContent,c.version);
   assert.equal(content.children[1].children.length,1);
   assert.equal(content.children[1].children[0].textContent,new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(c.price));
-  assert.equal(content.children[2].children[0].children[0].textContent,c.hp+" hp");
-  assert.equal(content.children[2].children[1].children[0].textContent,c.combined.toFixed(2)+" km/L");
-  assert.equal(card.children.at(-1).textContent,"Seleccionado");assert.equal(card.children[0].checked,true);
+  assert.deepEqual(content.children.map(n=>n.className),["car-identity","car-pricing"]);
+  assert.equal(card.children.at(-1),content);
+  assert.equal(card.children[0].checked,true);
  }
- const card=cards()[0];card.children[0].checked=false;card.children[0].onchange();assert.equal(card.children.at(-1).textContent,"Comparar");
- card.children[0].checked=true;card.children[0].onchange();assert.equal(card.children.at(-1).textContent,"Seleccionado");
+ const card=cards()[0];card.children[0].checked=false;card.children[0].onchange();
+ assert.equal(vm.runInContext("compared().length",ctx),count-1);
+ card.children[0].checked=true;card.children[0].onchange();
+ assert.equal(vm.runInContext("compared().length",ctx),count);
  assert.equal(photos().filter(p=>p.children[0].children[0].tag==="img").length,imageCount);
  assert.equal(photos().filter(p=>p.children[1].textContent==="Imagen provisional").length,Object.values(photosById).filter(p=>p.status==="placeholder").length);
  const firstPhoto=photos().find(p=>p.children[0].children[0].tag==="img");
@@ -282,7 +284,7 @@ get("different").checked=true;get("different").onchange();
  get("none").onclick();
  assert.equal(vm.runInContext("compared().length",ctx),0);assert.equal(get("csv").disabled,true);
  cards()[0].children[0].checked=true;cards()[0].children[0].onchange();
- assert.equal(cards()[0].children.at(-1).textContent,"Seleccionado");
+ assert.equal(cards()[0].children[0].checked,true);
  assert.equal(vm.runInContext("compared().length",ctx),1);assert.equal(get("different").disabled,true);
  assert.equal(vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx),31);
  assert.equal(JSON.parse(saved).length,others+1);
@@ -561,7 +563,7 @@ test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=
  assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
  for(const page of ["historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
  assert.match(fs.readFileSync(path.join(root,"analisis.html"),"utf8"),/styles\.css\?v=24\.1/);
- assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=1\.0\.1/);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=1\.0\.2/);
 });
 
 test("servicios documentados: perfiles y fichas, tarifas y fuentes preservadas",()=>{

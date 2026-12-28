@@ -125,11 +125,6 @@ function renderVehiclePhoto(c){
  }else fallback("Foto pendiente");
  block.append(frame,caption);return block;
 }
-function cardMetric(value,unit,label,format){
- const metric=el("span","car-metric");
- metric.append(el("span","car-metric-value",Number.isFinite(value)?display(value,format)+" "+unit:"—"),el("small","",label));
- return metric;
-}
 function renderCars(){
  const list=visible(),root=$("cars");root.replaceChildren();$("count").textContent="("+list.length+")";
  for(const c of list){
@@ -137,14 +132,12 @@ function renderCars(){
   label.setAttribute("data-brand",c.brand.toLowerCase());
   checkbox.type="checkbox";checkbox.checked=state.selected.has(c.id);
   checkbox.setAttribute("aria-label","Comparar "+c.brand+" "+c.model+" "+c.version);
-  const selectText=el("span","car-selection-text",checkbox.checked?"Seleccionado":"Comparar");
-  checkbox.onchange=()=>{checkbox.checked?state.selected.add(c.id):state.selected.delete(c.id);selectText.textContent=checkbox.checked?"Seleccionado":"Comparar";save();renderTable();};
+  checkbox.onchange=()=>{checkbox.checked?state.selected.add(c.id):state.selected.delete(c.id);save();renderTable();};
   const identity=el("span","car-identity");identity.append(el("span","make",c.brand+" · "+c.year),el("strong","car-model",c.model),el("span","version",c.version));
   const pricing=el("span","car-pricing"),price=el("span","price",display(cashPrice(c),"money"));price.title=cellTooltip(c,"cashPrice");pricing.append(price);
   if(cashPrice(c)===null||c.priceType==="Referencia de contado")pricing.append(el("small","car-price-type",cashStatus(c)));
-  const metrics=el("span","car-metrics");metrics.append(cardMetric(c.hp,"hp","Potencia"),cardMetric(c.combined,"km/L","Rend. combinado","decimal2"));
-  content.append(identity,pricing,metrics);
-  label.append(checkbox,renderVehiclePhoto(c),content,selectText);const slot=el("div","car-slot");slot.append(label,favoriteStar(c));root.append(slot);
+  content.append(identity,pricing);
+  label.append(checkbox,renderVehiclePhoto(c),content);const slot=el("div","car-slot");slot.append(label,favoriteStar(c));root.append(slot);
  }
 }
 // Ventajas por rubro. Se excluyen datos no documentados.
