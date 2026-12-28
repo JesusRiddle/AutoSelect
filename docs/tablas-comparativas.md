@@ -28,3 +28,10 @@ El paso 14 fue completado posteriormente (véase [Navegación y filtros](navegac
 - 14 pruebas de regresión incluyen color de marca en tarjetas/cabeceras, ganador de precio, pantallas empatadas, otras ventajas, criterios neutrales, referencias de precios excluidas, datos parciales y recálculo de posiciones tras ordenar.
 
 Paleta aprobada después del paso 17: Chevrolet azul turquesa (#087D9C / #E0F2F8), Nissan coral (#BB513B / #FCE9E2), Kia violeta (#7053A2 / #EEE8F9). Los tonos de texto y selección son variantes más oscuras para conservar contraste; el verde de ventajas no cambia. La misma paleta se aplica en costo-beneficio.
+
+
+## Paso 19 — puntuación simple
+
+Por acuerdo del usuario, una única fila «Puntos (ventajas verdes)» suma un punto por celda verde de cada auto en las características mostradas. Empates en una ventaja suman un punto por vehículo; si todos los valores comparables son iguales, no suman. Con un solo vehículo no hay ventajas comparativas (0 puntos); si el registro de fuentes no está disponible se muestra «—». El recuento usa `bestCells` y se actualiza con selección, marca, orden y diferencias; incluye la misma fila en el CSV. No hay listas fijas de vehículos, ponderaciones, clasificación, nuevos filtros ni nuevos JSON. Es un recuento, no una medida de seguridad, calidad o conveniencia absoluta. Las 31 características y la última fila de Documentación se conservan.
+
+Validación: 21 pruebas de regresión (incluyen correspondencia con celdas verdes, empates, selección, datos ausentes y auto nuevo de prueba). El paso 20 requiere autorización.

@@ -316,3 +316,5 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .cost-detail a { color:var(--accent); }
 @media(max-width:850px) { .cost-form { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:550px) { .cost-detail-grid { grid-template-columns:1fr; } .costs-table tbody th { position:static; } }
+
+.comparison-table .score-row th,.comparison-table .score-row td { background:#E7EEF5; font-weight:750; border-top:2px solid var(--line); }

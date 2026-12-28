@@ -9,7 +9,7 @@ const datasets = brands.map(json);
 const cars = datasets.flatMap(d=>d.vehicles);
 const fields = json("comparison-fields").flatMap(([,r])=>r);
 const source = fs.readFileSync(path.join(root,"js/app.js"),"utf8");
-const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestCells};")({});
+const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestCells,advantagePoints};")({});
 const by = id=>cars.find(c=>c.id===id);
 test("catálogo: 11 versiones, 31 filas, IDs únicos",()=>{
  assert.equal(cars.length,11);assert.ok(cars.every(c=>!("finalist" in c)));
@@ -125,7 +125,11 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
    assert.equal(links[1].textContent,"Fuente del precio");assert.equal(links[1].href,registry.sources[ref.priceSourceId].url);
    assert.ok(links.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
   }
-  assert.equal(body.children.filter(n=>n.className!=="group").length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
+  assert.equal(body.children.filter(n=>!["group","score-row"].includes(n.className)).length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
+  const score=body.children.at(-1);assert.equal(score.className,"score-row");assert.equal(score.children[0].textContent,"Puntos (ventajas verdes)");
+  assert.equal(score.children.length,comparedCars.length+1);
+  for(const [i] of comparedCars.entries())assert.equal(Number(score.children[i+1].textContent),body.children.filter(tr=>tr.className!=="group"&&tr.className!=="score-row"&&tr.children[i+1]?.className.includes("best")).length);
+
  };
  checkTable(cars);
  const winningCells=(label,selection)=>{const row=getTable().children[1].children.find(tr=>tr.children[0]?.textContent===label);return row.children.slice(1).flatMap((td,i)=>td.className.includes("best")?[selection[i].id]:[]);};
@@ -141,11 +145,11 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  assert.deepEqual(winningCells("Precio (MXN)",[...cars].sort((a,b)=>a.price-b.price)),["kia-k3-sedan-l"]);
  get("csv").onclick();let csv=await blob.text();
- assert.equal(csv.split("\r\n").length,32);assert.match(csv,/\$384,600/);assert.doesNotMatch(csv,/lista oficial|contado publicado/i);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);
+ assert.equal(csv.split("\r\n").length,33);assert.match(csv,/\$384,600/);assert.doesNotMatch(csv,/lista oficial|contado publicado/i);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);assert.match(csv,/Puntos \(ventajas verdes\)/);
  get("different").checked=true;get("different").onchange();
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  get("csv").onclick();csv=await blob.text();
- assert.equal(csv.split("\r\n").length,1+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
+ assert.equal(csv.split("\r\n").length,2+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
  const brandButtons=get("brands").children;
  assert.equal(brandButtons.length,4);
  assert.equal(brandButtons[0].attributes["aria-pressed"],"true");
@@ -376,7 +380,8 @@ test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=
   assert.ok(contrast(read("color"),bg)>=4.5);
  }
  assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
- for(const page of ["index.html","analisis.html","historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
+ for(const page of ["analisis.html","historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=19\.0/);
 });
 
 const costs=require("../js/costs.js");
@@ -424,4 +429,20 @@ test("costos: navegación, cálculo interactivo, once filas, siete perfiles y fa
  for(const page of ["index.html","analisis.html","historico.html","costo-beneficio.html","costos-uso.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/href="costos-uso.html"/);
  vm.runInNewContext(script,{document:doc,fetch:async()=>({ok:false}),Intl,console:{error:e=>errors.push(e)}});
  await new Promise(r=>setImmediate(r));assert.match(nodeRoot.children[0].textContent,/No se pudo cargar/);assert.equal(errors.length,1);
+});
+
+
+test("puntuación: una ventaja verde = un punto, empates, selección y catálogo dinámico",()=>{
+ const r=json("sources");
+ const expected=selection=>selection.map(c=>fields.filter(([key])=>fn.bestCells(selection,key,r).has(c.id)).length);
+ const all=json("comparison-fields");
+ assert.deepEqual(fn.advantagePoints(cars,all,r),expected(cars));
+ const two=[by("nissan-versa-sense"),by("nissan-versa-advance")];assert.deepEqual(fn.advantagePoints(two,all,r),expected(two));
+ assert.deepEqual(fn.advantagePoints([two[0]],all,r),[0]);assert.deepEqual(fn.advantagePoints([],all,r),[]);
+ assert.deepEqual(fn.advantagePoints(two,all,null),[null,null]);
+ const added={...two[0],id:"test-new-car",price:1},extended=structuredClone(r);extended.vehicles[added.id]=structuredClone(r.vehicles[two[0].id]);
+ assert.deepEqual(fn.advantagePoints([...two,added],[["Precio",[["cashPrice"]]]],extended),[0,0,1]);
+ const tied=[{...two[0],price:100},{...two[1],price:100},{...added,price:200}];
+ assert.deepEqual(fn.advantagePoints(tied,[["Precio",[["cashPrice"]]]],extended),[1,1,0]);
+ assert.deepEqual(fn.advantagePoints(tied.slice(0,2),[["Precio",[["cashPrice"]]]],extended),[0,0]);
 });
