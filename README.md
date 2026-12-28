@@ -11,20 +11,20 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 ## Principio rector: KEEP IT SIMPLE
 
-AutoSelect existe para que el usuario y su familia comparen los autos seleccionados **de un solo vistazo**, en una tabla compacta y fácil de entender, y decidan cuál les conviene. La tabla principal es el producto; las demás vistas son secundarias.
+AutoSelect existe para que el usuario y su familia comparen los autos seleccionados **de un solo vistazo**, en una tabla compacta y fácil de entender, y decidan cuál les conviene. La tabla comparativa principal es el único objetivo del proyecto; las vistas secundarias existentes se conservan, sin ampliarlas ni eliminarlas. No crear nuevas páginas, secciones ni comparativas.
 
 - No crear más páginas, controles, configuraciones, filtros ni cálculos por iniciativa propia. Si una función no mejora la decisión directamente, omitirla o plantear su eliminación antes de implementarla.
 - Preferir cambios pequeños, datos en un solo lugar y cálculos derivados del catálogo. Incorporar o quitar un vehículo debe requerir editar lo mínimo indispensable, sin listas fijas de IDs ni duplicaciones nuevas. Las pruebas deben admitir cambios del catálogo cuando proceda.
-- Antes de ampliar una etapa del plan, verificar si puede resolverse en la tabla existente o si conviene simplificarla/descartarla con el usuario. No cambiar lo ya publicado sin autorización.
+- Antes de cada etapa, presentar al usuario el alcance concreto, qué cambia y qué no, y esperar su aprobación expresa antes de implementar. Si no aporta valor a la tabla principal, proponer omitirla. No cambiar lo ya publicado sin autorización.
 - Pasos 19–20: una sola fila de puntos (un punto por ventaja verde) y ranking opcional en el ordenamiento existente; sin página ni configurador.
 
 ## Estado y punto de continuación
 
-**Actualización:** 27/12/2026. **21 de 27 pasos completados (78%). Siguiente: paso 22 — ficha individual de cada vehículo (requiere autorización).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
+**Actualización:** 27/12/2026. **22 de 27 etapas resueltas (81%): 21 completadas y una omitida por decisión del usuario. Siguiente: paso 23 — validación de JSON (requiere aprobación previa del alcance).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
 ### Punto de transferencia a un nuevo chat
 
-**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **23 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El siguiente paso autorizable es el 22, sujeto a KEEP IT SIMPLE.
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. Los pasos 01–21 están implementados; las tarifas de mantenimiento que faltan o no identifican la versión exacta permanecen explícitamente pendientes de cotización. El hito funcional del paso 18 es [7b4b54f](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8), comprobado directamente en GitHub Pages con edición de escenario y detalle de servicios. La batería vigente consta de **23 pruebas de regresión aprobadas**. Los pasos 19–20 cuentan las ventajas verdes y permiten ordenar la comparativa por esos puntos; el paso 21 añade favoritos locales mediante una estrella por tarjeta. El paso 22 (fichas individuales) se omitió con aprobación expresa por duplicar la tabla. El siguiente paso es el 23; primero presentar su alcance y esperar aprobación.
 
 ### Resumen operativo
 
@@ -111,14 +111,14 @@ Estrella en cada tarjeta, independiente de la casilla de comparación. «Compara
 | 19 | Sistema de puntuación con criterios acordados | ✅ Completado |
 | 20 | Ranking comparativo | ✅ Completado |
 | 21 | Gestión de favoritos sin excluir vehículos del catálogo | ✅ Completado |
-| **22** | **Ficha individual de cada vehículo** | ⬜ Siguiente |
-| 23 | Validación formal de los JSON | ⬜ Pendiente |
-| 24 | Adaptación responsive integral (móvil, tablet, escritorio) | ⬜ Pendiente |
-| 25 | Pruebas integrales funcionales y visuales | ⬜ Pendiente |
-| 26 | Documentación y mantenimiento definitivo | ⬜ Pendiente |
+| 22 | Ficha individual de cada vehículo | ⏭️ Omitido por decisión del usuario |
+| **23** | **Validación simple de los JSON existentes, sin sobreingeniería** | ⬜ Siguiente (requiere aprobación) |
+| 24 | Adaptación responsive de la tabla principal (móvil, tablet, escritorio) | ⬜ Pendiente |
+| 25 | Pruebas funcionales y visuales de lo existente | ⬜ Pendiente |
+| 26 | Documentación sencilla para agregar, eliminar y actualizar vehículos | ⬜ Pendiente |
 | 27 | Auditoría integral y publicación de v1.0 | ⬜ Pendiente |
 
-**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 pasos y el siguiente es el 22.
+**Hitos adicionales completados:** auditoría transversal de pasos 1–8 y ajustes posteriores al paso 10 (retirar la página pública de fuentes, enlaces por columna e histórico). No incrementan la numeración. El paso 17 original consideraba financiamiento; fue reemplazado por el enfoque exclusivamente de contado indicado por el usuario. Con el reordenamiento del 27/12/2026, la adaptación responsive pasa del 15 al 24, inmediatamente después de la validación formal de los JSON (ahora 23); el refinamiento de precios e histórico pasa al 16. Se mantienen 27 etapas; la 22 se omitió y la siguiente es la 23, pendiente de aprobación de alcance.
 
 ## Catálogo inicial
 
@@ -150,7 +150,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - El histórico contiene observaciones verificadas, nunca registros inventados. No mezclar modalidad de lista, referencia histórica o contado publicado al calcular variaciones. No iniciar automatizaciones o recotizaciones sin petición del usuario.
 - No agregar filtros sin autorización; mantener marca, ordenamiento, selección y «Solo diferencias».
 - Conservar las cinco páginas públicas: comparador, pros y contras, costo-beneficio, costos de uso e histórico. Las ventajas por rubro se marcan en verde (empates incluidos cuando hay diferencias documentadas); ningún ganador por campos sin criterio objetivo o datos incompatibles. Mantener la paleta aprobada y el diseño compacto.
-- Mantener los 11 IDs originales; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; informar hallazgos o inconsistencias, implementar correcciones y verificar antes de pedir avanzar al siguiente.
+- Mantener los 11 IDs originales; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; pedir aprobación expresa del alcance antes de cada implementación, informar hallazgos, verificar cambios y no avanzar sin autorización.
 
 ## Archivos y arquitectura
 
