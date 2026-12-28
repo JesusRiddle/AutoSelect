@@ -4,6 +4,13 @@
 
 Lee primero `README.md` y el árbol actual del repositorio. El README es el plan de 27 pasos y la fuente de verdad del progreso. A 27/12/2026, los pasos 01–18 y ajustes del histórico están implementados. El usuario autorizó cerrar el paso 11 con 11 imágenes dummy y proporcionará las fotos definitivas (consultar docs/fotografias.md). El paso 18 añade costos de uso mediante simulación editable y tarifas trazables (consultar docs/costos-uso.md); no suponer precios o cobertura de servicios pendientes. El siguiente paso es 19 (sistema de puntuación con criterios acordados), solo por autorización expresa y tras acordar criterios. Conservar el escenario como ilustrativo, no precio real; no introducir ranking hasta el paso 20. La batería vigente es de 20 pruebas. No repitas tareas ya realizadas ni avances pasos no solicitados. Si los datos actuales difieren de este punto de partida, inspecciona la rama vigente y ajusta el plan.
 
+## Prioridad del usuario: KEEP IT SIMPLE
+
+- La finalidad es mostrar a el usuario y su familia los autos seleccionados en una sola tabla de un vistazo. La comparativa principal tiene prioridad sobre las vistas secundarias.
+- No sobreingeniería ni páginas, filtros, configuradores, datos duplicados o funciones adicionales por iniciativa propia. Resolver cada etapa con el cambio mínimo útil; proponer simplificar o descartar una etapa si no aporta a la decisión.
+- Agregar o eliminar un auto debe ser sencillo: derivar resultados del catálogo, no crear listas fijas de vehículos ni exigir actualizaciones redundantes de múltiples archivos. Mantener la trazabilidad necesaria sin duplicar datos.
+- Paso 19: solo una fila de puntuación en la tabla si el usuario acuerda el criterio; si no aporta valor, proponer conservar las ventajas verdes. No tocar las vistas actuales sin autorización ni avanzar al 20.
+
 ## Reglas del proyecto
 
 - Mantén una aplicación estática apta para GitHub Pages, sin backend, secretos ni dependencias externas innecesarias.

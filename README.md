@@ -9,6 +9,15 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 - **Costos de uso:** [Combustible y mantenimiento](https://jesusriddle.github.io/AutoSelect/costos-uso.html)
 - **Histórico:** [Histórico de precios](https://jesusriddle.github.io/AutoSelect/historico.html)
 
+## Principio rector: KEEP IT SIMPLE
+
+AutoSelect existe para que el usuario y su familia comparen los autos seleccionados **de un solo vistazo**, en una tabla compacta y fácil de entender, y decidan cuál les conviene. La tabla principal es el producto; las demás vistas son secundarias.
+
+- No crear más páginas, controles, configuraciones, filtros ni cálculos por iniciativa propia. Si una función no mejora la decisión directamente, omitirla o plantear su eliminación antes de implementarla.
+- Preferir cambios pequeños, datos en un solo lugar y cálculos derivados del catálogo. Incorporar o quitar un vehículo debe requerir editar lo mínimo indispensable, sin listas fijas de IDs ni duplicaciones nuevas. Las pruebas deben admitir cambios del catálogo cuando proceda.
+- Antes de ampliar una etapa del plan, verificar si puede resolverse en la tabla existente o si conviene simplificarla/descartarla con el usuario. No cambiar lo ya publicado sin autorización.
+- Paso 19: no crear página de puntuación ni configurador. Acordar primero si basta una sola fila de puntos o si las ventajas verdes son suficientes. No avanzar al paso 20 sin autorización.
+
 ## Estado y punto de continuación
 
 **Actualización:** 27/12/2026. **18 de 27 pasos completados (67%). Siguiente: paso 19 — sistema de puntuación con criterios acordados (requiere autorización).** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
