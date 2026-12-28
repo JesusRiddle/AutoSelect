@@ -12,10 +12,26 @@ Comparador de automóviles nuevos para el mercado mexicano, con seguimiento de p
 
 **Actualización:** 27/12/2026. **17 de 27 pasos completados (63%). Siguiente: paso 18 — costos de combustible y mantenimiento.** Los ajustes solicitados después del paso 10 ya quedaron implementados y comprobados en la publicación.
 
+### Punto de transferencia a un nuevo chat
+
+**No iniciar de cero.** Este README y [AGENTS.md](AGENTS.md) contienen el contexto vigente. El último hito funcional verificado es [`4d16152`](https://github.com/JesusRiddle/AutoSelect/commit/4d16152c274f0d1ceed5e5311f2a6b149662a120), con [GitHub Pages desplegado correctamente](https://github.com/JesusRiddle/AutoSelect/actions/runs/52226175306) y revisión visual de tarjetas y comparativa pública. La página de costo-beneficio también fue comprobada directamente en el sitio después del [commit del paso 17](https://github.com/JesusRiddle/AutoSelect/commit/477a25b8330b1080d51a3768b3b9bee20d985310). La batería vigente consta de **17 pruebas de regresión aprobadas**, incluida la paleta y su contraste. El commit de entrega documental no cambia el estado funcional.
+
+**Siguiente tarea autorizable:** paso 18, costos de combustible y mantenimiento. No se ha iniciado ni se han fijado aún kilometraje anual, precio de combustible, horizonte temporal ni costos de servicio. En el nuevo chat se debe conservar todo el trabajo y desarrollar exclusivamente el paso 18 tras la instrucción del usuario.
+
+### Alcance propuesto para el paso 18 (pendiente)
+
+- Usar los rendimientos combinados documentados de cada versión (km/L). Distinguir claramente rendimiento de laboratorio vs. consumo real; no inventar rendimiento en ciudad de vehículos sin dato.
+- Calcular litros y gasto de combustible con supuestos explícitos: distancia / km/L y litros × precio por litro. Si no hay parámetros acordados con el usuario, pedir los imprescindibles o presentar escenarios ilustrativos identificados como tales, editables si resultan útiles; no confundir simulaciones con precios reales. Mantener MXN y excluir financiación.
+- Investigar, por año-modelo, versión y motor, los intervalos y precios de mantenimiento programado de las marcas en México, con enlaces, fecha, región y alcance cuando estén disponibles. Si falta un costo oficial comparable o hay diferencias de cobertura de los servicios, señalarlo; no rellenar con estimaciones ficticias ni asumir costo cero. Distinguir precio publicado de cotización de agencia.
+- Comparar los costos de uso en un horizonte común claramente indicado; especificar qué se incluye y qué no (no confundir mantenimiento programado con reparaciones, seguro, depreciación o todos los costos de propiedad). No introducir puntuación/ranking antes de los pasos 19/20, no crear filtros extras ni alterar la comparativa principal de 31 filas.
+- Preferir una vista separada o sección bien delimitada que conserve los cuatro apartados actuales; mantener el esquema estático y la identidad visual. Agregar pruebas de cálculo, supuestos, ausencia de datos, integración y funcionamiento. Documentar, publicar y verificar antes de pedir permiso para el paso 19.
+
+### Resumen operativo
+
 - 11 versiones en igualdad de condiciones; **31 características** visibles (precio, motor y rendimiento, equipamiento, seguridad, dimensiones).
 - Comparador funcional, filtro por marca, selección persistente, ordenamiento, solo diferencias, CSV.
 - Enlaces a ficha técnica y fuente del precio en la última fila de documentación de cada columna. Cabeceras compactas por marca/año, modelo y versión.
-- Identidad visual azul noche/menta, fondos claros, monograma original y favicon.
+- Identidad visual azul noche/menta, fondos claros, monograma original y favicon; paleta definitiva aprobada: Chevrolet azul turquesa (#087D9C), Nissan coral (#BB513B), Kia violeta (#7053A2). Verde reservado a ventajas por rubro.
 - Histórico de precios por marca/vehículo, con gráfica, variación en MXN y porcentaje, fechas, fuente y modalidad. Línea base: **11 observaciones reales del 27/12/2026**; aún no hay una segunda observación comparable. No se actualiza automáticamente.
 - Registro de fuentes centralizado: 37 referencias, 34 recuperadas en la revisión, 3 no recuperadas; 341 asociaciones de evidencia (290 documentadas, 23 parciales, 4 secundarias, 16 pendientes y 8 no aplicables).
 - Hito anterior al paso 11: [`346e82e`](https://github.com/JesusRiddle/AutoSelect/commit/346e82ee6b1547c957f59e660725b377d32ff812), [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52177803336). Ocho pruebas de regresión aprobadas en ese hito. Tras incorporar las fotos, nueve pruebas locales aprobadas. [Commit funcional del paso 11](https://github.com/JesusRiddle/AutoSelect/commit/377d18051c83474bef28479e596605dc558b4034) y [despliegue correcto](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937): ocho WebP publicados y verificados byte a byte; carga real de las nueve fotos, filtros y selección comprobados en navegador. Nueve pruebas locales aprobadas tras los pasos 11–13, incluida la alineación de enlaces del pie con las columnas y el CSV sin documentación. No es aún una versión 1.0.
@@ -117,6 +133,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - La página «Fuentes y fechas» fue retirada a petición del usuario. Se conserva `data/sources.json` como respaldo documental y los dos enlaces útiles por columna. `fuentes.html` solo redirige al histórico.
 - El histórico contiene observaciones verificadas, nunca registros inventados. No mezclar modalidad de lista, referencia histórica o contado publicado al calcular variaciones. No iniciar automatizaciones o recotizaciones sin petición del usuario.
 - No agregar filtros sin autorización; mantener marca, ordenamiento, selección y «Solo diferencias».
+- Conservar las cuatro páginas públicas: comparador, pros y contras, costo-beneficio e histórico. Las ventajas por rubro se marcan en verde (empates incluidos cuando hay diferencias documentadas); ningún ganador por campos sin criterio objetivo o datos incompatibles. Mantener la paleta aprobada y el diseño compacto.
 - Mantener los 11 IDs originales; ningún vehículo se clasifica ni excluye por estatus. Se trabajan los pasos de uno en uno; informar hallazgos o inconsistencias, implementar correcciones y verificar antes de pedir avanzar al siguiente.
 
 ## Archivos y arquitectura
@@ -143,7 +160,7 @@ Los ocho precios de lista Nissan/Kia son referencias para compra de contado, no 
 - Selecciona marca, vehículos, ordenamiento, «Solo diferencias» o exportación CSV. Seleccionar/limpiar afecta solo a los vehículos visibles y conserva las demás selecciones.
 - En la última fila «Documentación» de cada columna, consulta enlaces a ficha técnica y precio. En el histórico, selecciona una marca y vehículo para ver los registros y la gráfica.
 - Para ejecutar localmente: `python -m http.server 8000` y abrir `http://localhost:8000/`. No abrir directamente mediante `file://`.
-- Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, créditos y fallos de carga.
+- Pruebas sin dependencias (Node 20+): `node --test tests/regression.test.cjs`. Las pruebas incluyen las 341 celdas, selección y CSV con DOM simulado, integridad de fuentes, precio histórico, cambios de modalidad, fotografías, exclusión de créditos, 114 puntos de análisis, nueve contrastes costo-beneficio, paleta y contraste de lectura y fallos de carga.
 
 ### Actualización de precios y especificaciones
 
