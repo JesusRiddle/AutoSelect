@@ -47,3 +47,7 @@ La opción «Ranking (comparativa)» del selector existente ordena las columnas 
 - Las cabeceras de vehículos pueden envolver texto en móvil; no se oculta ni trunca información. Los títulos de grupo se mantienen anclados a la izquierda de la tabla al desplazarla horizontalmente.
 - El desplazamiento sigue contenido en la tabla; se conservan las 31 características, el resumen, los enlaces y los controles existentes. No se modifican los datos ni las vistas secundarias.
 - Las 25 pruebas de regresión pasan; la estructura de las filas de grupo queda cubierta. Se comprobó en Chromium a 320, 390, 768, 1024 y 1366 px, al inicio y al final del desplazamiento horizontal. La página no desborda y la primera columna permanece fija. Se ajustó el espacio lateral de los datos para evitar partir «velocidades» en tablet.
+
+## Ajuste posterior: simplificación de la comparativa
+
+Se retiraron el filtro «Solo diferencias», la exportación CSV y el enlace de regreso a vehículos. La tabla muestra todas las características y conserva las ventajas verdes, la puntuación y el ranking.
