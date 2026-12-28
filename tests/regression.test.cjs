@@ -185,6 +185,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
    assert.equal(links[1].textContent,"Fuente del precio");assert.equal(links[1].href,registry.sources[ref.priceSourceId].url);
    assert.ok(links.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
   }
+  assert.ok(body.children.filter(n=>n.className==="group").every(n=>n.children[0].children[0].className==="group-name"&&n.children[0].children[0].textContent));
   assert.equal(body.children.filter(n=>!["group","score-row"].includes(n.className)).length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
   const score=body.children.at(-1);assert.equal(score.className,"score-row");assert.equal(score.children[0].textContent,get("sort").value==="ranking"?"Puntos · puesto":"Puntos (ventajas verdes)");
   assert.equal(score.children.length,comparedCars.length+1);
@@ -474,7 +475,7 @@ test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=
  }
  assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
  for(const page of ["analisis.html","historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
- assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=21\.0/);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=24\.0/);
 });
 
 const costs=require("../js/costs.js");

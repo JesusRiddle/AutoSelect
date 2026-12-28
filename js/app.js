@@ -238,7 +238,7 @@ function renderTable(){
  thead.append(head);table.append(thead);
  const tbody=el("tbody");
  for(const [group,rows] of groups){
-  const gr=el("tr","group"),gt=el("th","",group);gt.colSpan=cars.length+1;gr.append(gt);tbody.append(gr);
+  const gr=el("tr","group"),gt=el("th");gt.colSpan=cars.length+1;gt.append(el("span","group-name",group));gr.append(gt);tbody.append(gr);
   for(const [key,label,fmt] of rows){
    const tr=el("tr"),th=el("th","",label);th.scope="row";tr.append(th);const best=bestCells(cars,key,state.sources);
    for(const c of cars){

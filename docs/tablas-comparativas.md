@@ -40,3 +40,10 @@ Validación: 21 pruebas de regresión (incluyen correspondencia con celdas verde
 ## Paso 20 — ranking simple
 
 La opción «Ranking (comparativa)» del selector existente ordena las columnas de los vehículos visibles seleccionados por puntos descendentes; las tarjetas permanecen por marca para no cambiar de lugar al seleccionar. El puesto está en la misma fila «Puntos · puesto» (ejemplo: 10 · 1.º). Empates conservan su orden de catálogo y comparten puesto de competición (1, 1, 3); no se desempata por precio ni otro criterio. Si todos tienen 0 puntos, falta el registro de fuentes o solo hay un vehículo, no se muestra ningún puesto. El CSV conserva el mismo orden y texto de la fila. No se agrega página, fila ni archivo de datos. Es un orden por ventajas documentadas, no una recomendación de compra. 22 pruebas de regresión cubren orden, empates, fuentes ausentes, selección, modo solo diferencias y exportación. Siguiente paso 21 únicamente con autorización.
+
+## Paso 24 — responsive
+
+- Primera columna fija de 164 px en escritorio y adaptable entre 106 y 132 px en pantallas de hasta 680 px, para no desperdiciar espacio en la lectura de vehículos.
+- Las cabeceras de vehículos pueden envolver texto en móvil; no se oculta ni trunca información. Los títulos de grupo se mantienen anclados a la izquierda de la tabla al desplazarla horizontalmente.
+- El desplazamiento sigue contenido en la tabla; se conservan las 31 características, el resumen, los enlaces y los controles existentes. No se modifican los datos ni las vistas secundarias.
+- Las 25 pruebas de regresión pasan; la estructura de las filas de grupo queda cubierta. Comprobación visual en móvil/tablet pendiente (no disponible emulación de tamaño en el navegador remoto; Chromium local no pudo iniciarse).
