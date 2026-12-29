@@ -78,7 +78,7 @@ function favoriteStar(c){
  const button=el("button","favorite-star");button.type="button";
  button.setAttribute("aria-label","Favorito: "+c.brand+" "+c.model+" "+c.version);
  const update=()=>{const active=state.favorites.has(c.id);button.textContent=active?"★":"☆";button.setAttribute("aria-pressed",String(active));button.title=active?"Quitar de favoritos":"Añadir a favoritos";};
- button.onclick=()=>{state.favorites.has(c.id)?state.favorites.delete(c.id):state.favorites.add(c.id);try{localStorage.setItem("autoselect-favorites",JSON.stringify([...state.favorites]));}catch{}update();updateFavoriteButton();highlightFavorites();};
+ button.onclick=()=>{state.favorites.has(c.id)?state.favorites.delete(c.id):state.favorites.add(c.id);try{localStorage.setItem("autoselect-favorites",JSON.stringify([...state.favorites]));}catch{}update();updateFavoriteButton();renderTable();};
  update();return button;
 }
 function renderTabs(){
