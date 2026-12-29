@@ -84,7 +84,7 @@ function favoriteStar(c){
 function renderTabs(){
  const root=$("brands"),options=["Todas",...brands];
  if(!root.children.length)for(const b of options){
-  const n=el("button","",b);n.type="button";n.onclick=()=>{if(state.brand!==b){state.brand=b;render();}};root.append(n);
+  const n=el("button","",b);n.type="button";if(b!=="Todas")n.dataset.brand=b.toLowerCase();n.onclick=()=>{if(state.brand!==b){state.brand=b;render();}};root.append(n);
  }
  // Los botones no se recrean: el foco de teclado permanece en la marca elegida.
  for(const [i,b] of options.entries())root.children[i].setAttribute("aria-pressed",String(b===state.brand));

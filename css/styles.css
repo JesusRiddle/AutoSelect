@@ -53,6 +53,12 @@ p { margin: 0; color: var(--muted); }
 .tabs button { background: var(--bg); border-color: transparent; color: var(--muted); border-radius: var(--control-radius); padding: 8px 15px; font-weight: 650; }
 .tabs button:hover { border-color: var(--line); color: var(--ink); }
 .tabs button[aria-pressed="true"] { background: var(--nav); color: var(--nav-text); border-color: var(--nav); box-shadow: inset 0 -3px var(--mint); }
+.tabs button[data-brand="chevrolet"] { --tab-color:#087D9C; --tab-tint:#C6E7F0; }
+.tabs button[data-brand="nissan"] { --tab-color:#BB513B; --tab-tint:#F8D3C8; }
+.tabs button[data-brand="kia"] { --tab-color:#7053A2; --tab-tint:#DCCCED; }
+.tabs button[data-brand] { background:var(--tab-tint); border-color:color-mix(in srgb,var(--tab-color) 25%,transparent); color:var(--tab-color); }
+.tabs button[data-brand]:hover { border-color:var(--tab-color); }
+.tabs button[data-brand][aria-pressed="true"] { background:var(--tab-color); border-color:var(--tab-color); color:#fff; box-shadow:inset 0 -3px color-mix(in srgb,var(--tab-color) 70%,#102238); }
 .tools, .selection-head, .section-head { justify-content: space-between; }
 .tools label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .filter-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--line); padding-bottom:16px; }
