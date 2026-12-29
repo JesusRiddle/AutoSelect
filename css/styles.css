@@ -70,13 +70,13 @@ input { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; 
 .count { font-size: 13px; color: var(--muted); font-weight: 500; }
 .cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:12px; }
 .car-slot { position:relative; display:grid; min-width:0; }
-.favorite-star { position:absolute; top:6px; left:6px; z-index:1; width:34px; height:34px; padding:0; font-size:23px; line-height:1; border:0; border-radius:50%; background:#ffffffed; color:#475569; }
+.favorite-star { position:absolute; top:3px; left:6px; z-index:1; width:24px; height:24px; padding:0; font-size:20px; line-height:1; border:0; border-radius:50%; background:transparent; color:#475569; }
 .favorite-star:hover { background:#fff; color:#946000; }
 .favorite-star[aria-pressed="true"] { color:#8A5500; background:#FFF5D6; }
-.car { position:relative; display:flex; flex-direction:column; min-width:0; border-radius:13px; background:var(--surface); box-shadow:0 1px 3px #10223812,0 3px 12px #1022380a; cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:box-shadow .18s; }
+.car { position:relative; display:flex; flex-direction:column; min-width:0; padding-top:30px; border-radius:13px; background:var(--brand-bg); box-shadow:0 1px 3px #10223812,0 3px 12px #1022380a; cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:box-shadow .18s; }
 .car:hover { box-shadow:0 3px 14px #10223824; }
 .car:has(input:focus-visible) { outline:3px solid var(--focus); outline-offset:2px; }
-.car input { position:absolute; right:12px; top:12px; width:20px; height:20px; margin:0; z-index:1; cursor:pointer; accent-color:var(--brand-color); }
+.car input { position:absolute; right:12px; top:5px; width:20px; height:20px; margin:0; z-index:1; cursor:pointer; accent-color:var(--brand-color); }
 .car-content { display:flex; flex-direction:column; flex:1; gap:6px; padding:10px 13px 12px; line-height:1.25; }
 .car .car-content { background:linear-gradient(150deg,var(--brand-bg),var(--surface) 75%); }
 .car-identity { display:flex; flex-direction:column; gap:2px; }
@@ -209,7 +209,7 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 
 /* Paso 12: espacio visual estable, incluso al cargar o sustituir fotografías. */
 .vehicle-photo { position:relative; display:block; min-width:0; background:#edf3f6; }
-.vehicle-photo-frame { display:grid; place-items:center; height:clamp(96px, 10vw, 120px); width:100%; overflow:hidden; }
+.vehicle-photo-frame { display:grid; place-items:center; height:clamp(66px, calc(10vw - 30px), 90px); width:100%; overflow:hidden; }
 .vehicle-photo-frame img { display:block; width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; }
 .vehicle-photo-empty { color:var(--muted); font-size:12px; text-align:center; padding:8px; }
 .car .vehicle-photo-caption { position:absolute; bottom:3px; left:6px; max-width:calc(100% - 16px); padding:1px 5px; border-radius:5px; color:var(--ink); background:rgba(255,255,255,.94); font-size:10px; line-height:1.35; }
