@@ -235,8 +235,9 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .analysis-context { margin-bottom:20px; font-size:13px; }
 .analysis-group { display:grid; gap:14px; margin-bottom:32px; }
 .analysis-group > h2 { padding-top:8px; }
-.analysis-card { display:grid; gap:16px; scroll-margin-top:16px; }
-.analysis-head { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.analysis-card { display:grid; gap:16px; scroll-margin-top:16px; border-color:var(--brand-line); border-top:4px solid var(--brand-color); background:var(--brand-bg); }
+.analysis-head { display:grid; grid-template-columns:minmax(0,1fr) auto 180px; align-items:center; gap:16px; }
+.analysis-photo { display:block; width:180px; height:104px; object-fit:contain; background:#fff; border-radius:8px; }
 .analysis-identity .make { font-size:11px; color:var(--muted); font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
 .analysis-identity h3 { font-size:21px; line-height:1.25; margin:3px 0 0; }
 .analysis-metrics { text-align:right; display:grid; gap:2px; }
@@ -258,6 +259,10 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 @media(max-width:680px) {
  .analysis-grid,.analysis-points.checks ul { grid-template-columns:1fr; gap:14px; }
  .analysis-metrics { text-align:left; }
+ .analysis-head { grid-template-columns:minmax(0,1fr) 110px; gap:8px 12px; }
+ .analysis-identity { grid-column:1; }
+ .analysis-metrics { grid-column:1; grid-row:2; }
+ .analysis-photo { width:110px; height:90px; grid-column:2; grid-row:1 / span 2; }
 }
 
 /* Diferenciación de marca; verde reservado a ventajas por rubro. */

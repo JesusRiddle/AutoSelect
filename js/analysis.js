@@ -57,11 +57,15 @@ if(typeof document!=="undefined"){
   details.append(el("p","analysis-service-note","Referencias de servicio básico en MXN, no cotización de agencia. Consulta: "+data.checkedAt.split("-").reverse().join("/")+"."));
   return details;
  }
- function renderRecord(car,record,byId,data,registry){
+ function renderRecord(car,record,byId,data,registry,photos){
   const card=el("article","panel analysis-card"),head=el("div","analysis-head"),identity=el("div","analysis-identity"),key=el("p","make",car.brand+" · "+car.year),name=el("h3","",car.model+" "+car.version),numbers=el("div","analysis-metrics");
-  card.id=car.id;name.id=car.id+"-title";card.setAttribute("aria-labelledby",name.id);
+  card.id=car.id;card.dataset.brand=car.brand.toLowerCase();name.id=car.id+"-title";card.setAttribute("aria-labelledby",name.id);
   identity.append(key,name);numbers.append(el("strong","analysis-price",validPrice(car)?money.format(car.price):"—"),el("small","",car.hp+" hp · "+decimal.format(car.combined)+" km/L combinado"));
-  head.append(identity,numbers);card.append(head);
+  const photo=photos?.vehicles?.[car.id];
+  if(photo&&photo.model===car.brand+" "+car.model&&/^assets\/vehicles\/(?:current\/)?[a-z0-9-]+\.webp$/.test(photo.path)&&typeof photo.alt==="string"){
+   const image=el("img","analysis-photo");image.src=photo.path;image.alt=photo.alt;image.loading="lazy";image.decoding="async";head.append(identity,numbers,image);
+  }else head.append(identity,numbers);
+  card.append(head);
   const matches=record.year===car.year&&record.version===car.version;
   card.append(el("p","analysis-fit",analysisCurrent(record,car,byId)?record.fit:"El catálogo cambió; revisa los puntos pendientes antes de decidir."));
   const grid=el("div","analysis-grid");
@@ -73,7 +77,7 @@ if(typeof document!=="undefined"){
   const root=$("analysis");
   try{
    const read=name=>fetch("data/"+name+".json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(name);return r.json();});
-   const [analysis,maintenance,registry,...catalogs]=await Promise.all([read("prospect-analysis"),read("maintenance").catch(()=>null),read("sources").catch(()=>null),...GROUPS.map(b=>read(b.toLowerCase()))]);
+   const [analysis,maintenance,registry,photos,...catalogs]=await Promise.all([read("prospect-analysis"),read("maintenance").catch(()=>null),read("sources").catch(()=>null),read("vehicle-photos").catch(()=>null),...GROUPS.map(b=>read(b.toLowerCase()))]);
    if(catalogs.some(c=>c.schemaVersion!==2||!Array.isArray(c.vehicles)))throw Error("Catálogo inválido");
    const cars=catalogs.flatMap(c=>c.vehicles);
    if(!validAnalysis(analysis,cars))throw Error("Análisis incompleto");
@@ -83,7 +87,7 @@ if(typeof document!=="undefined"){
    root.append(el("p","analysis-context","Rendimientos de laboratorio; las diferencias de precio corresponden al catálogo auditado, no a cotizaciones finales."));
    for(const brand of GROUPS){
     const group=el("section","analysis-group"),title=el("h2","",brand);title.id="analysis-"+brand.toLowerCase();group.setAttribute("aria-labelledby",title.id);group.append(title);
-    for(const c of cars.filter(c=>c.brand===brand))group.append(renderRecord(c,analysis.vehicles[c.id],byId,maintenance,registry));
+    for(const c of cars.filter(c=>c.brand===brand))group.append(renderRecord(c,analysis.vehicles[c.id],byId,maintenance,registry,photos));
     root.append(group);
    }
   }catch(e){root.replaceChildren(el("p","empty","No se pudo cargar el análisis completo. Revisa los datos del repositorio y vuelve a intentarlo."));console.error(e);}
