@@ -78,7 +78,7 @@ input { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; 
 .car-slot:has(> input:focus-visible) .car { outline:3px solid var(--focus); outline-offset:2px; }
 .car-slot > input { position:absolute; top:calc(clamp(96px, 10vw, 120px) + 40px); right:13px; width:18px; height:18px; margin:0; z-index:1; cursor:pointer; accent-color:var(--brand-color); }
 .car-content { display:grid; grid-template-columns:minmax(0,1fr) 28px; gap:2px 4px; padding:8px 10px 10px 13px; line-height:1.25; }
-.car .car-content { background:linear-gradient(150deg,var(--brand-bg),var(--surface) 75%); }
+.car .car-content { background:var(--brand-bg); }
 .car-identity { display:flex; flex-direction:column; gap:2px; grid-column:1; }
 .car .make { color:var(--brand-color); font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
 .car-model { font-size:17px; line-height:1.18; letter-spacing:-.025em; }
@@ -254,9 +254,9 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 }
 
 /* Diferenciación de marca; verde reservado a ventajas por rubro. */
-[data-brand="chevrolet"] { --brand-color:#076781; --brand-bg:#E0F2F8; --brand-line:#70B8CE; --brand-header:#087D9C; --brand-light:#FFFFFF; }
-[data-brand="nissan"] { --brand-color:#A23F2D; --brand-bg:#FCE9E2; --brand-line:#DA927E; --brand-header:#BB513B; --brand-light:#FFFFFF; }
-[data-brand="kia"] { --brand-color:#63438E; --brand-bg:#EEE8F9; --brand-line:#B19BCD; --brand-header:#7053A2; --brand-light:#FFFFFF; }
+[data-brand="chevrolet"] { --brand-color:#076781; --brand-bg:#C6E7F0; --brand-line:#70B8CE; --brand-header:#087D9C; --brand-light:#FFFFFF; }
+[data-brand="nissan"] { --brand-color:#A23F2D; --brand-bg:#F8D3C8; --brand-line:#DA927E; --brand-header:#BB513B; --brand-light:#FFFFFF; }
+[data-brand="kia"] { --brand-color:#63438E; --brand-bg:#DCCCED; --brand-line:#B19BCD; --brand-header:#7053A2; --brand-light:#FFFFFF; }
 .comparison-table th.compare-vehicle[data-brand] { background:var(--brand-header); border-color:var(--brand-line); }
 .compare-vehicle[data-brand] .compare-brand,.compare-vehicle[data-brand] .compare-version { color:var(--brand-light); }
 .comparison-table .best { background:#DBF3E2 !important; color:#135B34; font-weight:780; box-shadow:inset 3px 0 #268449; }
