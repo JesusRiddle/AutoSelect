@@ -70,20 +70,20 @@ input { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; 
 .count { font-size: 13px; color: var(--muted); font-weight: 500; }
 .cars { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:12px; }
 .car-slot { position:relative; display:grid; min-width:0; }
-.favorite-star { position:absolute; top:3px; left:6px; z-index:1; width:24px; height:24px; padding:0; font-size:20px; line-height:1; border:0; border-radius:50%; background:transparent; color:#475569; }
+.favorite-star { position:absolute; top:calc(clamp(96px, 10vw, 120px) + 8px); right:10px; z-index:1; width:24px; height:24px; padding:0; font-size:20px; line-height:1; border:0; border-radius:50%; background:transparent; color:#475569; }
 .favorite-star:hover { background:#fff; color:#946000; }
 .favorite-star[aria-pressed="true"] { color:#8A5500; background:#FFF5D6; }
-.car { position:relative; display:flex; flex-direction:column; min-width:0; padding-top:30px; border-radius:13px; background:var(--brand-bg); box-shadow:0 1px 3px #10223812,0 3px 12px #1022380a; cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:box-shadow .18s; }
+.car { position:relative; display:flex; flex-direction:column; min-width:0; border-radius:13px; background:var(--brand-bg); box-shadow:0 1px 3px #10223812,0 3px 12px #1022380a; cursor:pointer; overflow:hidden; overflow-wrap:anywhere; transition:box-shadow .18s; }
 .car:hover { box-shadow:0 3px 14px #10223824; }
-.car:has(input:focus-visible) { outline:3px solid var(--focus); outline-offset:2px; }
-.car input { position:absolute; right:12px; top:5px; width:20px; height:20px; margin:0; z-index:1; cursor:pointer; accent-color:var(--brand-color); }
-.car-content { display:flex; flex-direction:column; flex:1; gap:6px; padding:10px 13px 12px; line-height:1.25; }
+.car-slot:has(> input:focus-visible) .car { outline:3px solid var(--focus); outline-offset:2px; }
+.car-slot > input { position:absolute; top:calc(clamp(96px, 10vw, 120px) + 40px); right:13px; width:18px; height:18px; margin:0; z-index:1; cursor:pointer; accent-color:var(--brand-color); }
+.car-content { display:grid; grid-template-columns:minmax(0,1fr) 28px; gap:2px 4px; padding:8px 10px 10px 13px; line-height:1.25; }
 .car .car-content { background:linear-gradient(150deg,var(--brand-bg),var(--surface) 75%); }
-.car-identity { display:flex; flex-direction:column; gap:2px; }
+.car-identity { display:flex; flex-direction:column; gap:2px; grid-column:1; }
 .car .make { color:var(--brand-color); font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
 .car-model { font-size:17px; line-height:1.18; letter-spacing:-.025em; }
 .car .version { color:var(--muted); font-size:12px; }
-.car-pricing { display:flex; flex-direction:column; gap:2px; margin-top:auto; }
+.car-pricing { display:flex; flex-direction:column; gap:2px; grid-column:1; margin-top:auto; }
 .car .price { font-size:21px; font-weight:800; letter-spacing:-.035em; line-height:1.15; color:var(--ink); font-variant-numeric:tabular-nums; }
 .car small { color:var(--muted); font-size:11px; }
 
@@ -123,7 +123,7 @@ footer a { color: var(--accent); }
   .tabs { gap: 5px; }
   .tabs button { padding: 7px 11px; }
   .cars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .car-content { padding:9px 10px 10px; gap:5px; }
+  .car-content { padding:7px 8px 8px; gap:2px 3px; }
   .car-model { font-size:16px; }
   .car .price { font-size:19px; }
 
@@ -209,7 +209,7 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 
 /* Paso 12: espacio visual estable, incluso al cargar o sustituir fotografías. */
 .vehicle-photo { position:relative; display:block; min-width:0; background:#edf3f6; }
-.vehicle-photo-frame { display:grid; place-items:center; height:clamp(66px, calc(10vw - 30px), 90px); width:100%; overflow:hidden; }
+.vehicle-photo-frame { display:grid; place-items:center; height:clamp(96px, 10vw, 120px); width:100%; overflow:hidden; }
 .vehicle-photo-frame img { display:block; width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; }
 .vehicle-photo-empty { color:var(--muted); font-size:12px; text-align:center; padding:8px; }
 .car .vehicle-photo-caption { position:absolute; bottom:3px; left:6px; max-width:calc(100% - 16px); padding:1px 5px; border-radius:5px; color:var(--ink); background:rgba(255,255,255,.94); font-size:10px; line-height:1.35; }

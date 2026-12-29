@@ -98,14 +98,15 @@ function vehiclePhoto(c){
 }
 function renderVehiclePhoto(c){
  const p=vehiclePhoto(c),block=el("span","vehicle-photo"),frame=el("span","vehicle-photo-frame");
- const caption=el("small","vehicle-photo-caption",p?(p.status==="illustrative"?"Ilustrativa · ":"")+p.caption:"Foto pendiente");
+ const captionText=p?(p.caption==="Imagen provisional"?"":(p.status==="illustrative"?"Ilustrativa · ":"")+p.caption):"Foto pendiente";
+ const caption=el("small","vehicle-photo-caption",captionText);
  function fallback(message){frame.replaceChildren(el("span","vehicle-photo-empty",message));caption.textContent=message==="Foto pendiente"?"Sin fotografía autorizada":"Foto no disponible";}
  if(p){
   const img=el("img");img.alt=p.alt;img.width=p.width;img.height=p.height;img.loading="lazy";img.decoding="async";img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Ampliar foto: "+p.alt);
-  const open=()=>openPhoto(img,p.caption);img.onclick=open;img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}};
+  const open=()=>openPhoto(img,c.brand+" "+c.model+" "+c.version);img.onclick=open;img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}};
   img.onerror=()=>fallback("Foto no disponible");img.src=p.path;frame.append(img);
  }else fallback("Foto pendiente");
- block.append(frame,caption);return block;
+ block.append(frame);if(captionText)block.append(caption);return block;
 }
 function openPhoto(source,caption){
  const modal=$("photo-modal"),image=modal.querySelector(".photo-modal-image");
@@ -122,6 +123,7 @@ function renderCars(){
  const list=visible(),root=$("cars");root.replaceChildren();$("count").textContent="("+list.length+")";
  for(const c of list){
   const label=el("label","car"),checkbox=el("input"),content=el("span","car-content");
+  checkbox.id="compare-"+c.id;label.setAttribute("for",checkbox.id);
   label.setAttribute("data-brand",c.brand.toLowerCase());
   checkbox.type="checkbox";checkbox.checked=state.selected.has(c.id);
   checkbox.setAttribute("aria-label","Comparar "+c.brand+" "+c.model+" "+c.version);
@@ -130,7 +132,7 @@ function renderCars(){
   const pricing=el("span","car-pricing"),price=el("span","price",display(cashPrice(c),"money"));price.title=cellTooltip(c,"cashPrice");pricing.append(price);
   if(cashPrice(c)===null||c.priceType==="Referencia de contado")pricing.append(el("small","car-price-type",cashStatus(c)));
   content.append(identity,pricing);
-  label.append(checkbox,renderVehiclePhoto(c),content);const slot=el("div","car-slot");slot.append(label,favoriteStar(c));root.append(slot);
+  label.append(renderVehiclePhoto(c),content);const slot=el("div","car-slot");slot.setAttribute("data-brand",c.brand.toLowerCase());slot.append(label,favoriteStar(c),checkbox);root.append(slot);
  }
 }
 // Ventajas por rubro. Se excluyen datos no documentados.
