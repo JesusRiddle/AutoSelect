@@ -263,8 +263,8 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 [data-brand="chevrolet"] { --brand-color:#076781; --brand-bg:#C6E7F0; --brand-line:#70B8CE; --brand-header:#087D9C; --brand-light:#FFFFFF; }
 [data-brand="nissan"] { --brand-color:#A23F2D; --brand-bg:#F8D3C8; --brand-line:#DA927E; --brand-header:#BB513B; --brand-light:#FFFFFF; }
 [data-brand="kia"] { --brand-color:#63438E; --brand-bg:#DCCCED; --brand-line:#B19BCD; --brand-header:#7053A2; --brand-light:#FFFFFF; }
-.comparison-table th.compare-vehicle[data-brand] { background:var(--brand-header); border-color:var(--brand-line); }
-.compare-vehicle[data-brand] .compare-brand,.compare-vehicle[data-brand] .compare-version { color:var(--brand-light); }
+.comparison-table th.compare-vehicle[data-brand] { background:var(--brand-bg); border-color:var(--brand-line); }
+.compare-vehicle[data-brand] .compare-brand,.compare-vehicle[data-brand] .compare-version { color:var(--brand-color); }
 .comparison-table .best { background:#DBF3E2 !important; color:#135B34; font-weight:780; box-shadow:inset 3px 0 #268449; }
 
 /* Paso 17: inversión de compra y diferencias verificadas, sin puntuación. */
