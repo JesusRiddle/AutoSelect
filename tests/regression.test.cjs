@@ -9,7 +9,7 @@ const datasets = brands.map(json);
 const cars = datasets.flatMap(d=>d.vehicles);
 const fields = json("comparison-fields").flatMap(([,r])=>r);
 const source = fs.readFileSync(path.join(root,"js/app.js"),"utf8");
-const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,hasDifference,bestCells,advantagePoints,rankByPoints,scoreText,restoreFavorites};")({});
+const fn = new Function("document",source.slice(0,source.indexOf('$("sort").onchange=render;'))+";return {cashPrice,cashStatus,cellText,valueFor,bestCells,advantagePoints,rankByPoints,scoreText,restoreFavorites};")({getElementById:()=>({addEventListener(){}}),addEventListener(){}});
 const by = id=>cars.find(c=>c.id===id);
 const count=cars.length;
 const filterIndex=datasets.findLastIndex(d=>d.vehicles.length>0);
@@ -136,21 +136,12 @@ test("precio: no acreditar referencia histórica ni financiación como contado",
  assert.equal(fn.cashPrice({...hb,currency:"USD"}),null);
 });
 test("comparación: no confundir ausencia, referencia y falta de datos",()=>{
- const hb={androidAuto:true},onix={proximity:null,entryKeyless:true,hasTouchscreen:false};
- const sense={proximity:false},advance={proximity:true,entryKeyless:true},magnite={...examples[1],trunkMethod:"SAE"};
+ const onix={proximity:null,entryKeyless:true,hasTouchscreen:false};
+ const magnite={...examples[1],trunkMethod:"SAE"};
  const kia={...examples[0],brand:"Kia",entryKeyless:false,androidAuto:false},kh={...examples[2],rearBrakes:"Tambor"};
  assert.equal(fn.cellText(kia,"onstar","brandFeature"),"No aplica");
- assert.equal(fn.hasDifference([hb,onix],"keylessAccessMode"),false);
- assert.equal(fn.hasDifference([sense,advance],"keylessAccessMode"),true);
- assert.equal(fn.hasDifference([onix,advance],"keylessAccessMode"),false);
- assert.equal(fn.hasDifference([onix,kia],"keylessAccessMode"),true);
- assert.equal(fn.hasDifference([hb,kia],"phoneIntegration"),true);
- assert.equal(fn.hasDifference([{androidAuto:true,carplay:null},{androidAuto:false,carplay:null}],"phoneIntegration"),true);
- assert.equal(fn.hasDifference([magnite,kia],"trunk"),false);
  assert.equal(fn.bestCells([magnite,kia],"trunk",evidence).size,0);
- assert.equal(fn.hasDifference([kia,kh],"trunk"),true);
  assert.equal(fn.bestCells([kia,kh],"trunk",evidence).has(kia.id),true);
- assert.equal(fn.hasDifference([kia,kh],"rearBrakes"),false);
  assert.equal(fn.cellText(onix,"screenIn","screen"),"Sin pantalla táctil");
 });
 test("ventajas por rubro: precio, empates, datos documentados y criterios no comparables",()=>{
@@ -167,11 +158,11 @@ test("ventajas por rubro: precio, empates, datos documentados y criterios no com
 });
 
 
-test("integración del DOM simulado: filtros, selección y CSV", async()=>{
+test("integración del DOM simulado: filtros, selección y favoritos", async()=>{
  const vm=require("node:vm");
  const elements=new Map();
  function node(tag){
-  return {tag,children:[],textContent:"",className:"",checked:false,disabled:false,value:"",attributes:{},setAttribute(k,v){this.attributes[k]=v},toggleAttribute(k,on){if(on)this.attributes[k]="";else delete this.attributes[k]},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},click(){}};
+  return {tag,children:[],textContent:"",className:"",checked:false,disabled:false,value:"",attributes:{},setAttribute(k,v){this.attributes[k]=v},toggleAttribute(k,on){if(on)this.attributes[k]="";else delete this.attributes[k]},append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},addEventListener(){},click(){}};
  }
  const get=id=>{if(!elements.has(id))elements.set(id,node(id));return elements.get(id)};
  get("table").querySelector=()=>{
@@ -183,7 +174,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  };
  get("sort").value="brand";
  let blob,saved;const errors=[];const stored=new Map([["autoselect-selected-v1",JSON.stringify(cars.slice(0,-1).map(c=>c.id))]]);
- const ctx=vm.createContext({document:{getElementById:get,createElement:node},localStorage:{getItem:key=>stored.get(key)??null,setItem:(key,s)=>{stored.set(key,s);saved=s}},fetch:async url=>({ok:true,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)},Blob,URL:{createObjectURL:b=>{blob=b;return "blob:mock"},revokeObjectURL(){}},setTimeout:()=>{}});
+ const ctx=vm.createContext({document:{getElementById:get,createElement:node,addEventListener(){}},localStorage:{getItem:key=>stored.get(key)??null,setItem:(key,s)=>{stored.set(key,s);saved=s}},fetch:async url=>({ok:true,json:async()=>json(url.split("/").at(-1).replace(".json",""))}),Intl,console:{error:e=>errors.push(e)},Blob,URL:{createObjectURL:b=>{blob=b;return "blob:mock"},revokeObjectURL(){}},setTimeout:()=>{}});
  vm.runInContext(source,ctx);
  await new Promise(r=>setImmediate(r));
  assert.equal(errors.length,0);assert.equal(get("cars").children.length,count);
@@ -233,7 +224,7 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
    assert.ok(links.every(a=>a.href.startsWith("https://")&&a.rel==="noopener noreferrer"));
   }
   assert.ok(body.children.filter(n=>n.className==="group").every(n=>n.children[0].children[0].className==="group-name"&&n.children[0].children[0].textContent));
-  assert.equal(body.children.filter(n=>!["group","score-row"].includes(n.className)).length,vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
+  assert.equal(body.children.filter(n=>!["group","score-row"].includes(n.className)).length,vm.runInContext("state.fields.reduce((n,g)=>n+g[1].length,0)",ctx));
   const score=body.children.at(-1);assert.equal(score.className,"score-row");assert.equal(score.children[0].textContent,get("sort").value==="ranking"?"Puntos · puesto":"Puntos (ventajas verdes)");
   assert.equal(score.children.length,comparedCars.length+1);
   for(const [i] of comparedCars.entries())assert.equal(Number(score.children[i+1].textContent.split(" · ")[0]),body.children.filter(tr=>tr.className!=="group"&&tr.className!=="score-row"&&tr.children[i+1]?.className.includes("best")).length);
@@ -254,8 +245,6 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  assert.equal(vm.runInContext("compared()[0].id",ctx),cheapest[0]);
  checkTable([...cars].sort((a,b)=>a.price-b.price));
  assert.deepEqual(winningCells("Precio (MXN)",[...cars].sort((a,b)=>a.price-b.price)),cheapest);
- get("csv").onclick();let csv=await blob.text();
- assert.equal(csv.split("\r\n").length,fields.length+2);for(const c of cars)assert.ok(csv.includes(fn.cellText(c,"cashPrice","cash")));assert.doesNotMatch(csv,/lista oficial|contado publicado/i);assert.doesNotMatch(csv,/por confirmar/);assert.doesNotMatch(csv,/\*/);assert.doesNotMatch(csv,/Ficha técnica|Fuente del precio|Documentación/);assert.match(csv,/Puntos \(ventajas verdes\)/);
  get("sort").value="ranking";get("sort").onchange();
  const ranked=fn.rankByPoints(cars,json("comparison-fields"),json("sources"));
  checkTable(ranked);
@@ -264,14 +253,8 @@ test("integración del DOM simulado: filtros, selección y CSV", async()=>{
  const points=fn.advantagePoints(ranked,json("comparison-fields"),json("sources"));
  assert.deepEqual(rankRow.map(td=>td.textContent),points.map((v,i)=>fn.scoreText(points,i,true)));
  assert.deepEqual(cards().map(card=>card.children[0].attributes["aria-label"]),cars.map(c=>"Comparar "+c.brand+" "+c.model+" "+c.version));
- get("csv").onclick();csv=await blob.text();assert.ok(csv.includes(rankRow[0].textContent));
- get("different").checked=true;get("different").onchange();
- checkTable(Array.from(vm.runInContext("compared()",ctx)));
  get("sort").value="price";get("sort").onchange();
-get("different").checked=true;get("different").onchange();
  checkTable([...cars].sort((a,b)=>a.price-b.price));
- get("csv").onclick();csv=await blob.text();
- assert.equal(csv.split("\r\n").length,2+vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx));
  const brandButtons=get("brands").children;
  assert.equal(brandButtons.length,4);
  assert.equal(brandButtons[0].attributes["aria-pressed"],"true");
@@ -282,11 +265,11 @@ get("different").checked=true;get("different").onchange();
  assert.equal(get("cars").children.length,filteredCount);
  assert.equal(get("summary").textContent,filteredCount+" de "+filteredCount+" visibles seleccionados"+(others?" · "+others+" en otras marcas":""));
  get("none").onclick();
- assert.equal(vm.runInContext("compared().length",ctx),0);assert.equal(get("csv").disabled,true);
+ assert.equal(vm.runInContext("compared().length",ctx),0);
  cards()[0].children[0].checked=true;cards()[0].children[0].onchange();
  assert.equal(cards()[0].children[0].checked,true);
- assert.equal(vm.runInContext("compared().length",ctx),1);assert.equal(get("different").disabled,true);
- assert.equal(vm.runInContext("comparisonGroups(compared()).reduce((n,g)=>n+g[1].length,0)",ctx),31);
+ assert.equal(vm.runInContext("compared().length",ctx),1);
+ assert.equal(vm.runInContext("state.fields.reduce((n,g)=>n+g[1].length,0)",ctx),31);
  assert.equal(JSON.parse(saved).length,others+1);
  brandButtons[0].onclick();
  assert.equal(get("summary").textContent,(others+1)+" de "+count+" visibles seleccionados");
@@ -299,6 +282,7 @@ get("different").checked=true;get("different").onchange();
  // Favoritos independientes de la selección, persistentes y recuperables entre marcas.
  assert.equal(get("favorites").disabled,true);
  assert.equal(stars()[0].attributes["aria-pressed"],"false");
+ const secondFavoriteId=cars[others-1].id;
  const checkGold=ids=>{
   const {rows}=get("table").querySelector();
   for(const {cells} of rows){
@@ -308,26 +292,30 @@ get("different").checked=true;get("different").onchange();
  };
  checkGold([]);
  const before=vm.runInContext("compared().length",ctx);
- stars()[0].onclick();stars().at(-1).onclick();
- checkGold([cars[0].id,cars.at(-1).id]);
+ stars()[0].onclick();stars()[others-1].onclick();
+ checkGold([cars[0].id,secondFavoriteId]);
+ const hasFavoriteIndicator=id=>getTable().children[0].children[0].children.some(th=>th.attributes["data-vehicle"]===id&&th.children.some(child=>child.className==="favorite-indicator"));
+ assert.equal(hasFavoriteIndicator(cars[0].id),true);
+ assert.equal(hasFavoriteIndicator(secondFavoriteId),true);
  assert.equal(stars()[0].attributes["aria-pressed"],"true");
  assert.equal(vm.runInContext("compared().length",ctx),before);
  assert.equal(get("favorites").disabled,false);
- assert.deepEqual(JSON.parse(stored.get("autoselect-favorites")),[cars[0].id,cars.at(-1).id]);
+ assert.deepEqual(JSON.parse(stored.get("autoselect-favorites")),[cars[0].id,secondFavoriteId]);
  await vm.runInContext("load()",ctx);
  assert.equal(stars()[0].textContent,"★");
  get("sort").value="price";get("sort").onchange();
- checkGold([cars[0].id,cars.at(-1).id]);
+ checkGold([cars[0].id,secondFavoriteId]);
  brandButtons[filterIndex+1].onclick();
  get("favorites").onclick();
  assert.equal(brandButtons[0].attributes["aria-pressed"],"true");
  assert.equal(cards().length,count);
- assert.deepEqual(Array.from(vm.runInContext("[...state.selected]",ctx)),[cars[0].id,cars.at(-1).id]);
+ assert.deepEqual(Array.from(vm.runInContext("[...state.selected]",ctx)),[cars[0].id,secondFavoriteId]);
  assert.equal(vm.runInContext("compared().length",ctx),2);
  stars().filter(s=>s.attributes["aria-pressed"]==="true").forEach(s=>s.onclick());
  assert.equal(get("favorites").disabled,true);
  assert.equal(vm.runInContext("compared().length",ctx),2);
  checkGold([]);
+ assert.equal(getTable().children[0].children[0].children.some(th=>th.children.some(child=>child.className==="favorite-indicator")),false);
  assert.deepEqual(JSON.parse(stored.get("autoselect-favorites")),[]);
 });
 
@@ -563,7 +551,8 @@ test("paleta aprobada: tres marcas, contraste legible y verde independiente",()=
  assert.match(css,/\.comparison-table \.best \{ background:#DBF3E2 !important; color:#135B34;/);
  for(const page of ["historico.html","costo-beneficio.html"])assert.match(fs.readFileSync(path.join(root,page),"utf8"),/styles\.css\?v=17\.1/);
  assert.match(fs.readFileSync(path.join(root,"analisis.html"),"utf8"),/styles\.css\?v=24\.1/);
- assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=1\.0\.3/);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/styles\.css\?v=1\.0\.4/);
+ assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/js\/app\.js\?v=1\.0\.3/);
 });
 
 test("servicios documentados: perfiles y fichas, tarifas y fuentes preservadas",()=>{
