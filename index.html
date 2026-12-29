@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es-MX">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoSelect | Comparador de autos</title><meta name="description" content="Comparativas de precios, motor, equipamiento y seguridad de automóviles en México."><meta name="theme-color" content="#102238"><link rel="icon" type="image/png" href="assets/mark.png"><link rel="stylesheet" href="css/styles.css?v=1.0.9"><script defer src="js/app.js?v=1.0.4"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AutoSelect | Comparador de autos</title><meta name="description" content="Comparativas de precios, motor, equipamiento y seguridad de automóviles en México."><meta name="theme-color" content="#102238"><link rel="icon" type="image/png" href="assets/mark.png"><link rel="stylesheet" href="css/styles.css?v=1.0.9"><script defer src="js/app.js?v=1.0.5"></script></head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand" href="./" aria-label="AutoSelect inicio"><img class="mark" src="assets/mark.png" width="38" height="38" alt=""><span class="wordmark">Auto<span>Select</span></span></a><nav class="nav-links" aria-label="Navegación principal"><a href="./" aria-current="page">Comparador</a><a href="analisis.html">Pros y contras</a><a href="costo-beneficio.html">Costo-beneficio</a><a href="historico.html">Histórico de precios</a><a href="https://github.com/JesusRiddle/AutoSelect" class="nav-repo">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
 <main class="wrap">
@@ -8,7 +8,7 @@
 <section class="panel filters" aria-label="Filtros">
 <div class="filter-bar"><div class="tabs" id="brands" role="group" aria-label="Marca"></div>
 <div class="tools"><label class="sort">Ordenar <select id="sort" disabled><option value="brand">Por marca</option><option value="price">Menor precio</option><option value="combined">Mayor rendimiento</option><option value="hp">Mayor potencia</option><option value="ranking">Ranking (comparativa)</option></select></label></div></div>
-<div class="selection-head"><h2 id="vehicles-title" tabindex="-1">Vehículos <span id="count" class="count"></span></h2><div><button id="all" type="button" disabled>Seleccionar visibles</button><button id="none" type="button" class="quiet" disabled>Limpiar visibles</button><button id="favorites" type="button" disabled>Comparar favoritos</button><a class="section-link" href="#compare-title">Ir a comparativa</a></div></div>
+<div class="selection-head"><h2 id="vehicles-title" tabindex="-1">Vehículos <span id="count" class="count"></span></h2><div><button id="all" type="button" disabled>Seleccionar todos</button><button id="none" type="button" class="quiet" disabled>Limpiar todos</button><button id="favorites" type="button" disabled>Comparar favoritos</button></div></div>
 <div id="cars" class="cars" aria-label="Seleccionar vehículos"></div>
 </section>
 <div id="photo-modal" class="photo-modal" hidden aria-hidden="true">
