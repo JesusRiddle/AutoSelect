@@ -156,7 +156,8 @@ footer a { color: var(--accent); }
 .comparison-table th,.comparison-table td { min-width:0; max-width:none; padding:8px 9px; line-height:1.4; overflow-wrap:normal; text-wrap:balance; }
 .comparison-table thead .first,.comparison-table tbody th:not([colspan]),.comparison-table tfoot th { width:164px; min-width:164px; max-width:164px; }
 .comparison-table thead th { vertical-align:top; padding-block:12px; }
-.comparison-table .compare-vehicle { min-width:118px; }
+.comparison-table .compare-vehicle { position:relative; min-width:118px; }
+.comparison-table .compare-vehicle:has(.favorite-indicator) { padding-right:30px; }
 .comparison-table tbody td { padding-inline:7px; }
 .compare-vehicle > span,.compare-vehicle > strong { display:block; white-space:nowrap; }
 .compare-brand { color:var(--mint); font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.055em; }
@@ -325,10 +326,10 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
   background-color:#DBF3E2 !important;
 }
 .favorite-indicator {
-  display:inline-block;
-  margin-left:5px;
-  color:#FFD05A;
-  font-size:1.1em;
+  position:absolute;
+  top:8px;
+  right:8px;
+  color:#805000;
+  font-size:19px;
   line-height:1;
-  vertical-align:baseline;
 }
