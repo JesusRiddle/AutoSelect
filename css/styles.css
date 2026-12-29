@@ -78,7 +78,7 @@ input { accent-color: var(--accent); width: 17px; height: 17px; flex-shrink: 0; 
 .car:has(input:focus-visible) { outline:3px solid var(--focus); outline-offset:2px; }
 .car input { position:absolute; right:12px; top:12px; width:20px; height:20px; margin:0; z-index:1; cursor:pointer; accent-color:var(--brand-color); }
 .car-content { display:flex; flex-direction:column; flex:1; gap:6px; padding:10px 13px 12px; line-height:1.25; }
-.car:has(input:checked) .car-content { background:linear-gradient(150deg,var(--brand-bg),var(--surface) 75%); }
+.car .car-content { background:linear-gradient(150deg,var(--brand-bg),var(--surface) 75%); }
 .car-identity { display:flex; flex-direction:column; gap:2px; }
 .car .make { color:var(--brand-color); font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.06em; }
 .car-model { font-size:17px; line-height:1.18; letter-spacing:-.025em; }
