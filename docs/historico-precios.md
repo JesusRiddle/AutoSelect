@@ -30,7 +30,7 @@ Este sitio es estático; no consulta automáticamente los precios de las marcas 
 1. Verificar el precio por versión/año y modalidad sin financiación; registrar la fecha local real de consulta.
 2. Actualizar `price`, `priceType`, `priceCheckedAt` y la fuente correspondiente en sus catálogos y registro de fuentes.
 3. Añadir al array del ID una observación; conservar las observaciones anteriores. Si se vuelve a comprobar el mismo día, actualizar el registro de ese día y conservar el cambio en Git. Se acepta también un importe sin cambio, si fue efectivamente revisado en otra fecha; una revisión sin cambios del mismo día no añade otro registro.
-4. Ejecutar `node --test tests/regression.test.cjs`. Las pruebas cubren acumulado vs último movimiento, cambios de modalidad incluso al regresar a una anterior, referencias no verificadas, selección y detalle con DOM simulado, congruencia entre histórico y catálogo, variaciones positivas, negativas y nulas, fechas inválidas, cambios de modalidad y exclusión de créditos. Los escenarios de prueba hipotéticos no se guardan en el histórico real.
+4. Ejecutar `node --test tests/regression.test.cjs`. La suite actual valida JSON, IDs del catálogo y favoritos; no verifica los cálculos ni las referencias del histórico. Revisar manualmente la coherencia entre el registro, los catálogos y las fuentes.
 
 La gráfica se genera en el navegador sin dependencias externas; la tabla de registros es su alternativa textual. No se ejecuta ninguna automatización de recotización.
 

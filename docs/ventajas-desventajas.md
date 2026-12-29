@@ -13,10 +13,6 @@
 - Cada punto tiene título, explicación y hechos de respaldo (`id`, `year`, `version`, `key`, `value`); las diferencias de precio incluyen modalidad y moneda. El valor nulo representa un dato pendiente o no especificado, no una ausencia confirmada. El render marca los puntos desactualizados si cambia un valor, año o versión de respaldo, en vez de seguir mostrando una afirmación obsoleta. Al agregar/remover un vehículo se debe ampliar el registro.
 - La vista separada está en `analisis.html`; el catálogo principal, JSON originales, histórico y 31 características no se alteran. Navegación común en las tres páginas; no se agregan filtros.
 
-## Verificación
-- Once pruebas de regresión aprobadas, incluida cobertura de 11 IDs, referencias exactas, cambios de precio/año, modalidades y protección contra referencias financieras. La auditoría responsive completa queda para el paso 24.
-- Siguiente paso 16 solo por autorización expresa.
-
 ## Ajuste del 28/12/2026
 
 Cada ficha integra al final «Servicios documentados», un detalle desplegable con las tarifas, notas, intervalos y fuentes del perfil de mantenimiento correspondiente. Los datos se leen de `data/maintenance.json` y `data/sources.json`; no se calcula combustible ni se duplican perfiles. Las versiones sin cotización conservan sus avisos. Véase [servicios documentados](costos-uso.md).

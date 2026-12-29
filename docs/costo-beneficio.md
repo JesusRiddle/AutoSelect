@@ -31,4 +31,4 @@ La base mínima es el K3 Sedán L TA a $335,700. Todas las cifras de esta tabla 
 
 ## Verificación y límites
 
-16 pruebas de regresión cubren importes, diferencias positivas/negativas/nulas, precios excluidos, discrepancias de fuentes e histórico, nueve contrastes/once versiones, datos no comparables, renderizado y fallo de carga. No se modifica ningún JSON original ni el análisis de pros y contras. Las pruebas responsive integrales se mantienen en el paso 24.
+No se modifica ningún JSON original ni el análisis de pros y contras.

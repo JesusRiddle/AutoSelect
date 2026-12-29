@@ -30,4 +30,4 @@ No se modifica ningún JSON de catálogo, evidencia, histórico o análisis porq
 - Se rechazan importes no enteros positivos, fechas duplicadas o inválidas, URLs no HTTPS válidas y registros con IDs ajenos al catálogo. Se comprueba la correspondencia de la última observación con el catálogo y las fuentes mediante pruebas.
 - Se conservan filtros existentes, 31 filas, selección, CSV y pros/contras. No se realizan cálculos de créditos ni se incorpora nueva automatización.
 
-Pruebas: `node --test tests/regression.test.cjs` (13 pruebas, incluidos escenarios ficticios solo en memoria de prueba). El procedimiento de mantenimiento se describe en [Histórico](historico-precios.md).
+El procedimiento de mantenimiento se describe en [Histórico](historico-precios.md).

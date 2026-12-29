@@ -20,5 +20,4 @@ Los precios y enlaces están en `data/maintenance.json` y `data/sources.json`. S
 ## Verificación y continuidad
 
 - Se conserva `data/maintenance.json` como fuente única de siete perfiles y se reutilizan los enlaces de `data/sources.json`. Los perfiles compartidos se muestran en cada versión aplicable sin copiar sus datos; se mantienen los estados parcial y pendiente.
-- Las 25 pruebas de regresión cubren las once fichas y sus hitos, importes, fuentes, asociación por versión, datos inválidos/ausentes y retirada de la navegación de costos. Ejecutar `node --test tests/regression.test.cjs`.
 - El simulador previo se conserva únicamente en el historial de Git ([implementación original](https://github.com/JesusRiddle/AutoSelect/commit/7b4b54f596b1c2212340d509b17ddbbb829943a8)), no en el sitio vigente.

@@ -50,10 +50,10 @@ Subir las capturas originales al repositorio (PNG/JPG o WebP), idealmente a `ass
 - Los IDs y metadatos viven en `data/vehicle-photos.json`; los archivos en `assets/vehicles/`. Cada registro indica modelo, carrocería, año/version/mercado de la foto (null si no confirmado), fuente, autor, licencia, dimensiones y alcance.
 - Usar `placeholder` para dummy genérica sin identidad comercial. Usar `illustrative` cuando no coinciden año, versión o mercado. Solo usar `exact` si la evidencia acredita los tres y la carrocería. Si falta permiso/identidad, usar `pending` y enlazar galería original.
 - Archivos WebP locales, carga diferida, proporción fija, texto alternativo y estado de error. Sin peticiones a sitios de imágenes externos. La ausencia del registro no impide cargar el comparador.
-- Al cambiar imágenes, revisar correspondencia visual y licencia, actualizar esta página de créditos y ejecutar `node --test tests/regression.test.cjs`. Actualizar la prueba de cobertura/peso cuando se completen pendientes.
+- Al cambiar imágenes, revisar correspondencia visual y licencia, y actualizar esta página de créditos.
 
 ## Verificación
 
 - Hito anterior: [GitHub Pages](https://github.com/JesusRiddle/AutoSelect/actions/runs/52179319937), con ocho referencias WebP y dos pendientes.
-- Cierre autorizado: 11 archivos provisionales por ID, sin atribuir al dibujo la apariencia real del vehículo. Nueve pruebas locales aprobadas, incluyendo cobertura, rutas, formatos, fallos de carga y selección.
-- Las fotografías finales quedan como mejora de contenido posterior, no como bloqueo del paso 11. La adaptación responsive integral sigue en el paso 24.
+- Cierre autorizado: 11 archivos provisionales por ID, sin atribuir al dibujo la apariencia real del vehículo.
+- Las fotografías finales quedan como mejora de contenido posterior.

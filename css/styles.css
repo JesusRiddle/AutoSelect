@@ -218,10 +218,10 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .photo-modal[hidden] { display:none; }
 .photo-modal { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:24px; }
 .photo-modal-backdrop { position:absolute; inset:0; background:rgba(5,13,24,.86); }
-.photo-modal-dialog { position:relative; display:grid; justify-items:center; gap:10px; width:min(100%,1100px); max-height:100%; padding:18px; border-radius:14px; background:var(--surface); box-shadow:0 18px 60px #0008; }
+.photo-modal-dialog { position:relative; display:grid; justify-items:center; gap:10px; width:min(100%,550px); max-height:100%; padding:18px; border-radius:14px; background:var(--surface); box-shadow:0 18px 60px #0008; }
 .photo-modal-image { display:block; max-width:100%; max-height:calc(100vh - 120px); object-fit:contain; }
 .photo-modal-caption { text-align:center; font-size:13px; }
-.photo-modal-close { position:absolute; top:8px; right:8px; z-index:1; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:var(--nav); color:white; font-size:28px; line-height:1; }
+.photo-modal-close { position:static; justify-self:end; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:var(--nav); color:white; font-size:28px; line-height:1; }
 .photo-modal-open { overflow:hidden; }
 
 /* Paso 15: evaluación documental, independiente del comparador y sus filtros. */
@@ -260,8 +260,6 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 .comparison-table th.compare-vehicle[data-brand] { background:var(--brand-header); border-color:var(--brand-line); }
 .compare-vehicle[data-brand] .compare-brand,.compare-vehicle[data-brand] .compare-version { color:var(--brand-light); }
 .comparison-table .best { background:#DBF3E2 !important; color:#135B34; font-weight:780; box-shadow:inset 3px 0 #268449; }
-.comparison-legend { font-size:12px; margin:0 0 10px; display:flex; align-items:baseline; gap:7px; }
-.comparison-legend::before { content:""; width:11px; height:11px; flex:none; background:#DBF3E2; border-left:3px solid #268449; }
 
 /* Paso 17: inversión de compra y diferencias verificadas, sin puntuación. */
 .value-section { margin-bottom:30px; }

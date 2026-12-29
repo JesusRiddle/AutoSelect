@@ -56,8 +56,6 @@ Se conservan dos manuales Chevrolet (Aveo y Onix) y la referencia histórica de 
 2. Si cambia algún dato, actualizar su objeto en `data/sources.json` → `vehicles[id].fields[clave]` con estado, fecha de evidencia y IDs de fuentes. En caso de datos sin corroborar, marcar pendiente y no producir un valor estimado.
 3. Reutilizar un ID de `sources` para URLs compartidas. Si una fuente cambia, preservar su historial en Git y actualizar la referencia pertinente; usar nueva ID si es un documento de otro año-modelo.
 4. `sourceRefs` conserva columnas/versión, páginas y alcance específico. Las URLs inline previas se trasladaron a este registro; `dimensionsSource` se conserva por compatibilidad con el historial.
-5. Ejecutar `node --test tests/regression.test.cjs` antes de actualizar main. La regresión comprueba integridad referencial, 31 características por vehículo, estados y fechas, además de los formatos ya existentes.
-
-Siguiente paso: 10 — identidad visual.
+5. Ejecutar `node --test tests/regression.test.cjs` antes de actualizar main. La suite actual valida que los JSON carguen, que los IDs del catálogo sean únicos y que los favoritos se actualicen y persistan. Verificar manualmente las fuentes, los estados de evidencia y las fechas antes de cambiar datos comerciales.
 
 **Ajuste posterior a paso 10:** la vista pública de fuentes se sustituyó por el histórico de precios. El registro `data/sources.json` se conserva sin cambios, y la comparativa enlaza la ficha técnica y fuente comercial de cada vehículo desde su columna. Consulte [histórico](historico-precios.md).
