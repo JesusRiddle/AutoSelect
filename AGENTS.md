@@ -6,6 +6,8 @@ Lee primero `README.md` y revisa la rama vigente. AutoSelect v1.0 está publicad
 
 ## Prioridad del usuario: KEEP IT SIMPLE
 
+- En la comparativa no volver a agregar «Volver a vehículos», «Solo diferencias», «Exportar CSV» ni la explicación larga del resaltado verde, salvo petición expresa del usuario.
+
 - La finalidad es mostrar al usuario y su familia los autos seleccionados en una sola tabla de un vistazo. La comparativa principal es el único objetivo del proyecto. Conservar las páginas secundarias restantes sin ampliarlas ni eliminarlas, salvo autorización expresa. No crear nuevas páginas, secciones ni comparativas.
 - No sobreingeniería ni páginas, filtros, configuradores, datos duplicados o funciones adicionales por iniciativa propia. Resolver cada etapa con el cambio mínimo útil; proponer simplificar o descartar una etapa si no aporta a la decisión.
 - Agregar o eliminar un auto debe ser sencillo: derivar resultados del catálogo, no crear listas fijas de vehículos ni exigir actualizaciones redundantes de múltiples archivos. Mantener la trazabilidad necesaria sin duplicar datos.
