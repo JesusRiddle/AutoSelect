@@ -47,7 +47,7 @@ function cellText(c,key,format){
  if(format==="cash")return v===null?"—":display(v,"money")+(c.priceType==="Referencia de contado"?" (ref. histórica, por confirmar)":"");
  if(format==="keyless")return missing(v)?"—":keylessLabels[v]??"—";
  if(format==="brandFeature"&&v===NOT_APPLICABLE)return "No aplica";
- if(format==="trunk"&&!missing(v))return display(v)+(c.trunkMethod?" ("+c.trunkMethod+")":" (método n/d)");
+ if(format==="trunk"&&!missing(v))return display(v)+(c.trunkMethod?" ("+c.trunkMethod+")":"");
  if(key==="rearBrakes"&&!missing(v)&&c.rearBrakesNote)return c.rearBrakesNote;
  return display(v,format);
 }
