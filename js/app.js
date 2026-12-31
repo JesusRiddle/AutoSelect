@@ -76,7 +76,7 @@ function restoreFavorites(storage,ids){
 function updateFavoriteButton(){$("favorites").disabled=!state.favorites.size;}
 function updateFavoriteControl(button,c){
  const active=state.favorites.has(c.id);
- button.textContent=active?"★":"☆";
+ if(button.classList.contains("favorite-indicator"))button.replaceChildren(el("span","favorite-symbol",active?"★":"☆"));else button.textContent=active?"★":"☆";
  button.setAttribute("aria-label",(active?"Quitar":"Añadir")+" "+c.brand+" "+c.model+" "+c.version+(active?" de":" a")+" favoritos");
  button.setAttribute("aria-pressed",String(active));
  button.title=active?"Quitar de favoritos":"Añadir a favoritos";
@@ -221,7 +221,7 @@ function highlightFavorites(){
 }
 function comparisonHeader(c){
  const th=el("th","compare-vehicle");th.scope="col";th.setAttribute("data-vehicle",c.id);th.setAttribute("data-brand",c.brand.toLowerCase());
- th.append(el("span","compare-brand",c.brand+" · "+c.year),el("strong","compare-model",c.model),el("span","compare-version",c.version));
+ th.append(el("span","compare-brand",c.brand+" · "+c.year),el("strong","compare-model",c.model),el("span","compare-version",c.version.replace(/automático/gi,"autom.")));
  const star=el("button","favorite-indicator");star.type="button";star.dataset.favoriteControl=c.id;
  star.onclick=()=>toggleFavorite(c,star);updateFavoriteControl(star,c);th.append(star);
  return th;
