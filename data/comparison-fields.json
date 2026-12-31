@@ -114,11 +114,6 @@
       [
         "ledDrl",
         "Luces diurnas LED"
-      ],
-      [
-        "onstar",
-        "Asistencia OnStar (Chevrolet)",
-        "brandFeature"
       ]
     ]
   ],
