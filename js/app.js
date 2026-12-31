@@ -128,7 +128,7 @@ function renderVehiclePhoto(c){
  function fallback(message){frame.replaceChildren(el("span","vehicle-photo-empty",message));caption.textContent=message==="Foto pendiente"?"Sin fotografía autorizada":"Foto no disponible";}
  if(p){
   const img=el("img");img.alt=p.alt;img.width=p.width;img.height=p.height;img.loading="lazy";img.decoding="async";img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Ampliar foto: "+p.alt);
-  const open=()=>openPhoto(img,c.brand+" "+c.model+" "+c.version);img.onclick=open;img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}};
+  const open=event=>{event.preventDefault();event.stopPropagation();openPhoto(img,c.brand+" "+c.model+" "+c.version);};img.onclick=open;img.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){open(event);}};
   img.onerror=()=>fallback("Foto no disponible");img.src=p.path;frame.append(img);
  }else fallback("Foto pendiente");
  block.append(frame);if(captionText)block.append(caption);return block;
