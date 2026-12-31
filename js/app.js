@@ -74,12 +74,34 @@ function restoreFavorites(storage,ids){
  try{const saved=JSON.parse(storage.getItem("autoselect-favorites"));return new Set(Array.isArray(saved)?saved.filter(id=>ids.has(id)):[]);}catch{return new Set();}
 }
 function updateFavoriteButton(){$("favorites").disabled=!state.favorites.size;}
+function updateFavoriteControl(button,c){
+ const active=state.favorites.has(c.id);
+ button.textContent=active?"★":"☆";
+ button.setAttribute("aria-label",(active?"Quitar":"Añadir")+" "+c.brand+" "+c.model+" "+c.version+(active?" de":" a")+" favoritos");
+ button.setAttribute("aria-pressed",String(active));
+ button.title=active?"Quitar de favoritos":"Añadir a favoritos";
+}
+function animateFavorite(button,active){
+ if(!button)return;
+ button.classList.remove("favorite-pop","favorite-remove");
+ void button.offsetWidth;
+ button.classList.add(active?"favorite-pop":"favorite-remove");
+ button.addEventListener("animationend",()=>button.classList.remove("favorite-pop","favorite-remove"),{once:true});
+}
+function toggleFavorite(c,source){
+ const active=!state.favorites.has(c.id);
+ active?state.favorites.add(c.id):state.favorites.delete(c.id);
+ try{localStorage.setItem("autoselect-favorites",JSON.stringify([...state.favorites]));}catch{}
+ updateFavoriteControl(source,c);
+ updateFavoriteButton();
+ renderTable();
+ animateFavorite(source,active);
+ animateFavorite($("table").querySelector('[data-favorite-control="'+c.id+'"]'),active);
+}
 function favoriteStar(c){
- const button=el("button","favorite-star");button.type="button";
- button.setAttribute("aria-label","Favorito: "+c.brand+" "+c.model+" "+c.version);
- const update=()=>{const active=state.favorites.has(c.id);button.textContent=active?"★":"☆";button.setAttribute("aria-pressed",String(active));button.title=active?"Quitar de favoritos":"Añadir a favoritos";};
- button.onclick=()=>{state.favorites.has(c.id)?state.favorites.delete(c.id):state.favorites.add(c.id);try{localStorage.setItem("autoselect-favorites",JSON.stringify([...state.favorites]));}catch{}update();updateFavoriteButton();renderTable();};
- update();return button;
+ const button=el("button","favorite-star");button.type="button";button.dataset.favoriteControl=c.id;
+ button.onclick=()=>toggleFavorite(c,button);
+ updateFavoriteControl(button,c);return button;
 }
 function renderTabs(){
  const root=$("brands"),options=["Todas",...brands];
@@ -197,7 +219,8 @@ function highlightFavorites(){
 function comparisonHeader(c){
  const th=el("th","compare-vehicle");th.scope="col";th.setAttribute("data-vehicle",c.id);th.setAttribute("data-brand",c.brand.toLowerCase());
  th.append(el("span","compare-brand",c.brand+" · "+c.year),el("strong","compare-model",c.model),el("span","compare-version",c.version));
- if(state.favorites.has(c.id)){const star=el("span","favorite-indicator","★");star.setAttribute("aria-label","Favorito");th.append(star);}
+ const star=el("button","favorite-indicator");star.type="button";star.dataset.favoriteControl=c.id;
+ star.onclick=()=>toggleFavorite(c,star);updateFavoriteControl(star,c);th.append(star);
  return th;
 }
 function comparisonSources(cars){
