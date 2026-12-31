@@ -377,4 +377,6 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
 }
 
 .comparison-table .compare-vehicle > .compare-brand { white-space:nowrap; overflow-wrap:normal; }
-.favorite-indicator .favorite-symbol { display:block; transform:translateY(-1px); }
+.favorite-indicator .favorite-symbol { display:block; transform:translateY(-2px); }
+
+.comparison-table .compare-vehicle { padding-right:42px; }
