@@ -89,7 +89,7 @@
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
-        "L y LX: llave plegable, sin botón de arranque. Frenos traseros de tambor respaldados por fuente secundaria exacta de versión; la ficha Kia solo confirma que no llevan cuatro discos.",
+        "L y LX: llave plegable, sin botón de arranque. Frenos traseros de tambor confirmados en ficha secundaria exacta de versión; la ficha oficial Kia 2027 muestra discos en las cuatro ruedas solo para EX TA y GT-Line TA.",
         "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
         "L TA (no L TM) incorpora motor 1.6 L de 121 hp; los tres sedanes automáticos tienen rendimiento combinado de 19.16 km/L y cajuela VDA 544 L."
       ],
@@ -107,7 +107,7 @@
       "tires": "185/65 R15",
       "proximity": false,
       "aeb": false,
-      "rearBrakesNote": "Tambor (ref.)",
+      "rearBrakesNote": "Tambor",
       "engineDisplacementL": 1.6,
       "engineAspiration": "atmosférico",
       "wheelMaterial": "Acero",
@@ -208,7 +208,7 @@
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
-        "L y LX: llave plegable, sin botón de arranque. Frenos traseros de tambor respaldados por fuente secundaria exacta de versión; la ficha Kia solo confirma que no llevan cuatro discos.",
+        "L y LX: llave plegable, sin botón de arranque. Frenos traseros de tambor confirmados en ficha secundaria exacta de versión; la ficha oficial Kia 2027 muestra discos en las cuatro ruedas solo para EX TA y GT-Line TA.",
         "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
         "ADAS incluye FCA, LKA, LFA, DAW y HBA; no se añade detección de peatones ni se equiparan alcances de frenado sin confirmación específica.",
         "L TA (no L TM) incorpora motor 1.6 L de 121 hp; los tres sedanes automáticos tienen rendimiento combinado de 19.16 km/L y cajuela VDA 544 L."
@@ -226,7 +226,7 @@
       "frontBrakes": "Disco",
       "tires": "185/65 R15",
       "proximity": false,
-      "rearBrakesNote": "Tambor (ref.)",
+      "rearBrakesNote": "Tambor",
       "engineDisplacementL": 1.6,
       "engineAspiration": "atmosférico",
       "wheelMaterial": "Aluminio",
