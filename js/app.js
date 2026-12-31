@@ -92,7 +92,10 @@ function toggleFavorite(c,source){
  const active=!state.favorites.has(c.id);
  active?state.favorites.add(c.id):state.favorites.delete(c.id);
  try{localStorage.setItem("autoselect-favorites",JSON.stringify([...state.favorites]));}catch{}
- updateFavoriteControl(source,c);
+ document.querySelectorAll("[data-favorite-control]").forEach(button=>{
+  const car=state.cars.find(item=>item.id===button.dataset.favoriteControl);
+  if(car)updateFavoriteControl(button,car);
+ });
  updateFavoriteButton();
  renderTable();
  animateFavorite(source,active);
