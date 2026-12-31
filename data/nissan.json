@@ -116,7 +116,7 @@
       "historicalUnverified": {
         "rearAirVents": false
       },
-      "keylessAccessNote": "Sin apertura automática; manija por confirmar",
+      "keylessAccessNote": "No",
       "engineDisplacementL": 1.6,
       "engineAspiration": "atmosférico",
       "wheelMaterial": "Acero",
@@ -124,8 +124,8 @@
       "wheelFinish": "con tapón",
       "torqueRpmMin": 4000,
       "torqueRpmMax": 4000,
-      "keylessAccessMode": "automatic_no_handle_unknown",
-      "entryKeyless": null,
+      "keylessAccessMode": "none",
+      "entryKeyless": false,
       "hasTouchscreen": true,
       "trunkMethod": null,
       "normalizationNotes": [
