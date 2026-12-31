@@ -333,3 +333,33 @@ small.history-up { display:block; font-size:11px; margin-top:5px; }
   font-size:19px;
   line-height:1;
 }
+
+/* Favoritos interactivos en tarjetas y encabezados de comparación. */
+.favorite-indicator {
+  width:24px;
+  height:24px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  cursor:pointer;
+}
+.favorite-indicator:hover { background:#FFF5D6; }
+.favorite-indicator[aria-pressed="false"] { color:#AAB6C2; }
+.favorite-indicator[aria-pressed="true"] { color:#805000; background:#FFF5D6; }
+.favorite-star.favorite-pop,.favorite-indicator.favorite-pop { animation:favorite-pop .34s ease-out; }
+.favorite-star.favorite-remove,.favorite-indicator.favorite-remove { animation:favorite-remove .28s ease-out; }
+@keyframes favorite-pop {
+  0% { transform:scale(.72); }
+  55% { transform:scale(1.35); }
+  100% { transform:scale(1); }
+}
+@keyframes favorite-remove {
+  0% { transform:scale(1); }
+  45% { transform:scale(.78); }
+  100% { transform:scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .favorite-star.favorite-pop,.favorite-indicator.favorite-pop,
+  .favorite-star.favorite-remove,.favorite-indicator.favorite-remove { animation:none; }
+}
