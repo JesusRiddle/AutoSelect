@@ -94,10 +94,10 @@
       "rangeMethod": "Cálculo: tanque × consumo combinado oficial; sin reserva. No es autonomía real.",
       "promoPriceNote": "Precio anunciado del vehículo, no costo total del crédito; sujeto a aprobación, disponibilidad y condiciones del plan. Excluyente con MSI; sin toma a cuenta el importe calculado aumenta $10,000.",
       "auditNotes": [
-        "La ficha LT Plus confirma volante con ajuste de altura, no especifica el ajuste de profundidad. El manual genérico incluye mecanismos de llave física y de botón según equipamiento; no confirma cuál corresponde a LT Plus.",
         "La web informa PBV 1,530 kg; el manual en su columna de hatchback CVT indica masa total 1,580 kg y «peso útil» 1,170 kg. No se mezclan ni se incorporan como peso en vacío hasta confirmar la definición y el código de versión.",
         "Precio de referencia conservado de la comparativa; importes corroborados por la tienda oficial Chevrolet en Mercado Libre y condiciones GM.",
-        "Paso 09: se localizó la tabla oficial incrustada de Chevrolet; se reconfirmó el precio de contado LT Plus y se sustituyó la clasificación histórica sin cambiar el importe."
+        "Paso 09: se localizó la tabla oficial incrustada de Chevrolet; se reconfirmó el precio de contado LT Plus y se sustituyó la clasificación histórica sin cambiar el importe.",
+        "Encendido por botón y acceso sin llave: referencia secundaria AutoCava, https://www.autocava.com.mx/auto/parameter-series/519 y https://www.autocava.com.mx/auto/parameter-model/1703. Volante: ficha oficial Chevrolet indica ajuste en altura; ausencia de profundidad inferida de esa ficha."
       ],
       "groundClearanceLoaded": 125,
       "turningDiameter": 10.6,
@@ -109,15 +109,17 @@
       "wheelFinish": "bitono",
       "torqueRpmMin": 3400,
       "torqueRpmMax": 4400,
-      "keylessAccessMode": null,
+      "keylessAccessMode": "none",
       "proximity": null,
-      "entryKeyless": null,
+      "entryKeyless": false,
       "hasTouchscreen": true,
       "trunkMethod": null,
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría."
       ],
-      "priceNote": "Precio de contado publicado en la tabla oficial de Chevrolet, reconfirmado 27/12/2026; no constituye cotización final del distribuidor."
+      "priceNote": "Precio de contado publicado en la tabla oficial de Chevrolet, reconfirmado 27/12/2026; no constituye cotización final del distribuidor.",
+      "startButton": false,
+      "steeringDepth": false
     },
     {
       "brand": "Chevrolet",
@@ -203,10 +205,10 @@
       "rangeMethod": "Cálculo: tanque × consumo combinado oficial; sin reserva. No es autonomía real.",
       "promoPriceNote": "Precio anunciado del vehículo, no costo total del crédito; sujeto a aprobación, disponibilidad y condiciones del plan. Excluyente con MSI; sin toma a cuenta el importe calculado aumenta $10,000.",
       "auditNotes": [
-        "La ficha LT Plus confirma volante con altura, pero no documenta profundidad ni acceso sin llave. Manual genérico incluye equipamientos opcionales; se mantiene pendiente la confirmación por versión.",
         "La página comercial publica PBV 1,550 kg; el manual, columna sedán CVT, indica masa total 1,600 kg y «peso útil» 1,190 kg. Se mantienen pendientes los pesos para evitar comparar definiciones distintas.",
         "Precio de lista y promocional corroborados por publicaciones de diciembre y oferta GM; no se recuperó tabla de precios por versión directamente del sitio oficial. El precio de contado anterior se conserva como histórico.",
-        "Paso 09: se localizó la tabla oficial incrustada de Chevrolet; se reconfirmó el precio de contado LT Plus y se sustituyó la clasificación histórica sin cambiar el importe."
+        "Paso 09: se localizó la tabla oficial incrustada de Chevrolet; se reconfirmó el precio de contado LT Plus y se sustituyó la clasificación histórica sin cambiar el importe.",
+        "Encendido por botón y acceso sin llave: referencia secundaria AutoCava, https://www.autocava.com.mx/auto/parameter-series/519 y https://www.autocava.com.mx/auto/parameter-model/1703. Volante: ficha oficial Chevrolet indica ajuste en altura; ausencia de profundidad inferida de esa ficha."
       ],
       "groundClearanceLoaded": 125,
       "turningDiameter": 10.6,
@@ -218,15 +220,17 @@
       "wheelFinish": "bitono",
       "torqueRpmMin": 3400,
       "torqueRpmMax": 4400,
-      "keylessAccessMode": null,
+      "keylessAccessMode": "none",
       "proximity": null,
-      "entryKeyless": null,
+      "entryKeyless": false,
       "hasTouchscreen": true,
       "trunkMethod": null,
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría."
       ],
-      "priceNote": "Precio de contado publicado en la tabla oficial de Chevrolet, reconfirmado 27/12/2026; no constituye cotización final del distribuidor."
+      "priceNote": "Precio de contado publicado en la tabla oficial de Chevrolet, reconfirmado 27/12/2026; no constituye cotización final del distribuidor.",
+      "startButton": false,
+      "steeringDepth": false
     },
     {
       "brand": "Chevrolet",

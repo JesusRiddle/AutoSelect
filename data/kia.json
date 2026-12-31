@@ -560,7 +560,8 @@
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
         "Tabla de equipamiento impresa p. 6: sensores delanteros y traseros sí (la tabla web los omite), USB delanteros y traseros sí, consola central y descansabrazos trasero sí. En LX la llave inteligente con botón no figura; los faros y DRL son halógenos.",
-        "Se confirma ajuste de altura del volante, no la profundidad; queda pendiente. Los EX/SX presentan rieles en toldo; la altura de LX se compara sin rieles."
+        "Se confirma ajuste de altura del volante, no la profundidad; queda pendiente. Los EX/SX presentan rieles en toldo; la altura de LX se compara sin rieles.",
+        "Volante: Kia especifica ajuste en altura https://www.kia.com/mx/showroom/sonet/specification.html; referencia secundaria indica ausencia de ajuste en profundidad https://www.motorpasion.com.mx/pruebas-de-coches/kia-sonet-mexico-opiniones"
       ],
       "width": 1.79,
       "wheelbase": 2.5,
@@ -591,7 +592,8 @@
       "trunkMethod": "VDA",
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría."
-      ]
+      ],
+      "steeringDepth": false
     }
   ],
   "normalizedAt": "2026-12-27",
