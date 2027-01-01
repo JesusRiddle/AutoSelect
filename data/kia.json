@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "market": "MX",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-31",
   "verification": "Auditoría documental del 27/12/2026: cinco versiones Kia 2027, matrices oficiales del año-modelo, precios públicos y contrastes secundarios expresamente identificados. Datos no confirmados se mantienen pendientes. No se consideran promociones financieras.",
   "vehicles": [
     {
@@ -328,7 +328,7 @@
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
-        "Llave inteligente y arranque por botón oficiales. Fuente secundaria del modelo/versión reporta acceso sin llave; el fabricante no detalla si es por manija o desbloqueo automático al acercarse.",
+        "Llave inteligente y arranque por botón oficiales. Acceso sin llave por manija: valor aprobado para la comparativa; la fuente secundaria respalda el acceso y la ficha oficial no desglosa el mecanismo.",
         "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
         "ADAS incluye FCA, LKA, LFA, DAW y HBA; no se añade detección de peatones ni se equiparan alcances de frenado sin confirmación específica.",
         "L TA (no L TM) incorpora motor 1.6 L de 121 hp; los tres sedanes automáticos tienen rendimiento combinado de 19.16 km/L y cajuela VDA 544 L."
@@ -446,7 +446,7 @@
       "auditNotes": [
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
-        "Llave inteligente y arranque por botón oficiales. Fuente secundaria del modelo/versión reporta acceso sin llave; el fabricante no detalla si es por manija o desbloqueo automático al acercarse.",
+        "Llave inteligente y arranque por botón oficiales. Acceso sin llave por manija: valor aprobado para la comparativa; la fuente secundaria respalda el acceso y la ficha oficial no desglosa el mecanismo.",
         "Ficha visual de la página 6 confirma que la versión no incluye descanso central ni puertos USB traseros. No confundir dos USB delanteros con los traseros.",
         "ADAS incluye FCA, LKA, LFA, DAW y HBA; no se añade detección de peatones ni se equiparan alcances de frenado sin confirmación específica.",
         "EX Hatchback mide 1.475 m; 1.495 m corresponde a EX Pack/GT-Line. Capacidad de cajuela VDA 390 L."
@@ -560,7 +560,7 @@
         "Precio público de la marca verificado; confirmar cotización de contado sin productos o condiciones adicionales. Kia publica el rendimiento combinado, no los ciclos ciudad/carretera desglosados en estas fichas.",
         "OnStar es una marca de GM; no disponible en Kia. My Kia+ y Kia Assistance son servicios propios, no se equiparan directamente.",
         "Tabla de equipamiento impresa p. 6: sensores delanteros y traseros sí (la tabla web los omite), USB delanteros y traseros sí, consola central y descansabrazos trasero sí. En LX la llave inteligente con botón no figura; los faros y DRL son halógenos.",
-        "Se confirma ajuste de altura del volante, no la profundidad; queda pendiente. Los EX/SX presentan rieles en toldo; la altura de LX se compara sin rieles.",
+        "Los EX/SX presentan rieles en toldo; la altura de LX se compara sin rieles.",
         "Volante: Kia especifica ajuste en altura https://www.kia.com/mx/showroom/sonet/specification.html; referencia secundaria indica ausencia de ajuste en profundidad https://www.motorpasion.com.mx/pruebas-de-coches/kia-sonet-mexico-opiniones"
       ],
       "width": 1.79,

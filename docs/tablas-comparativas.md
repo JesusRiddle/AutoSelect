@@ -11,4 +11,6 @@ Las columnas se agrupan en orden Chevrolet, Nissan y Kia, y por precio ascendent
 - El ranking opcional muestra el puesto según los puntos sin alterar el orden de las columnas. Los empates comparten puesto.
 - Las estrellas marcan favoritos sin cambiar la selección. El botón «Comparar favoritos» selecciona únicamente esos vehículos.
 
+Las correcciones de equipamiento del 31/12/2026 se sincronizaron con los catálogos, el registro de fuentes y las fichas de pros y contras. Las fuentes secundarias e inferencias permanecen identificadas y no se tratan como ventajas oficiales.
+
 El total de filas y vehículos se deriva de los catálogos activos. No se mantienen listas duplicadas de IDs.

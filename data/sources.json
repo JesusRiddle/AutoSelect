@@ -188,7 +188,7 @@
       "url": "https://www.nissan.com.mx/vehiculos/todos/magnite/precios-y-versiones.html",
       "type": "manufacturer",
       "role": "official-versions",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2026-12-31",
       "access": "retrieved"
     },
     "kia-k3-sedan-ficha": {
@@ -461,6 +461,38 @@
       "checkedAt": "2026-12-27",
       "access": "retrieved",
       "note": "Precio sugerido con IVA; no desglosa transmisión/versión; no incluye refacciones o mano de obra adicionales."
+    },
+    "autocava-aveo-hb-lt-plus": {
+      "title": "AutoCava — Aveo Hatchback LT Plus 2026",
+      "url": "https://www.autocava.com.mx/auto/parameter-model/1703",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-31",
+      "access": "retrieved"
+    },
+    "autocava-aveo-sedan": {
+      "title": "AutoCava — Aveo Sedán 2026",
+      "url": "https://www.autocava.com.mx/auto/parameter-series/519",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-31",
+      "access": "retrieved"
+    },
+    "autocava-versa": {
+      "title": "AutoCava — Versa 2027",
+      "url": "https://www.autocava.com.mx/auto/parameter-series/356",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-31",
+      "access": "retrieved"
+    },
+    "motorpasion-sonet": {
+      "title": "Motorpasión México — prueba Kia Sonet",
+      "url": "https://www.motorpasion.com.mx/pruebas-de-coches/kia-sonet-mexico-opiniones",
+      "type": "secondary",
+      "role": "secondary-spec",
+      "checkedAt": "2026-12-31",
+      "access": "retrieved"
     }
   },
   "vehicles": {
@@ -499,6 +531,10 @@
           "id": "gm-aveo-hb-contado",
           "trim": "LT Plus",
           "scope": "Columna Precio de Contado"
+        },
+        {
+          "id": "autocava-aveo-hb-lt-plus",
+          "scope": "Encendido y acceso sin llave, LT Plus"
         }
       ],
       "fields": {
@@ -562,14 +598,20 @@
           "note": "Rendimiento de laboratorio, no consumo real garantizado."
         },
         "startButton": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "secundario",
+          "sourceIds": [
+            "autocava-aveo-hb-lt-plus"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; fuente secundaria de la versión."
         },
         "keylessAccessMode": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "secundario",
+          "sourceIds": [
+            "autocava-aveo-hb-lt-plus"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; fuente secundaria de la versión."
         },
         "reverseCamera": {
           "status": "documentado",
@@ -621,9 +663,12 @@
           "evidenceDate": "2026-12-27"
         },
         "steeringDepth": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "parcial",
+          "sourceIds": [
+            "gm-aveo-hb-ficha"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; inferido de la ficha, que enumera ajuste de altura sin indicar profundidad."
         },
         "centerArmrest": {
           "status": "parcial",
@@ -756,6 +801,10 @@
           "id": "gm-aveo-sedan-contado",
           "trim": "LT Plus",
           "scope": "Columna Precio de Contado"
+        },
+        {
+          "id": "autocava-aveo-sedan",
+          "scope": "Encendido y acceso sin llave, LT Plus"
         }
       ],
       "fields": {
@@ -819,14 +868,20 @@
           "note": "Rendimiento de laboratorio, no consumo real garantizado."
         },
         "startButton": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "secundario",
+          "sourceIds": [
+            "autocava-aveo-sedan"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; fuente secundaria de la versión."
         },
         "keylessAccessMode": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "secundario",
+          "sourceIds": [
+            "autocava-aveo-sedan"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; fuente secundaria de la versión."
         },
         "reverseCamera": {
           "status": "documentado",
@@ -878,9 +933,12 @@
           "evidenceDate": "2026-12-27"
         },
         "steeringDepth": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "parcial",
+          "sourceIds": [
+            "gm-aveo-sedan-ficha"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; inferido de la ficha, que enumera ajuste de altura sin indicar profundidad."
         },
         "centerArmrest": {
           "status": "parcial",
@@ -1253,6 +1311,10 @@
         },
         {
           "id": "nissan-garantia"
+        },
+        {
+          "id": "autocava-versa",
+          "scope": "Cámara de reversa, Sense CVT"
         }
       ],
       "fields": {
@@ -1328,12 +1390,16 @@
             "nissan-versa-ficha"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "Sin apertura automática; manija pendiente."
+          "note": "No, valor aprobado para la comparativa; la ficha confirma botón y no especifica apertura pasiva por manija."
         },
         "reverseCamera": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "secundario",
+          "sourceIds": [
+            "nissan-versa-ficha",
+            "autocava-versa"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; fuente secundaria de la versión. El catálogo distingue AVM de versiones superiores."
         },
         "reverseSensors": {
           "status": "documentado",
@@ -1880,9 +1946,12 @@
           "note": "Posición del descansabrazos no homologada por las auditorías; consultar la ficha de cada versión."
         },
         "rearUsb": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "documentado",
+          "sourceIds": [
+            "nissan-magnite-versiones"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "Sí; comparador oficial de Advance CVT, dos puertos USB-C traseros."
         },
         "powerMirrors": {
           "status": "documentado",
@@ -2003,7 +2072,7 @@
             "kia-k3-sedan-ficha"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "Cilindrada documentada; aspiración pendiente."
+          "note": "Cilindrada documentada; aspiración atmosférica registrada según la actualización aprobada del catálogo."
         },
         "cylinders": {
           "status": "documentado",
@@ -2185,8 +2254,8 @@
             "kia-k3-sedan-ficha",
             "autocava-k3-l"
           ],
-          "evidenceDate": "2026-12-27",
-          "note": "Tambor (ref.)"
+          "evidenceDate": "2026-12-31",
+          "note": "Tambor; referencia secundaria de la versión coherente con la ficha oficial (sin cuatro discos)."
         },
         "length": {
           "status": "documentado",
@@ -2253,7 +2322,7 @@
             "kia-k3-sedan-ficha"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "Cilindrada documentada; aspiración pendiente."
+          "note": "Cilindrada documentada; aspiración atmosférica registrada según la actualización aprobada del catálogo."
         },
         "cylinders": {
           "status": "documentado",
@@ -2435,8 +2504,8 @@
             "kia-k3-sedan-ficha",
             "autocava-k3-lx"
           ],
-          "evidenceDate": "2026-12-27",
-          "note": "Tambor (ref.)"
+          "evidenceDate": "2026-12-31",
+          "note": "Tambor; referencia secundaria de la versión coherente con la ficha oficial (sin cuatro discos)."
         },
         "length": {
           "status": "documentado",
@@ -2485,7 +2554,7 @@
         },
         {
           "id": "autocava-k3-ex",
-          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
+          "scope": "Acceso sin llave y tracción; mecanismo por manija registrado según la decisión aprobada."
         }
       ],
       "fields": {
@@ -2503,7 +2572,7 @@
             "kia-k3-sedan-ficha"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "Cilindrada documentada; aspiración pendiente."
+          "note": "Cilindrada documentada; aspiración atmosférica registrada según la actualización aprobada del catálogo."
         },
         "cylinders": {
           "status": "documentado",
@@ -2561,7 +2630,7 @@
             "autocava-k3-ex"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "La ficha confirma llave inteligente y botón; fuente secundaria reporta acceso, mecanismo pendiente."
+          "note": "Sí (manija), valor aprobado para la comparativa; fuente secundaria respalda el acceso y la ficha oficial no distingue el mecanismo."
         },
         "reverseCamera": {
           "status": "documentado",
@@ -2735,7 +2804,7 @@
         },
         {
           "id": "autocava-k3-hb-ex",
-          "scope": "Acceso sin llave y tracción; mecanismo de manija/proximidad no certificado"
+          "scope": "Acceso sin llave y tracción; mecanismo por manija registrado según la decisión aprobada."
         }
       ],
       "fields": {
@@ -2753,7 +2822,7 @@
             "kia-k3-hb-ficha"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "Cilindrada documentada; aspiración pendiente."
+          "note": "Cilindrada documentada; aspiración atmosférica registrada según la actualización aprobada del catálogo."
         },
         "cylinders": {
           "status": "documentado",
@@ -2811,7 +2880,7 @@
             "autocava-k3-hb-ex"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "La ficha confirma llave inteligente y botón; fuente secundaria reporta acceso, mecanismo pendiente."
+          "note": "Sí (manija), valor aprobado para la comparativa; fuente secundaria respalda el acceso y la ficha oficial no distingue el mecanismo."
         },
         "reverseCamera": {
           "status": "documentado",
@@ -2982,6 +3051,10 @@
         },
         {
           "id": "kia-sonet-modelo"
+        },
+        {
+          "id": "motorpasion-sonet",
+          "scope": "Ajuste de altura sin profundidad, prueba de la misma generación"
         }
       ],
       "fields": {
@@ -2999,7 +3072,7 @@
             "kia-sonet-ficha"
           ],
           "evidenceDate": "2026-12-27",
-          "note": "Cilindrada documentada; aspiración pendiente."
+          "note": "Cilindrada documentada; aspiración atmosférica registrada según la actualización aprobada del catálogo."
         },
         "cylinders": {
           "status": "documentado",
@@ -3107,9 +3180,14 @@
           "evidenceDate": "2026-12-27"
         },
         "steeringDepth": {
-          "status": "pendiente",
-          "sourceIds": [],
-          "evidenceDate": null
+          "status": "secundario",
+          "sourceIds": [
+            "kia-sonet-ficha",
+            "kia-sonet-lista",
+            "motorpasion-sonet"
+          ],
+          "evidenceDate": "2026-12-31",
+          "note": "No; la ficha LX especifica ajuste de altura y la prueba de la misma generación indica ausencia de profundidad."
         },
         "centerArmrest": {
           "status": "parcial",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-27",
+  "reviewedAt": "2026-12-31",
   "vehicles": {
     "chevrolet-aveo-hb": {
       "fit": "Prioriza estacionamiento urbano, equipamiento de reversa y conectividad por cable.",
@@ -90,11 +90,11 @@
       "checks": [
         {
           "title": "Acceso y volante",
-          "detail": "Confirmar encendido por botón, apertura sin llave y ajuste de profundidad en la unidad LT Plus.",
+          "detail": "Probar la ergonomía y el uso de la llave: en la comparativa no incluye encendido por botón, acceso sin llave ni ajuste en profundidad.",
           "facts": [
-            {"id": "chevrolet-aveo-hb", "key": "startButton", "value": null, "year": 2026, "version": "LT Plus automático"},
-            {"id": "chevrolet-aveo-hb", "key": "keylessAccessMode", "value": null, "year": 2026, "version": "LT Plus automático"},
-            {"id": "chevrolet-aveo-hb", "key": "steeringDepth", "value": null, "year": 2026, "version": "LT Plus automático"}
+            {"id": "chevrolet-aveo-hb", "key": "startButton", "value": false, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "keylessAccessMode", "value": "none", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-hb", "key": "steeringDepth", "value": false, "year": 2026, "version": "LT Plus automático"}
           ]
         },
         {
@@ -203,11 +203,11 @@
       "checks": [
         {
           "title": "Acceso y volante",
-          "detail": "Confirmar arranque por botón, apertura sin llave y ajuste de profundidad.",
+          "detail": "Probar la ergonomía y el uso de la llave: en la comparativa no incluye encendido por botón, acceso sin llave ni ajuste en profundidad.",
           "facts": [
-            {"id": "chevrolet-aveo-sedan", "key": "startButton", "value": null, "year": 2026, "version": "LT Plus automático"},
-            {"id": "chevrolet-aveo-sedan", "key": "keylessAccessMode", "value": null, "year": 2026, "version": "LT Plus automático"},
-            {"id": "chevrolet-aveo-sedan", "key": "steeringDepth", "value": null, "year": 2026, "version": "LT Plus automático"}
+            {"id": "chevrolet-aveo-sedan", "key": "startButton", "value": false, "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "keylessAccessMode", "value": "none", "year": 2026, "version": "LT Plus automático"},
+            {"id": "chevrolet-aveo-sedan", "key": "steeringDepth", "value": false, "year": 2026, "version": "LT Plus automático"}
           ]
         },
         {
@@ -274,13 +274,11 @@
         },
         {
           "title": "Equipamiento base de seguridad",
-          "detail": "Seis bolsas, ESC, TPMS y OnStar de asistencia; no implica hotspot Wi-Fi.",
+          "detail": "Seis bolsas de aire, ESC y TPMS.",
           "facts": [
             {"id": "chevrolet-onix-ls", "key": "airbags", "value": 6, "year": 2026, "version": "LS automático"},
             {"id": "chevrolet-onix-ls", "key": "esc", "value": true, "year": 2026, "version": "LS automático"},
-            {"id": "chevrolet-onix-ls", "key": "tpms", "value": true, "year": 2026, "version": "LS automático"},
-            {"id": "chevrolet-onix-ls", "key": "onstar", "value": true, "year": 2026, "version": "LS automático"},
-            {"id": "chevrolet-onix-ls", "key": "onstarWifi", "value": false, "year": 2026, "version": "LS automático"}
+            {"id": "chevrolet-onix-ls", "key": "tpms", "value": true, "year": 2026, "version": "LS automático"}
           ]
         }
       ],
@@ -434,11 +432,11 @@
       ],
       "checks": [
         {
-          "title": "Cámara y manija",
-          "detail": "Confirmar cámara independiente de reversa y desbloqueo pasivo por manija; sí están confirmados sensores y botón.",
+          "title": "Maniobras y acceso",
+          "detail": "Probar visibilidad y sensores de reversa; el Sense tiene botón de encendido, sin cámara ni acceso sin llave en la comparativa.",
           "facts": [
-            {"id": "nissan-versa-sense", "key": "reverseCamera", "value": null, "year": 2027, "version": "Sense CVT"},
-            {"id": "nissan-versa-sense", "key": "keylessAccessMode", "value": "automatic_no_handle_unknown", "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "reverseCamera", "value": false, "year": 2027, "version": "Sense CVT"},
+            {"id": "nissan-versa-sense", "key": "keylessAccessMode", "value": "none", "year": 2027, "version": "Sense CVT"},
             {"id": "nissan-versa-sense", "key": "reverseSensors", "value": true, "year": 2027, "version": "Sense CVT"},
             {"id": "nissan-versa-sense", "key": "startButton", "value": true, "year": 2027, "version": "Sense CVT"}
           ]
@@ -591,12 +589,13 @@
         },
         {
           "title": "Comodidad",
-          "detail": "Aire automático, pantalla 8″ y Android Auto/CarPlay inalámbricos.",
+          "detail": "Aire automático, pantalla 8″ y Android Auto/CarPlay inalámbricos. Incluye dos puertos USB-C traseros.",
           "facts": [
             {"id": "nissan-magnite-advance", "key": "airConditioning", "value": "Automático", "year": 2026, "version": "Advance CVT"},
             {"id": "nissan-magnite-advance", "key": "screenIn", "value": 8, "year": 2026, "version": "Advance CVT"},
             {"id": "nissan-magnite-advance", "key": "wirelessAndroidAuto", "value": true, "year": 2026, "version": "Advance CVT"},
-            {"id": "nissan-magnite-advance", "key": "wirelessCarplay", "value": true, "year": 2026, "version": "Advance CVT"}
+            {"id": "nissan-magnite-advance", "key": "wirelessCarplay", "value": true, "year": 2026, "version": "Advance CVT"},
+            {"id": "nissan-magnite-advance", "key": "rearUsb", "value": true, "year": 2026, "version": "Advance CVT"}
           ]
         },
         {
@@ -653,11 +652,11 @@
       ],
       "checks": [
         {
-          "title": "ADAS y USB trasero",
-          "detail": "No se confirmó frenado automático de emergencia ni USB trasero para Advance; verificar con ficha exacta.",
+          "title": "Asistencias",
+          "detail": "No consta frenado automático de emergencia en Advance; probar las asistencias y los dos puertos USB-C traseros incluidos.",
           "facts": [
             {"id": "nissan-magnite-advance", "key": "aeb", "value": null, "year": 2026, "version": "Advance CVT"},
-            {"id": "nissan-magnite-advance", "key": "rearUsb", "value": null, "year": 2026, "version": "Advance CVT"}
+            {"id": "nissan-magnite-advance", "key": "rearUsb", "value": true, "year": 2026, "version": "Advance CVT"}
           ]
         },
         {
@@ -761,13 +760,13 @@
         },
         {
           "title": "Rines básicos y frenos",
-          "detail": "Acero de 15″; ficha no indica cuatro discos, tambores traseros por referencia secundaria.",
+          "detail": "Rines de acero de 15″ y frenos traseros de tambor.",
           "facts": [
             {"id": "kia-k3-sedan-l", "key": "wheelMaterial", "value": "Acero", "year": 2027, "version": "L TA"},
             {"id": "kia-k3-sedan-l", "key": "wheelDiameterIn", "value": 15, "year": 2027, "version": "L TA"},
             {"id": "kia-k3-sedan-l", "key": "allWheelDisc", "value": false, "year": 2027, "version": "L TA"},
             {"id": "kia-k3-sedan-l", "key": "rearBrakes", "value": "Tambor", "year": 2027, "version": "L TA"},
-            {"id": "kia-k3-sedan-l", "key": "rearBrakesNote", "value": "Tambor (ref.)", "year": 2027, "version": "L TA"}
+            {"id": "kia-k3-sedan-l", "key": "rearBrakesNote", "value": "Tambor", "year": 2027, "version": "L TA"}
           ]
         }
       ],
@@ -878,11 +877,11 @@
         },
         {
           "title": "Frenos y comodidad",
-          "detail": "Sin cuatro discos (tambor trasero por referencia secundaria), aire manual y sin USB trasero.",
+          "detail": "Frenos traseros de tambor, aire manual y sin USB trasero.",
           "facts": [
             {"id": "kia-k3-sedan-lx", "key": "allWheelDisc", "value": false, "year": 2027, "version": "LX TA"},
             {"id": "kia-k3-sedan-lx", "key": "rearBrakes", "value": "Tambor", "year": 2027, "version": "LX TA"},
-            {"id": "kia-k3-sedan-lx", "key": "rearBrakesNote", "value": "Tambor (ref.)", "year": 2027, "version": "LX TA"},
+            {"id": "kia-k3-sedan-lx", "key": "rearBrakesNote", "value": "Tambor", "year": 2027, "version": "LX TA"},
             {"id": "kia-k3-sedan-lx", "key": "airConditioning", "value": "Manual", "year": 2027, "version": "LX TA"},
             {"id": "kia-k3-sedan-lx", "key": "rearUsb", "value": false, "year": 2027, "version": "LX TA"}
           ]
@@ -1017,9 +1016,9 @@
       "checks": [
         {
           "title": "Apertura sin llave",
-          "detail": "Confirmar si abre por manija o por aproximación; el método exacto no está certificado.",
+          "detail": "Probar el acceso por manija y su funcionamiento con la llave inteligente.",
           "facts": [
-            {"id": "kia-k3-sedan-ex", "key": "keylessAccessMode", "value": "secondary_method_unknown", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-sedan-ex", "key": "keylessAccessMode", "value": "handle", "year": 2027, "version": "EX TA"},
             {"id": "kia-k3-sedan-ex", "key": "proximity", "value": null, "year": 2027, "version": "EX TA"}
           ]
         },
@@ -1135,9 +1134,9 @@
       "checks": [
         {
           "title": "Acceso y rendimiento urbano",
-          "detail": "Confirmar método de apertura sin llave; no se publica consumo de ciudad.",
+          "detail": "Probar el acceso por manija; Kia no publica consumo urbano en la ficha.",
           "facts": [
-            {"id": "kia-k3-hatch-ex", "key": "keylessAccessMode", "value": "secondary_method_unknown", "year": 2027, "version": "EX TA"},
+            {"id": "kia-k3-hatch-ex", "key": "keylessAccessMode", "value": "handle", "year": 2027, "version": "EX TA"},
             {"id": "kia-k3-hatch-ex", "key": "city", "value": null, "year": 2027, "version": "EX TA"}
           ]
         },
@@ -1255,9 +1254,9 @@
       "checks": [
         {
           "title": "Ergonomía y consumo",
-          "detail": "Confirmar ajuste de profundidad del volante; no hay valor urbano publicado.",
+          "detail": "Probar postura con ajuste de altura del volante, sin ajuste en profundidad; Kia no publica rendimiento urbano en la ficha.",
           "facts": [
-            {"id": "kia-sonet-lx", "key": "steeringDepth", "value": null, "year": 2027, "version": "LX IVT"},
+            {"id": "kia-sonet-lx", "key": "steeringDepth", "value": false, "year": 2027, "version": "LX IVT"},
             {"id": "kia-sonet-lx", "key": "city", "value": null, "year": 2027, "version": "LX IVT"}
           ]
         },

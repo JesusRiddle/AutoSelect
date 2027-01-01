@@ -87,6 +87,19 @@ test("los favoritos actualizan al instante su estrella en la tabla y se conserva
     assert.equal(amounts[index], !previous || previous.brand !== car.brand ? "—" : new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(car.price - previous.price));
   });
   assert.ok(differenceRow().children.every(cell => !cell.className.includes("best")));
+  // No reaparecen marcadores de datos ya resueltos en la tabla renderizada.
+  const unresolved = [];
+  for (const row of tableRows()) {
+    const label = row.children[0]?.textContent;
+    if (row.children.length !== expected.length + 1 || label === "Diferencia de precio") continue;
+    for (const [index, cell] of row.children.slice(1).entries()) {
+      assert.doesNotMatch(cell.textContent, /pendiente|por confirmar|\(ref\.\)|método n\/d/i);
+      if (cell.textContent === "—") unresolved.push([label, expected[index].id]);
+    }
+  }
+  const approvedIds = new Set(["chevrolet-aveo-hb", "chevrolet-aveo-sedan", "chevrolet-onix-ls", "nissan-versa-sense", "nissan-versa-advance", "nissan-magnite-advance", "kia-k3-sedan-l", "kia-k3-sedan-lx", "kia-k3-sedan-ex", "kia-k3-hatch-ex", "kia-sonet-lx"]);
+  assert.ok(unresolved.every(([label, id]) => !approvedIds.has(id) || (label === "Rendimiento en ciudad (km/L)" && id.startsWith("kia-"))), JSON.stringify(unresolved));
+
   const pointsBefore = tableRows().find(row => row.className === "score-row").children.slice(1).map(cell => cell.textContent);
   get("sort").value = "ranking";
   vm.runInContext("render()", context);
@@ -115,4 +128,43 @@ test("los favoritos actualizan al instante su estrella en la tabla y se conserva
   stars()[0].onclick();
   assert.equal(hasIndicator(firstId), false);
   assert.equal(stars()[0].textContent, "☆");
+});
+
+test("las correcciones aprobadas permanecen en el catálogo y sus fichas", () => {
+  const byId = new Map(cars.map(car => [car.id, car]));
+  const check = (id, fields) => {
+    assert.ok(byId.has(id), id);
+    for (const [key, value] of Object.entries(fields)) assert.equal(byId.get(id)[key], value, id + " · " + key);
+  };
+  for (const id of ["chevrolet-aveo-hb", "chevrolet-aveo-sedan"]) {
+    check(id, { startButton: false, keylessAccessMode: "none", entryKeyless: false, steeringDepth: false });
+  }
+  check("nissan-versa-sense", { keylessAccessMode: "none", entryKeyless: false, reverseCamera: false });
+  check("nissan-magnite-advance", { rearUsb: true });
+  for (const id of ["kia-k3-sedan-l", "kia-k3-sedan-lx", "kia-k3-sedan-ex", "kia-k3-hatch-ex"]) check(id, { engineDisplacementL: 1.6, engineAspiration: "atmosférico" });
+  check("kia-sonet-lx", { engineDisplacementL: 1.5, engineAspiration: "atmosférico" });
+  for (const id of ["kia-k3-sedan-l", "kia-k3-sedan-lx"]) {
+    check(id, { keylessAccessMode: "none", entryKeyless: false, rearBrakes: "Tambor", rearBrakesNote: "Tambor" });
+  }
+  for (const id of ["kia-k3-sedan-ex", "kia-k3-hatch-ex"]) check(id, { keylessAccessMode: "handle", entryKeyless: true });
+  check("kia-sonet-lx", { keylessAccessMode: "none", entryKeyless: false, steeringDepth: false });
+
+  const { validAnalysis, analysisCurrent } = require("../js/analysis.js");
+  const analysis = readJson("prospect-analysis.json");
+  assert.ok(validAnalysis(analysis, cars));
+  for (const car of cars) assert.ok(analysisCurrent(analysis.vehicles[car.id], car, byId), "Análisis desactualizado: " + car.id);
+
+  const sources = readJson("sources.json");
+  assert.equal(sources.vehicles["nissan-magnite-advance"].fields.rearUsb.status, "documentado");
+  assert.equal(sources.vehicles["nissan-versa-sense"].fields.reverseCamera.status, "secundario");
+  for (const id of ["chevrolet-aveo-hb", "chevrolet-aveo-sedan"]) {
+    assert.equal(sources.vehicles[id].fields.startButton.status, "secundario");
+    assert.equal(sources.vehicles[id].fields.steeringDepth.status, "parcial");
+  }
+  const fields = readJson("comparison-fields.json").flatMap(([, rows]) => rows);
+  assert.ok(!fields.some(([key]) => key === "onstar"));
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.doesNotMatch(html, /Volver a vehículos|Solo diferencias|Exportar CSV/i);
+  const js = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
+  assert.doesNotMatch(js, /método n\/d/);
 });

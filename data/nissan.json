@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "market": "MX",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-31",
   "verification": "Auditoría documental completada 27/12/2026: Versa 2027 Sense/Advance CVT y Magnite 2026 Advance CVT; fichas y precios de lista oficiales. Valores ambiguos quedan pendientes o en historicalUnverified. No se actualizaron promociones financieras.",
   "vehicles": [
     {
@@ -95,8 +95,9 @@
       "auditNotes": [
         "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
         "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
-        "iKey con botón de arranque sí; aproximación/alejamiento automático no. La ficha no aclara apertura pasiva mediante manija ni cámara trasera independiente; el AVM 360° no aplica.",
-        "Las luces diurnas LED están reservadas a Exclusive CVT; los faros principales LED sí aplican a ambas versiones. Los USB traseros solo están en Advance y Exclusive."
+        "Las luces diurnas LED están reservadas a Exclusive CVT; los faros principales LED sí aplican a ambas versiones. Los USB traseros solo están en Advance y Exclusive.",
+        "Cámara de reversa: no según fuente secundaria AutoCava https://www.autocava.com.mx/auto/parameter-series/356; catálogo oficial distingue AVM de versiones superiores.",
+        "Acceso sin llave: No según la decisión de catálogo aprobada; la ficha oficial confirma botón de encendido y no especifica apertura pasiva por manija."
       ],
       "powerRpm": 6300,
       "frontSuspension": "McPherson independiente con barra estabilizadora",
@@ -130,7 +131,8 @@
       "trunkMethod": null,
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría."
-      ]
+      ],
+      "reverseCamera": false
     },
     {
       "brand": "Nissan",
@@ -344,8 +346,9 @@
         "Precio de lista de la marca verificado el 27/12/2026; mantener asterisco hasta recibir cotización de contado sin condiciones adicionales.",
         "OnStar es una marca de GM, no disponible en Nissan; NissanConnect Finder se ofrece como servicio opcional, no como equivalencia garantizada.",
         "La ficha confirma luces diurnas LED aunque los faros principales son halógenos; monitor AVM y cámara de reversa, apertura por proximidad, aire automático con salidas traseras y volante ajustable en altura/profundidad.",
-        "USB trasero: la web enumera el equipo sin mostrar una marca verificable en la columna Advance CVT; la ficha PDF no lo desglosa. Encendido remoto: dos ediciones del catálogo 2026 difieren. No se asigna Sí/No hasta confirmación de la unidad.",
-        "ADAS no enumerados, tracción y cargador inalámbrico no confirmados inequívocamente en la ficha de versión; se conservan datos históricos no verificados. Gasolina premium sin plomo, mínimo 91 AKI, exigida por la ficha."
+        "Encendido remoto: dos ediciones del catálogo 2026 difieren. No se asigna Sí/No hasta confirmación de la unidad.",
+        "ADAS no enumerados, tracción y cargador inalámbrico no confirmados inequívocamente en la ficha de versión; se conservan datos históricos no verificados. Gasolina premium sin plomo, mínimo 91 AKI, exigida por la ficha.",
+        "USB trasero: incluido en Advance CVT según comparador oficial Nissan https://www.nissan.com.mx/vehiculos/todos/magnite/precios-y-versiones.html"
       ],
       "powerRpm": 5000,
       "frontSuspension": "McPherson con enlace transversal inferior",
@@ -380,7 +383,8 @@
       "trunkMethod": "SAE",
       "normalizationNotes": [
         "Valores de motor, rines y rpm divididos en atributos normalizados. Método de volumen de cajuela solo registrado cuando consta en la auditoría."
-      ]
+      ],
+      "rearUsb": true
     }
   ],
   "normalizedAt": "2026-12-27",
