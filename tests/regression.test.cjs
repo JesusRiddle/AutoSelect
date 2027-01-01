@@ -36,6 +36,7 @@ test("los favoritos actualizan al instante su estrella en la tabla y se conserva
   function node(tag) {
     return {
       tag, children: [], attributes: {}, dataset: {}, className: "", textContent: "", value: "", checked: false,
+      get classList() { return { contains: name => this.className.split(" ").includes(name), add() {}, remove() {} }; },
       setAttribute(key, value) {
         this.attributes[key] = value;
         if (key.startsWith("data-")) this.dataset[key.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = value;
@@ -48,8 +49,9 @@ test("los favoritos actualizan al instante su estrella en la tabla y se conserva
       },
       replaceChildren(...children) { this.children = children; },
       addEventListener() {},
-      get rows() { return this.children.filter(child => ["thead", "tbody", "tfoot"].includes(child.tag)).flatMap(section => section.children); },
-      querySelector(selector) { return selector === ".comparison-table" ? this.children.find(child => child.className === "comparison-table") ?? null : null; }
+      get rows() { return this.tag === "table" ? this.children.filter(child => ["thead", "tbody", "tfoot"].includes(child.tag)).flatMap(section => section.children) : this.children; },
+      get cells() { return this.children; },
+      querySelector(selector) { return this.children.find(child => selector === ".comparison-table" && child.className === "comparison-table") ?? this.children.map(child => child.querySelector?.(selector)).find(Boolean) ?? null; }
     };
   }
 
@@ -57,11 +59,10 @@ test("los favoritos actualizan al instante su estrella en la tabla y se conserva
     if (!elements.has(id)) elements.set(id, node(id));
     return elements.get(id);
   };
-  get("table").querySelector = selector => selector === ".comparison-table" ? get("table").children.find(child => child.className === "comparison-table") ?? null : null;
   get("sort").value = "brand";
   const storage = new Map();
   const context = vm.createContext({
-    document: { getElementById: get, createElement: node, addEventListener() {}, body: { classList: { add() {}, remove() {} } } },
+    document: { getElementById: get, createElement: node, addEventListener() {}, querySelectorAll() { const found = []; const visit = item => { if (item.dataset.favoriteControl) found.push(item); item.children.forEach(visit); }; elements.forEach(visit); return found; }, body: { classList: { add() {}, remove() {} } } },
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
     fetch: async url => ({ ok: true, json: async () => readJson(url.split("/").at(-1)) }),
     Intl, console, setTimeout() {}
@@ -72,9 +73,35 @@ test("los favoritos actualizan al instante su estrella en la tabla y se conserva
 
   const columns = () => get("table").children[0].children[0].children[0].children[0].children.slice(1);
   const stars = () => get("cars").children.map(slot => slot.children[1]);
-  const hasIndicator = id => columns().some(column => column.dataset.vehicle === id && column.children.some(child => child.className === "favorite-indicator"));
+  const hasIndicator = id => columns().some(column => column.dataset.vehicle === id && column.children.some(child => child.className === "favorite-indicator" && child.attributes["aria-pressed"] === "true"));
   const firstId = cars[0].id;
   const lastId = cars.at(-1).id;
+
+  const expected = [...cars].sort((a, b) => brands.indexOf(a.brand) - brands.indexOf(b.brand) || a.price - b.price);
+  const tableRows = () => get("table").children[0].children[0].children.find(child => child.tag === "tbody").children;
+  const differenceRow = () => tableRows().find(row => row.children[0]?.textContent === "Diferencia de precio");
+  assert.deepEqual(columns().map(column => column.dataset.vehicle), expected.map(car => car.id));
+  const amounts = differenceRow().children.slice(1).map(cell => cell.textContent);
+  expected.forEach((car, index) => {
+    const previous = expected[index - 1];
+    assert.equal(amounts[index], !previous || previous.brand !== car.brand ? "—" : new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(car.price - previous.price));
+  });
+  assert.ok(differenceRow().children.every(cell => !cell.className.includes("best")));
+  const pointsBefore = tableRows().find(row => row.className === "score-row").children.slice(1).map(cell => cell.textContent);
+  get("sort").value = "ranking";
+  vm.runInContext("render()", context);
+  assert.deepEqual(columns().map(column => column.dataset.vehicle), expected.map(car => car.id));
+  assert.deepEqual(tableRows().find(row => row.className === "score-row").children.slice(1).map(cell => cell.textContent.split(" · ")[0]), pointsBefore);
+  assert.equal(vm.runInContext('scoreText([2, 5, 2, 3], 0, true)', context), "2 · 3.º");
+  vm.runInContext('state.brand="Kia"; render()', context);
+  assert.deepEqual(columns().map(column => column.dataset.vehicle), expected.filter(car => car.brand === "Kia").map(car => car.id));
+  assert.equal(differenceRow().children[1].textContent, "—");
+  vm.runInContext('state.brand="Todas"; $("sort").value="brand"; render()', context);
+  const kia = expected.filter(car => car.brand === "Kia");
+  context.selectedIds = [kia[0].id, kia[2].id];
+  vm.runInContext('state.selected = new Set(selectedIds); render()', context);
+  assert.equal(differenceRow().children[2].textContent, new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 }).format(kia[2].price - kia[0].price));
+  vm.runInContext('state.selected = new Set(state.cars.map(car => car.id)); render()', context);
 
   assert.equal(hasIndicator(firstId), false);
   stars()[0].onclick();

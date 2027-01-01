@@ -66,8 +66,7 @@ function cellTooltip(c,key){
 }
 function visible(){let cars=state.cars.filter(c=>(state.brand==="Todas"||c.brand===state.brand));const sort=$("sort").value;return cars.sort((a,b)=>["brand","ranking"].includes(sort)?brands.indexOf(a.brand)-brands.indexOf(b.brand):sort==="price"?(cashPrice(a)??Infinity)-(cashPrice(b)??Infinity):(b[sort]??-Infinity)-(a[sort]??-Infinity));}
 function compared(){
- const cars=visible().filter(c=>state.selected.has(c.id));
- return $("sort").value==="ranking"?rankByPoints(cars,state.fields,state.sources):cars;
+ return visible().filter(c=>state.selected.has(c.id)).sort((a,b)=>brands.indexOf(a.brand)-brands.indexOf(b.brand)||(cashPrice(a)??Infinity)-(cashPrice(b)??Infinity));
 }
 function save(){try{localStorage.setItem("autoselect-selected-v2",JSON.stringify([...state.selected]));}catch{}}
 function restoreFavorites(storage,ids){
@@ -198,16 +197,12 @@ function advantagePoints(cars,groups,registry){
  for(const [,rows] of groups)for(const [key] of rows)for(const id of bestCells(cars,key,registry).keys())counts.set(id,counts.get(id)+1);
  return cars.map(c=>counts.get(c.id));
 }
-function rankByPoints(cars,groups,registry){
- const points=advantagePoints(cars,groups,registry);
- return cars.map((car,i)=>({car,points:points[i]})).sort((a,b)=>(b.points??-1)-(a.points??-1)).map(x=>x.car);
-}
 function scoreText(points,index,ranking){
  const value=points[index];
  if(value===null)return "—";
  if(!ranking||points.length<2||!points.some(n=>n>0))return String(value);
  // Ranking de competición: 1, 1, 3. El empate no se rompe con otro criterio.
- return value+" · "+(1+points.findIndex(n=>n===value))+".º";
+ return value+" · "+(1+points.filter(n=>n!==null&&n>value).length)+".º";
 }
 function vehicleSourceLink(c,kind,text){const rec=state.sources?.vehicles?.[c.id],id=kind==="technical"?rec?.technicalSourceId:rec?.priceSourceId,s=state.sources?.sources?.[id];if(!s||typeof s.url!=="string"||!/^https:\/\//i.test(s.url))return null;const link=el("a","column-link",text);link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";link.setAttribute("aria-label",text+" de "+c.brand+" "+c.model+" "+c.version+" "+c.year);return link;}
 function highlightFavorites(){
@@ -266,6 +261,15 @@ function renderTable(){
     tr.append(td);
    }
    tbody.append(tr);
+   if(key==="cashPrice"){
+    const difference=el("tr"),heading=el("th","","Diferencia de precio");heading.scope="row";difference.append(heading);
+    cars.forEach((car,i)=>{
+     const previous=cars[i-1],price=cashPrice(car),previousPrice=previous&&cashPrice(previous);
+     const amount=previous&&previous.brand===car.brand&&price!==null&&previousPrice!==null?price-previousPrice:null;
+     difference.append(el("td",amount===null?"missing":"",amount===null?"—":display(amount,"money")));
+    });
+    tbody.append(difference);
+   }
   }
  }
  const ranking=$("sort").value==="ranking",score=el("tr","score-row"),scoreLabel=el("th","",ranking?"Puntos · puesto":"Puntos (ventajas verdes)");scoreLabel.scope="row";scoreLabel.title="Un punto por celda verde; empates cuentan. En modo ranking, el puesto se indica junto a los puntos. No es una evaluación ponderada.";score.append(scoreLabel);
